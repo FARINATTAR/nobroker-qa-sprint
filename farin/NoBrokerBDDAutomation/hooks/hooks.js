@@ -3,6 +3,7 @@ const { Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
 const { launchBrowser, closeBrowser } = require('../utils/browserUtils');
 const { HomePage } = require('../pages/HomePage');
 const { HomeLoanPage } = require('../pages/HomeLoanPage');
+const { ApplyNowPage } = require('../pages/ApplyNowPage');
 
 // Set default step timeout to 60 seconds for real website loading
 setDefaultTimeout(60 * 1000);
@@ -17,6 +18,7 @@ Before(async function () {
   // Initialize Page Objects on the Cucumber World (this)
   this.homePage = new HomePage(this.page);
   this.homeLoanPage = new HomeLoanPage(this.page);
+  this.applyNowPage = new ApplyNowPage(this.page);
 });
 
 After(async function () {
