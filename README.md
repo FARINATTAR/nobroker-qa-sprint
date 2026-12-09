@@ -18,3 +18,4 @@ This repository is for our team's manual testing and Playwright BDD automation s
 ## Planned Folder Structure
 - `docs/day1/` - User stories, test scenarios, and test cases
 - `docs/day2/` - Test execution, defect report, RTM, and summary report
+- `docs/NoBroker_HomeLoan_Test_Deliverables_Final.xlsx` - Final Home Loan & EMI Calculator manual testing workbook (5 Test Scenarios, 50 Test Cases: 46 Passed, 4 Failed, 4 Defects logged)
