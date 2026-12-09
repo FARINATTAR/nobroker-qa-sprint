@@ -55,9 +55,11 @@ class HomeLoanPage extends BasePage {
         await cityOption.click();
         await this.page.waitForTimeout(400);
       }
-      if (await this.citySubmitButton.isEnabled().catch(() => false)) {
-        await this.citySubmitButton.click();
-        await this.page.waitForTimeout(800);
+      if (await this.citySubmitButton.isVisible().catch(() => false)) {
+        if (await this.citySubmitButton.isEnabled({ timeout: 2000 }).catch(() => false)) {
+          await this.citySubmitButton.click();
+          await this.page.waitForTimeout(800);
+        }
       }
     }
   }
