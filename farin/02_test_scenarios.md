@@ -1,17 +1,13 @@
-# Sprint Day 1 — Manual Test Scenarios (Positive & Negative)
+# Test Scenarios — Home Loan & EMI Calculator
 
-**Application:** NoBroker (`https://www.nobroker.in/`)  
-**Total Scenarios:** 10 (6 Positive, 4 Negative) across 4+ pages
+**Application:** NoBroker (`https://www.nobroker.in/home-loan`)  
+**Owner:** Farin  
+**Total Scenarios:** 5 (`10` Test Cases each = `50` Test Cases total)
 
-| Scenario ID | User Story | Page / Module | Test Scenario Description | Type | Priority |
+| TestScenarioID | Requirement ID | Test Scenario Description | Type of Testing | Possible No. of TestCases | Test Case Details |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TS_01** | US-01 | Home Page | Verify Home Page loads with expected title, `Rent` tab selected by default, and city dropdown options. | Positive | High |
-| **TS_02** | US-01 | Home Page | Verify searching for rental properties by selecting City (`Bangalore`) and valid Locality (`Koramangala`) navigates to Listings Page. | Positive | High |
-| **TS_03** | US-01 | Home Page | Verify validation alert is displayed when clicking `Search` without entering any locality. | Negative | High |
-| **TS_04** | US-01 | Home Page | Verify switching search tab from `Rent` to `Buy` or `Commercial` updates available sub-options. | Positive | Medium |
-| **TS_05** | US-02 | Search & Listings Page | Verify applying `2 BHK` filter updates the URL query parameter and reduces/updates property listing count. | Positive | High |
-| **TS_06** | US-02 | Search & Listings Page | Verify `Reset` button clears applied filters and restores original search results. | Positive | Medium |
-| **TS_07** | US-03 | Property Details Page | Verify clicking a property card opens the Property Details page in a new tab with Overview, Amenities, and Contact section. | Positive | High |
-| **TS_08** | US-03 | Property Details Page | Verify inactive/rented-out listings are either excluded from active search or clearly marked before opening details. | Negative | High |
-| **TS_09** | US-04 | Login / Get Owner Details Modal | Verify clicking `Get Owner Details` on an active listing opens the authentication modal and rejects invalid mobile numbers. | Negative | High |
-| **TS_10** | US-05 / US-06 | Post Property & Pay Bills Pages | Verify `For Property owners` and `Pay Tuition Fee` header links navigate to their respective pages and render expected forms/options. | Positive | Medium |
+| **TS_HomeLoan_01** | REQ_HL_01 | Check the Home Loan page, city selection popup, popup behaviour and invalid URL handling. | Functional Testing | 10 | 1. Open Home Loan page from Home Page and directly.<br>2. Check city selection popup behaviour and EMI section visibility.<br>3. Check invalid URL and background click while popup is open. |
+| **TS_HomeLoan_02** | REQ_HL_02 | Check EMI Calculator input boxes (Loan Amount, Interest Rate, Tenure) with valid and invalid values. | Functional Testing | 10 | 1. Check default values and enter valid Loan Amount, Interest Rate, and Tenure.<br>2. Try entering `0`, negative numbers, letters, and leaving the box empty. |
+| **TS_HomeLoan_03** | REQ_HL_03 | Check EMI calculation, Principal/Interest total, login prompt, and extreme values. | Functional Testing | 10 | 1. Check Monthly EMI, Principal, Interest, and Total Repayment values.<br>2. Check login prompt for logged-out users, `0%` interest rate, `100` years tenure, and special characters. |
+| **TS_HomeLoan_04** | REQ_HL_04 | Check the Apply Now (Free Eligibility Check) form fields and error messages. | Functional Testing | 10 | 1. Open Apply Now form and fill valid Name, Mobile, Email, City, Loan Amount, and Property status.<br>2. Check error messages for short mobile number, wrong email, and blank submit. |
+| **TS_HomeLoan_05** | REQ_HL_05 | Check Banking Partners list, FAQ section, NoBroker logo click, page refresh, and wrong sub-page link. | Functional Testing | 10 | 1. Check bank cards, Show more/fewer banks buttons, and FAQ open/close.<br>2. Check clicking NoBroker logo, page refresh, and wrong sub-page link. |
