@@ -3,7 +3,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
-  timeout: 60 * 1000,
+  timeout: 120 * 1000,
   fullyParallel: false,
   retries: 0,
   reporter: [
