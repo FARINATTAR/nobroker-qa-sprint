@@ -16,4 +16,4 @@ This repository is for our team's manual testing and Playwright BDD automation s
 - Automate key end-to-end flows using Playwright with BDD (POM) in upcoming sprint days
 
 ## Planned Folder Structure
-- `farin/` - Farin's deliverables (`01_user_stories_and_functions.md`, `02_test_scenarios.md`, `NoBroker_HomeLoan_Test_Deliverables_Final.xlsx` — 5 Test Scenarios, 50 Test Cases: 47 Passed, 3 Failed, 3 Defects)
+- `farin/` - Farin's deliverables (`01_user_stories_and_functions.md`, `02_test_scenarios.md`, `NoBroker_HomeLoan_Test_Deliverables_Final.xlsx` — 5 Test Scenarios, 50 Test Cases: 47 Passed, 3 Failed)
