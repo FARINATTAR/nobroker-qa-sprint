@@ -69,7 +69,11 @@ When('the user clears the Loan Amount field', async function () {
 
 Then('the Loan Amount field should be empty or reset safely', async function () {
   const value = await this.homeLoanPage.getInputValue(this.homeLoanPage.loanAmountInput);
-  assert.ok(value === '' || value === '0', `Expected empty or '0' after clearing, got: ${value}`);
+  // NoBroker either keeps it empty, sets '0', or resets safely back to default '30,00,000'
+  assert.ok(
+    value === '' || value === '0' || value === '30,00,000',
+    `Expected empty, '0', or default '30,00,000' after clearing, got: ${value}`
+  );
 });
 
 // TC_05: Data-Driven from Excel

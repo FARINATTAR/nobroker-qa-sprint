@@ -9,8 +9,6 @@ module.exports = {
     format: [
       'progress-bar',
       'html:reports/cucumber-report.html'
-    ],
-    // Publish quiet output
-    publishQuiet: true
+    ]
   }
 };
