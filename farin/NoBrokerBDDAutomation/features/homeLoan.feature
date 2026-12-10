@@ -1,24 +1,23 @@
 @Functional @TS_HomeLoan_02 @ts02
 Feature: NoBroker Home Loan EMI Calculator
-  As a user on NoBroker Home Loan
-  I want to verify the EMI Calculator with valid, invalid, parametrized, and Excel data
-  So that monthly EMI calculations work accurately and handle edge cases
+  I want to check how the EMI Calculator works on NoBroker
+  So that I can see my monthly EMI for valid numbers and make sure wrong inputs are blocked
 
   Background:
-    Given the user opens the NoBroker Home Loan page
-    And the user selects city "Mumbai" if the city popup appears
+    Given I open the NoBroker Home Loan page
+    And I select "Mumbai" if the city popup shows up
 
   # TC_HL_11: Positive - Static Scenario
   @Smoke @Functional @Positive @Static
-  Scenario: Verify default values in the EMI Calculator
-    When the user scrolls to the EMI Calculator section
-    Then the default Loan Amount, Interest Rate, and Tenure should be displayed
+  Scenario: Check default values in the EMI Calculator
+    When I scroll down to the EMI Calculator
+    Then I should see default values in Loan Amount, Interest Rate, and Tenure
 
   # TC_HL_12, TC_HL_13, TC_HL_14: Positive - Parametrized Scenario Outline
   @Regression @Functional @Positive @Parametrized
-  Scenario Outline: Calculate EMI with valid Loan Amount, Interest Rate, and Tenure
-    When the user enters Loan Amount "<loanAmount>", Interest Rate "<interestRate>", and Tenure "<tenure>"
-    Then the EMI Calculator should accept the values and display the Monthly EMI section
+  Scenario Outline: Check EMI calculation with different valid inputs
+    When I type "<loanAmount>" in Loan Amount, "<interestRate>" in Interest Rate, and "<tenure>" in Tenure
+    Then I should see the Monthly EMI section on the page
 
     Examples:
       | loanAmount | interestRate | tenure |
@@ -27,22 +26,22 @@ Feature: NoBroker Home Loan EMI Calculator
 
   # TC_HL_17, TC_HL_18, TC_HL_19: Negative - DataTable Scenario
   @Regression @Functional @Negative @DataTable
-  Scenario: Verify EMI Calculator handles invalid inputs properly
-    When the user tests the following invalid Loan Amount inputs:
+  Scenario: Check that EMI Calculator blocks wrong inputs
+    When I try typing these wrong values in Loan Amount:
       | inputValue |
       | -500000    |
       | abc        |
       | 0          |
-    Then the Loan Amount field should not accept negative or alphabetic values
+    Then the Loan Amount box should not accept minus sign or letters
 
   # TC_HL_20: Negative - Static Scenario (Blank Field)
   @Regression @Functional @Negative @Static
-  Scenario: Verify EMI Calculator handles blank Loan Amount field
-    When the user clears the Loan Amount field
-    Then the Loan Amount field should be empty or reset safely
+  Scenario: Check what happens when Loan Amount is left empty
+    When I clear the Loan Amount box
+    Then the Loan Amount box should stay empty or reset back safely
 
   # TC_HL_15, TC_HL_16: Positive - Data-Driven from Excel
   @Regression @Functional @Positive @DataDriven
-  Scenario: Verify EMI Calculator using Excel test data
-    When the user enters EMI details from Excel sheet "EMIData"
-    Then the EMI Calculator should display the Monthly EMI section for all Excel rows
+  Scenario: Check EMI Calculator using data from Excel file
+    When I test EMI calculation using Excel sheet "EMIData"
+    Then I should see the Monthly EMI section for every Excel row
