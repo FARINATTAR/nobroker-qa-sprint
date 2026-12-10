@@ -20,11 +20,12 @@ async function launchBrowser(browserName = process.env.BROWSER || 'chromium') {
     browserType = chromium;
   }
 
-  // Launch browser in headed mode (set HEADLESS=true in env to run headless)
+  // Launch browser in headed mode (set HEADLESS=true for headless, SLOWMO=1200 to slow down demo)
   const isHeadless = process.env.HEADLESS === 'true';
+  const slowMo = process.env.SLOWMO ? Number(process.env.SLOWMO) : (isHeadless ? 0 : 700);
   const browser = await browserType.launch({
     headless: isHeadless,
-    slowMo: 100
+    slowMo
   });
 
   // Create a fresh browser context and page
