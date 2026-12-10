@@ -1,10 +1,10 @@
 
-const { test, expect, BaseClass } =
-    require('../BaseLibrary/BaseClass');
+const { test, expect } = require('@playwright/test');
+const { BasePage } = require('../BaseClass/BasePage');
 
 const { RentReceiptPage } =
     require('../PageObject/PageObject');
-const testData = require('../data/rent-receipt.json');
+const testData = require('../../test-data/rent-receipt.json');
 
 test.describe('TS_02 - Rent Receipt Generator', () => {
 
@@ -12,7 +12,7 @@ test.describe('TS_02 - Rent Receipt Generator', () => {
     let receipt;
 
     test.beforeEach(async ({ page }) => {
-        base = new BaseClass(page);
+        base = new BasePage(page);
         receipt = new RentReceiptPage(page);
 
         await base.openWebsite();

@@ -1,8 +1,8 @@
 const { After, Before, setDefaultTimeout } = require('@cucumber/cucumber');
 const { chromium, firefox, webkit } = require('@playwright/test');
-const { BaseClass } = require('../../BaseLibrary/BaseClass');
-const { RentReceiptPage } = require('../../PageObject/PageObject');
-const testData = require('../../data/rent-receipt.json');
+const { BasePage } = require('../tests/BaseClass/BasePage');
+const { RentReceiptPage } = require('../tests/PageObject/PageObject');
+const testData = require('../test-data/rent-receipt.json');
 
 const browserTypes = { chromium, firefox, webkit };
 
@@ -22,7 +22,7 @@ Before(async function () {
     this.browser = await browserType.launch({ headless });
     this.context = await this.browser.newContext({ acceptDownloads: true });
     this.page = await this.context.newPage();
-    this.base = new BaseClass(this.page);
+    this.base = new BasePage(this.page);
     this.receipt = new RentReceiptPage(this.page);
     this.testData = testData;
 

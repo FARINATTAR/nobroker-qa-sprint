@@ -1,14 +1,14 @@
 const { test, expect } = require('@playwright/test');
 const readXlsxFile = require('read-excel-file/node');
 const path = require('path');
-const { BaseClass } = require('../BaseLibrary/BaseClass');
+const { BasePage } = require('../BaseClass/BasePage');
 const { RentReceiptPage } = require('../PageObject/PageObject');
-const commonData = require('../data/rent-receipt.json').validRentReceipt;
-const jsonData = require('../data/rent-receipt-ddt.json');
+const commonData = require('../../test-data/rent-receipt.json').validRentReceipt;
+const jsonData = require('../../test-data/rent-receipt-ddt.json');
 
 test.describe('NoBroker rent receipt data-driven tests', () => {
     test('DDT-01 - Populate valid rent receipt form from JSON data', async ({ page }) => {
-        const base = new BaseClass(page);
+        const base = new BasePage(page);
         const receipt = new RentReceiptPage(page);
 
         for (const testCase of jsonData.jsonFormCases) {
@@ -37,7 +37,13 @@ test.describe('NoBroker rent receipt data-driven tests', () => {
     });
 
     test('DDT-02 - Validate invalid owner PAN cases from Excel data', async ({ page }) => {
-        const workbookPath = path.join(__dirname, '..', 'data', 'rent-receipt-ddt.xlsx');
+        const workbookPath = path.join(
+            __dirname,
+            '..',
+            '..',
+            'test-data',
+            'rent-receipt-ddt.xlsx'
+        );
         const [worksheet] = await readXlsxFile(workbookPath, {
             sheet: 'Invalid PAN Cases'
         });
@@ -63,7 +69,7 @@ test.describe('NoBroker rent receipt data-driven tests', () => {
         })).filter(row => row.caseId || row.invalidPAN || row.expectedMessage);
         expect(testCases.length, 'Excel workbook must contain at least one test case').toBeGreaterThan(0);
 
-        const base = new BaseClass(page);
+        const base = new BasePage(page);
         const receipt = new RentReceiptPage(page);
 
         for (const { caseId, invalidPAN, expectedMessage } of testCases) {

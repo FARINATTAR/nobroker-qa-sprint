@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test:bdd": "cucumber-js",
-    "test:ddt": "playwright test tests/TestScript/DataDriven.spec.js"
+    "test:ddt": "playwright test BDD/tests/TestScript/DataDriven.spec.js"
   },
   "keywords": [],
   "author": "",

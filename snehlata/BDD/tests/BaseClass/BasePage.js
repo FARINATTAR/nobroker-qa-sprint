@@ -1,7 +1,5 @@
 
-const { test, expect } = require('@playwright/test');
-
-class BaseClass {
+class BasePage {
     constructor(page) {
         this.page = page;
     }
@@ -58,4 +56,4 @@ class BaseClass {
     }
 }
 
-module.exports = { BaseClass, test, expect };
+module.exports = { BasePage };
