@@ -1,6 +1,6 @@
 module.exports = {
     default: {
-        paths: ['BDD/features/**/*.feature'],
+        paths: ['BDD/features/rent-receipt.feature'],
         require: [
             'BDD/Hooks/**/*.js',
             'BDD/StepDefinitions/**/*.js'

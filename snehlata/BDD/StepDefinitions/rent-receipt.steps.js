@@ -30,16 +30,8 @@ When('I enter the invalid tenant phone from test data', async function () {
     );
 });
 
-When('I enter the zero rent amount from test data', async function () {
-    await this.receipt.fillRentAmount(
-        this.testData.negativeCases.zeroRentAmount
-    );
-});
-
-When('I enter the negative rent amount from test data', async function () {
-    await this.receipt.fillRentAmount(
-        this.testData.negativeCases.negativeRentAmount
-    );
+When('I enter {string} as the rent amount', async function (amount) {
+    await this.receipt.fillRentAmount(amount);
 });
 
 When('I enter the invalid date range from test data', async function () {
@@ -125,14 +117,8 @@ Then('the tenant phone field contains the invalid test value', async function ()
     );
 });
 
-Then('the rent amount field is empty', async function () {
-    await expect(this.receipt.rentAmount).toHaveValue('');
-});
-
-Then('the rent amount field contains the formatted negative test value', async function () {
-    await expect(this.receipt.rentAmount).toHaveValue(
-        this.testData.negativeCases.formattedNegativeRentAmount
-    );
+Then('the rent amount field displays {string}', async function (displayValue) {
+    await expect(this.receipt.rentAmount).toHaveValue(displayValue);
 });
 
 Then('both receipt date fields are visible', async function () {

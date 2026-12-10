@@ -1,0 +1,31 @@
+{
+  "planNames": [
+    "Freedom Plan",
+    "Relax Plan",
+    "MoneyBack Plan"
+  ],
+  "planData": [
+    {
+      "planName": "Freedom Plan",
+      "price": "1,649",
+      "contacts": "upto 25",
+      "benefit": "Get genuine house owner contacts matching your requirements"
+    },
+    {
+      "planName": "Relax Plan",
+      "price": "3,999",
+      "contacts": "upto 50",
+      "benefit": "Get Relationship Manager to help you SAVE time and money"
+    },
+    {
+      "planName": "MoneyBack Plan",
+      "price": "5,999",
+      "contacts": "upto 50",
+      "benefit": "Get Guaranteed home or 100% Refund"
+    }
+  ],
+  "faq": {
+    "question": "How does Assure / Relax / Freedom Plan compares?",
+    "answer": "Relax plan and Assure plan subscriber gets personalized services"
+  }
+}
