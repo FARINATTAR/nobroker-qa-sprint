@@ -1,0 +1,26 @@
+{
+  "jsonFormCases": [
+    {
+      "caseId": "JSON-01",
+      "tenantName": "Ananya Desai",
+      "email": "ananya.desai@example.com",
+      "rentAmount": "18000",
+      "formattedRentAmount": "18,000",
+      "startDate": "2026-05-01",
+      "startDateDisplay": "01/05/2026",
+      "endDate": "2026-05-31",
+      "endDateDisplay": "31/05/2026"
+    },
+    {
+      "caseId": "JSON-02",
+      "tenantName": "Karan Mehta",
+      "email": "karan.mehta@example.com",
+      "rentAmount": "22500",
+      "formattedRentAmount": "22,500",
+      "startDate": "2026-06-01",
+      "startDateDisplay": "01/06/2026",
+      "endDate": "2026-06-30",
+      "endDateDisplay": "30/06/2026"
+    }
+  ]
+}
