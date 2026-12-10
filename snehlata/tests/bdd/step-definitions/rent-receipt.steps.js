@@ -6,7 +6,7 @@ Given('I open the rent receipt generator', async function () {
 });
 
 Given('I fill the rent receipt form with valid details', async function () {
-    await this.receipt.fillRentReceiptForm();
+    await this.receipt.fillRentReceiptForm(this.testData.validRentReceipt);
 });
 
 When('I submit the rent receipt form', async function () {
@@ -24,33 +24,38 @@ When(
     }
 );
 
-When(
-    'I enter {string} as the tenant phone number',
-    async function (phoneNumber) {
-        await this.receipt.tenantPhone.fill(phoneNumber);
-    }
-);
-
-When('I enter {string} as the rent amount', async function (amount) {
-    await this.receipt.rentAmount.fill(amount);
+When('I enter the invalid tenant phone from test data', async function () {
+    await this.receipt.fillTenantPhone(
+        this.testData.negativeCases.invalidTenantPhone
+    );
 });
 
-When(
-    'I enter {string} as the receipt start date',
-    async function (date) {
-        await this.receipt.startDate.fill(date);
-    }
-);
+When('I enter the zero rent amount from test data', async function () {
+    await this.receipt.fillRentAmount(
+        this.testData.negativeCases.zeroRentAmount
+    );
+});
 
-When(
-    'I enter {string} as the receipt end date',
-    async function (date) {
-        await this.receipt.endDate.fill(date);
-    }
-);
+When('I enter the negative rent amount from test data', async function () {
+    await this.receipt.fillRentAmount(
+        this.testData.negativeCases.negativeRentAmount
+    );
+});
 
-When('I enter {string} as the owner PAN', async function (pan) {
-    await this.receipt.ownerPAN.fill(pan);
+When('I enter the invalid date range from test data', async function () {
+    const { startDate, endDate } = this.testData.negativeCases.invalidDateRange;
+    await this.receipt.fillReceiptStartDate(startDate);
+    await this.receipt.fillReceiptEndDate(endDate);
+});
+
+When('I enter the valid owner PAN from test data', async function () {
+    await this.receipt.fillOwnerPAN(this.testData.validRentReceipt.ownerPAN);
+});
+
+When('I enter the invalid owner PAN from test data', async function () {
+    await this.receipt.fillOwnerPAN(
+        this.testData.negativeCases.invalidOwnerPAN
+    );
 });
 
 Then('all rent receipt form fields are visible', async function () {
@@ -73,9 +78,29 @@ Then('all rent receipt form fields are visible', async function () {
     }
 });
 
-Then('the phone country code is {string}', async function (countryCode) {
+Then('the form is populated with the valid test data', async function () {
+    const data = this.testData.validRentReceipt;
+    const expected = this.testData.expected;
+
+    await expect(this.receipt.tenantName).toHaveValue(data.tenantName);
+    await expect(this.receipt.ownerName).toHaveValue(data.ownerName);
+    await expect(this.receipt.tenantPhone).toHaveValue(data.tenantPhone);
+    await expect(this.receipt.ownerPhone).toHaveValue(data.ownerPhone);
+    await expect(this.receipt.rentAmount).toHaveValue(expected.formattedRentAmount);
+    await expect(this.receipt.ownerPAN).toHaveValue(data.ownerPAN);
+    await expect(this.receipt.propertyAddress).toHaveValue(data.propertyAddress);
+    await expect(this.receipt.ownerAddress).toHaveValue(data.ownerAddress);
+    await expect(this.receipt.startDate).toHaveValue(expected.startDateDisplay);
+    await expect(this.receipt.endDate).toHaveValue(expected.endDateDisplay);
+    await expect(this.receipt.email).toHaveValue(data.email);
+});
+
+Then('the phone country code from test data is displayed', async function () {
     await expect(
-        this.page.getByText(countryCode, { exact: true }).first()
+        this.page.getByText(
+            this.testData.expected.phoneCountryCode,
+            { exact: true }
+        ).first()
     ).toBeVisible();
 });
 
@@ -87,45 +112,52 @@ Then('rent receipt output is visible', async function () {
 
 Then('a required field message is visible', async function () {
     await expect(
-        this.page.getByText('This is required field', { exact: true }).first()
+        this.page.getByText(
+            this.testData.expected.requiredFieldMessage,
+            { exact: true }
+        ).first()
     ).toBeVisible();
 });
 
-Then(
-    'the tenant phone field contains {string}',
-    async function (phoneNumber) {
-        await expect(this.receipt.tenantPhone).toHaveValue(phoneNumber);
-    }
-);
+Then('the tenant phone field contains the invalid test value', async function () {
+    await expect(this.receipt.tenantPhone).toHaveValue(
+        this.testData.negativeCases.invalidTenantPhone
+    );
+});
 
 Then('the rent amount field is empty', async function () {
     await expect(this.receipt.rentAmount).toHaveValue('');
 });
 
-Then(
-    'the rent amount field contains {string}',
-    async function (amount) {
-        await expect(this.receipt.rentAmount).toHaveValue(amount);
-    }
-);
+Then('the rent amount field contains the formatted negative test value', async function () {
+    await expect(this.receipt.rentAmount).toHaveValue(
+        this.testData.negativeCases.formattedNegativeRentAmount
+    );
+});
 
 Then('both receipt date fields are visible', async function () {
     await expect(this.receipt.startDate).toBeVisible();
     await expect(this.receipt.endDate).toBeVisible();
 });
 
-Then('the owner PAN field contains {string}', async function (pan) {
-    await expect(this.receipt.ownerPAN).toHaveValue(pan);
+Then('the owner PAN field contains the valid test PAN', async function () {
+    await expect(this.receipt.ownerPAN).toHaveValue(
+        this.testData.validRentReceipt.ownerPAN
+    );
 });
 
 Then('an invalid PAN message is visible', async function () {
     await expect(
-        this.page.getByText('Enter Valid PAN Number', { exact: true })
+        this.page.getByText(
+            this.testData.expected.invalidPANMessage,
+            { exact: true }
+        )
     ).toBeVisible();
 });
 
 Then('any downloaded file is a PDF', function () {
     if (this.download) {
-        expect(this.download.suggestedFilename().toLowerCase()).toContain('.pdf');
+        expect(this.download.suggestedFilename().toLowerCase())
+            .toContain(this.testData.expected.pdfExtension);
     }
 });

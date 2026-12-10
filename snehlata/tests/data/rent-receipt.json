@@ -1,0 +1,35 @@
+{
+  "validRentReceipt": {
+    "tenantName": "Sneha Patil",
+    "ownerName": "Rahul Sharma",
+    "tenantPhone": "9876543210",
+    "ownerPhone": "9876501234",
+    "rentAmount": "15000",
+    "ownerPAN": "ABCDE1234F",
+    "propertyAddress": "Pune, Maharashtra",
+    "ownerAddress": "Mumbai, Maharashtra",
+    "startDate": "2026-04-01",
+    "endDate": "2026-04-30",
+    "email": "sneha.test@example.com"
+  },
+  "negativeCases": {
+    "invalidTenantPhone": "abc123",
+    "zeroRentAmount": "0",
+    "negativeRentAmount": "-5000",
+    "formattedNegativeRentAmount": "-5,000",
+    "invalidDateRange": {
+      "startDate": "2026-04-30",
+      "endDate": "2026-04-01"
+    },
+    "invalidOwnerPAN": "123ABC"
+  },
+  "expected": {
+    "phoneCountryCode": "+91",
+    "requiredFieldMessage": "This is required field",
+    "invalidPANMessage": "Enter Valid PAN Number",
+    "formattedRentAmount": "15,000",
+    "startDateDisplay": "01/04/2026",
+    "endDateDisplay": "30/04/2026",
+    "pdfExtension": ".pdf"
+  }
+}

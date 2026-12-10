@@ -4,6 +4,7 @@ const { test, expect, BaseClass } =
 
 const { RentReceiptPage } =
     require('../PageObject/PageObject');
+const testData = require('../data/rent-receipt.json');
 
 test.describe('TS_02 - Rent Receipt Generator', () => {
 
@@ -64,7 +65,7 @@ test.describe('TS_02 - Rent Receipt Generator', () => {
     // TC_03 - Verify valid receipt generation
     test('TC_03 - Generate rent receipt with valid details', async ({ page }) => {
 
-        await receipt.fillRentReceiptForm();
+        await receipt.fillRentReceiptForm(testData.validRentReceipt);
 
         await receipt.generateReceipt();
 
@@ -121,7 +122,7 @@ test.describe('TS_02 - Rent Receipt Generator', () => {
     // TC_08 - Verify valid PAN number
     test('TC_08 - Verify valid owner PAN number', async ({ page }) => {
 
-        await receipt.fillRentReceiptForm();
+        await receipt.fillRentReceiptForm(testData.validRentReceipt);
 
         await receipt.ownerPAN.fill('ABCDE1234F');
 
@@ -148,7 +149,7 @@ test.describe('TS_02 - Rent Receipt Generator', () => {
     // TC_10 - Verify PDF and print layout
     test('TC_10 - Verify receipt PDF or print output', async ({ page }) => {
 
-        await receipt.fillRentReceiptForm();
+        await receipt.fillRentReceiptForm(testData.validRentReceipt);
 
         const downloadPromise = page.waitForEvent('download', {
             timeout: 10000

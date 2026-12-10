@@ -34,28 +34,84 @@ class RentReceiptPage {
         });
     }
 
-    async fillRentReceiptForm() {
-        await this.tenantName.fill('Sneha Patil');
-        await this.ownerName.fill('Rahul Sharma');
+    async fillRentReceiptForm(data) {
+        await this.tenantName.fill(data.tenantName);
+        await this.ownerName.fill(data.ownerName);
+        await this.tenantPhone.fill(data.tenantPhone);
+        await this.ownerPhone.fill(data.ownerPhone);
+        await this.rentAmount.fill(data.rentAmount);
+        await this.ownerPAN.fill(data.ownerPAN);
+        await this.propertyAddress.fill(data.propertyAddress);
+        await this.ownerAddress.fill(data.ownerAddress);
+        await this.email.fill(data.email);
+        await this.selectDate(this.startDate, data.startDate);
+        await this.selectDate(this.endDate, data.endDate);
+    }
 
-        await this.tenantPhone.fill('9876543210');
-        await this.ownerPhone.fill('9876501234');
+    async fillTenantPhone(phoneNumber) {
+        await this.tenantPhone.fill(phoneNumber);
+    }
 
-        await this.rentAmount.fill('15000');
-        await this.ownerPAN.fill('ABCDE1234F');
+    async fillRentAmount(amount) {
+        await this.rentAmount.fill(amount);
+    }
 
-        await this.propertyAddress.fill(
-            'Pune, Maharashtra'
+    async fillReceiptStartDate(date) {
+        await this.selectDate(this.startDate, date);
+    }
+
+    async fillReceiptEndDate(date) {
+        await this.selectDate(this.endDate, date);
+    }
+
+    async fillOwnerPAN(pan) {
+        await this.ownerPAN.fill(pan);
+    }
+
+    async selectDate(locator, dateValue) {
+        const [year, month, day] = dateValue.split('-').map(Number);
+        const target = new Date(Date.UTC(year, month - 1, day));
+
+        if (
+            target.getUTCFullYear() !== year ||
+            target.getUTCMonth() !== month - 1 ||
+            target.getUTCDate() !== day
+        ) {
+            throw new Error(`Invalid date in test data: "${dateValue}"`);
+        }
+
+        await locator.click();
+
+        const monthCaption = this.page.locator(
+            '.react-datepicker__current-month'
         );
+        await monthCaption.waitFor({ state: 'visible' });
 
-        await this.ownerAddress.fill(
-            'Mumbai, Maharashtra'
+        const displayedMonth = (await monthCaption.textContent()).trim();
+        const match = displayedMonth.match(/^([A-Za-z]+)\s+(\d{4})$/);
+        if (!match) {
+            throw new Error(
+                `Unable to read displayed date-picker month: "${displayedMonth}"`
+            );
+        }
+
+        const displayedDate = new Date(
+            Date.parse(`${match[1]} 1, ${match[2]}`)
         );
+        const monthDifference =
+            (year - displayedDate.getFullYear()) * 12 +
+            (month - 1 - displayedDate.getMonth());
+        const navigationButton = this.page.getByRole('button', {
+            name: monthDifference < 0 ? 'Previous Month' : 'Next month'
+        });
 
-        await this.startDate.fill('2026-04-01');
-        await this.endDate.fill('2026-04-30');
+        for (let index = 0; index < Math.abs(monthDifference); index += 1) {
+            await navigationButton.click();
+        }
 
-        await this.email.fill('sneha.test@example.com');
+        await this.page.locator(
+            `.react-datepicker__day:not(.react-datepicker__day--outside-month)[aria-label="day-${day}"]`
+        ).click();
     }
 
     async generateReceipt() {
