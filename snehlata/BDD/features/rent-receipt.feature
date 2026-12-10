@@ -18,7 +18,8 @@ Feature: NoBroker rent receipt generator
     And I submit the rent receipt form
     Then rent receipt output is visible
 
-  Scenario: Show required field validation when submitting an empty form
+  @negative
+  Scenario: Reject submission when required fields are empty
     When I submit the rent receipt form
     Then a required field message is visible
 
@@ -42,7 +43,8 @@ Feature: NoBroker rent receipt generator
     Then the owner PAN field contains the valid test PAN
     When I submit the rent receipt form
 
-  Scenario: Show validation for an invalid owner PAN
+  @negative
+  Scenario: Reject an invalid owner PAN
     When I enter the invalid owner PAN from test data
     And I submit the rent receipt form
     Then an invalid PAN message is visible

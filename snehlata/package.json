@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test:bdd": "cucumber-js",
+    "test:bdd:negative": "cucumber-js --tags @negative",
     "test:ddt": "playwright test BDD/tests/TestScript/DataDriven.spec.js"
   },
   "keywords": [],
