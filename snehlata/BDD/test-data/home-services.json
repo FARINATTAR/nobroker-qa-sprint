@@ -1,0 +1,22 @@
+{
+  "categories": [
+    {
+      "name": "Home Cleaning",
+      "offer": "60% Off"
+    },
+    {
+      "name": "Packers & Movers",
+      "offer": "Lowest Quote"
+    },
+    {
+      "name": "Painting",
+      "offer": "15% Off"
+    }
+  ],
+  "negativeCases": {
+    "invalidMobile": "999"
+  },
+  "expected": {
+    "invalidPhoneMessage": "Please enter valid phone number"
+  }
+}
