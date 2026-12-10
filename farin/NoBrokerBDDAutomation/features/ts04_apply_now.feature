@@ -19,10 +19,12 @@ Feature: TS_HomeLoan_04 Apply Now Eligibility Form
     When the user fills Apply Now form with invalid details and submits:
       | name       | mobile | email |
       | Farin Test | 12345  | test@ |
-    Then the Apply Now form should not submit and stay on Home Loan page
+    Then the Apply Now form should show the invalid mobile caution message
+    But it should not submit and stay on Home Loan page
 
   # TC_03: Negative - Static Scenario (Blank Submit)
   @ts04 @negative @static
   Scenario: Verify Apply Now form blocks blank submission
     When the user clicks Apply Now without filling any fields
-    Then the Apply Now form should not submit and stay on Home Loan page
+    Then the Apply Now form should show validation caution messages
+    But it should not submit and stay on Home Loan page

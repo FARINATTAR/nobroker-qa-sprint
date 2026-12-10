@@ -40,7 +40,28 @@ When('the user clicks Apply Now without filling any fields', async function () {
   await this.page.waitForTimeout(600);
 });
 
-// Shared assertion for blocked invalid/blank form submission
+// TC_02: Invalid mobile caution message
+Then('the Apply Now form should show the invalid mobile caution message', async function () {
+  const mobileError = this.page.getByText('Please enter a valid 10-digit mobile number', { exact: false }).first();
+  assert.strictEqual(await this.applyNowPage.isVisible(mobileError), true, 'Invalid mobile caution message should be visible');
+});
+
+// TC_03: Validation caution messages for blank submission
+Then('the Apply Now form should show validation caution messages', async function () {
+  const nameError = this.page.getByText('Please enter your full name', { exact: false }).first();
+  const mobileError = this.page.getByText('Please enter a valid 10-digit mobile number', { exact: false }).first();
+  assert.strictEqual(await this.applyNowPage.isVisible(nameError), true, 'Full name caution message should be visible');
+  assert.strictEqual(await this.applyNowPage.isVisible(mobileError), true, 'Mobile number caution message should be visible');
+});
+
+Then('it should not submit and stay on Home Loan page', async function () {
+  const currentUrl = this.page.url();
+  assert.ok(currentUrl.includes('home-loan'), `Expected to remain on home-loan page, got: ${currentUrl}`);
+  const isFormStillVisible = await this.applyNowPage.isVisible(this.applyNowPage.fullNameInput);
+  assert.strictEqual(isFormStillVisible, true, 'Apply Now form should still be visible');
+});
+
+// Shared assertion for blocked invalid form submission
 Then('the Apply Now form should not submit and stay on Home Loan page', async function () {
   const currentUrl = this.page.url();
   assert.ok(currentUrl.includes('home-loan'), `Expected to remain on home-loan page, got: ${currentUrl}`);

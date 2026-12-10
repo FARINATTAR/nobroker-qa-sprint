@@ -23,9 +23,20 @@ class ApplyNowPage extends BasePage {
    * @param {string} email
    */
   async fillApplyNowForm(name, mobile, email) {
+    await this.fullNameInput.waitFor({ state: 'visible', timeout: 10000 });
+    await this.clickElement(this.fullNameInput);
     await this.fillInput(this.fullNameInput, name);
+    await this.page.waitForTimeout(150);
     await this.fillInput(this.mobileInput, mobile);
+    await this.page.waitForTimeout(150);
     await this.fillInput(this.emailInput, email);
+    await this.page.waitForTimeout(150);
+
+    // Re-fill full name if initial React hydration cleared it during typing
+    if ((await this.getInputValue(this.fullNameInput)) !== String(name)) {
+      await this.fillInput(this.fullNameInput, name);
+      await this.page.waitForTimeout(150);
+    }
   }
 
   /**

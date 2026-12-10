@@ -42,7 +42,8 @@ Then('the FAQ section should be visible on the page', async function () {
 
 // TC_03: Page Refresh & NoBroker Logo Click
 When('the user refreshes the Home Loan page', async function () {
-  await this.page.reload({ waitUntil: 'domcontentloaded' });
+  await this.page.evaluate(() => window.location.reload());
+  await this.page.waitForLoadState('domcontentloaded');
   await this.page.waitForTimeout(1000);
 });
 

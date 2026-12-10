@@ -46,20 +46,37 @@ class HomeLoanPage extends BasePage {
    * @param {string} cityName
    */
   async selectCityIfPopupVisible(cityName = 'Mumbai') {
-    const popupVisible = await this.isVisible(this.citySearchInput);
-    if (popupVisible) {
-      await this.fillInput(this.citySearchInput, cityName);
-      await this.page.waitForTimeout(800);
-      const cityOption = this.page.getByText(cityName, { exact: false }).first();
+    const modalRoot = this.page.locator('#modal-root');
+    await this.citySearchInput.waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
+
+    const hasSearchInput = await this.isVisible(this.citySearchInput);
+    const hasModalContent = (await modalRoot.innerText().catch(() => '')).trim().length > 0;
+
+    if (hasSearchInput || hasModalContent) {
+      if (hasSearchInput) {
+        await this.fillInput(this.citySearchInput, cityName);
+        await this.page.waitForTimeout(800);
+      }
+
+      const cityOption = modalRoot.getByText(cityName, { exact: false }).first();
       if (await cityOption.isVisible().catch(() => false)) {
         await cityOption.click();
         await this.page.waitForTimeout(400);
       }
-      if (await this.citySubmitButton.isVisible().catch(() => false)) {
-        if (await this.citySubmitButton.isEnabled({ timeout: 2000 }).catch(() => false)) {
-          await this.citySubmitButton.click();
+
+      const submitBtn = modalRoot.getByRole('button', { name: 'Submit' });
+      if (await submitBtn.isVisible().catch(() => false)) {
+        if (await submitBtn.isEnabled({ timeout: 2000 }).catch(() => false)) {
+          await submitBtn.click();
           await this.page.waitForTimeout(800);
         }
+      }
+
+      // Ensure modal overlay does not remain blocking subsequent clicks
+      const stillOpen = (await modalRoot.innerText().catch(() => '')).trim().length > 0;
+      if (stillOpen) {
+        await this.page.keyboard.press('Escape').catch(() => {});
+        await this.page.waitForTimeout(400);
       }
     }
   }
@@ -95,6 +112,14 @@ class HomeLoanPage extends BasePage {
       interestRate: await this.getInputValue(this.interestRateInput),
       tenure: await this.getInputValue(this.tenureInput)
     };
+  }
+
+  /**
+   * Read the visible text of the EMI Calculator section.
+   * @returns {Promise<string>}
+   */
+  async getEmiSectionText() {
+    return await this.loanAmountInput.locator('xpath=ancestor::div[4]').innerText().catch(() => '');
   }
 }
 
