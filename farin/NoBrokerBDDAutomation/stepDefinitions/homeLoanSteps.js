@@ -3,6 +3,7 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
 const path = require('path');
 const { readExcelData } = require('../utils/excelReader');
+const { readJsonData } = require('../utils/jsonReader');
 
 // Shared Background steps (used across feature files)
 Given('the user opens the NoBroker Home Loan page', async function () {
@@ -106,5 +107,25 @@ Then('I should see the Monthly EMI section for every Excel row', async function 
   assert.ok(this.excelResults.length > 0, 'Excel rows should not be empty');
   for (const visible of this.excelResults) {
     assert.strictEqual(visible, true, 'Monthly EMI section should be visible for every Excel row');
+  }
+});
+
+// Data-Driven from JSON
+When('I test EMI calculation using JSON file {string}', async function (fileName) {
+  const jsonPath = path.join(__dirname, '..', 'data', fileName);
+  const testRows = readJsonData(jsonPath);
+  this.jsonResults = [];
+
+  for (const row of testRows) {
+    await this.homeLoanPage.enterEmiDetails(row.loanAmount, row.interestRate, row.tenure);
+    const isEmiVisible = await this.homeLoanPage.isVisible(this.homeLoanPage.monthlyEmiLabel);
+    this.jsonResults.push(isEmiVisible);
+  }
+});
+
+Then('I should see the Monthly EMI section for every JSON row', async function () {
+  assert.ok(this.jsonResults.length > 0, 'JSON rows should not be empty');
+  for (const visible of this.jsonResults) {
+    assert.strictEqual(visible, true, 'Monthly EMI section should be visible for every JSON row');
   }
 });

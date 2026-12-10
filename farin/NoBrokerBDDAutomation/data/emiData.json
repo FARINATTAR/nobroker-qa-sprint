@@ -1,0 +1,14 @@
+[
+  {
+    "city": "Pune",
+    "loanAmount": "4500000",
+    "interestRate": "8.75",
+    "tenure": "20"
+  },
+  {
+    "city": "Hyderabad",
+    "loanAmount": "2500000",
+    "interestRate": "9.2",
+    "tenure": "15"
+  }
+]

@@ -41,7 +41,13 @@ Feature: NoBroker Home Loan EMI Calculator
     Then the Loan Amount box should stay empty or reset back safely
 
   # TC_HL_15, TC_HL_16: Positive - Data-Driven from Excel
-  @Regression @Functional @Positive @DataDriven
+  @Regression @Functional @Positive @DataDriven @Excel
   Scenario: Check EMI Calculator using data from Excel file
     When I test EMI calculation using Excel sheet "EMIData"
     Then I should see the Monthly EMI section for every Excel row
+
+  # TC_HL_15, TC_HL_16: Positive - Data-Driven from JSON
+  @Regression @Functional @Positive @DataDriven @JSON
+  Scenario: Check EMI Calculator using data from JSON file
+    When I test EMI calculation using JSON file "emiData.json"
+    Then I should see the Monthly EMI section for every JSON row
