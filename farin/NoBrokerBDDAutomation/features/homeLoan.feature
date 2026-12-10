@@ -1,3 +1,4 @@
+@ts02
 Feature: NoBroker Home Loan EMI Calculator
   As a user on NoBroker Home Loan
   I want to verify the EMI Calculator with valid, invalid, parametrized, and Excel data
