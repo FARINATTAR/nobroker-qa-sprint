@@ -50,6 +50,8 @@ Then('the Apply Now form should show the invalid mobile caution message', async 
 Then('the Apply Now form should show validation caution messages', async function () {
   const nameError = this.page.getByText('Please enter your full name', { exact: false }).first();
   const mobileError = this.page.getByText('Please enter a valid 10-digit mobile number', { exact: false }).first();
+  await nameError.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  await mobileError.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
   assert.strictEqual(await this.applyNowPage.isVisible(nameError), true, 'Full name caution message should be visible');
   assert.strictEqual(await this.applyNowPage.isVisible(mobileError), true, 'Mobile number caution message should be visible');
 });

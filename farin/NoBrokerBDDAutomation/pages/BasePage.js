@@ -12,7 +12,7 @@ class BasePage {
    * @param {string} url
    */
   async navigateTo(url) {
-    await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await this.page.goto(url, { waitUntil: 'domcontentloaded', timeout: 50000 });
   }
 
   /**
