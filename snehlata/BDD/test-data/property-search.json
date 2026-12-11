@@ -1,0 +1,15 @@
+{
+  "searchCases": [
+    {
+      "transaction": "Rent",
+      "locality": "Kammanahalli"
+    },
+    {
+      "transaction": "Buy",
+      "locality": "Whitefield"
+    }
+  ],
+  "validation": {
+    "missingLocality": "Please enter locality"
+  }
+}
