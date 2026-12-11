@@ -1,0 +1,26 @@
+{
+  "name": "team3_nobroker",
+  "version": "1.0.0",
+  "description": "Playwright test suite for NoBroker Corporate Partnership scenarios",
+  "scripts": {
+    "test": "playwright test",
+    "test:corporate": "playwright test",
+    "test:positive": "playwright test --grep @Positive",
+    "test:negative": "playwright test --grep @Negative",
+    "test:headed": "playwright test --headed",
+    "test:all": "npm run test && npm run test:cucumber",
+    "test:cucumber": "cucumber-js --config cucumber.js",
+    "test:cucumber:positive": "cucumber-js --config cucumber.js --tags @Positive",
+    "test:cucumber:negative": "cucumber-js --config cucumber.js --tags @Negative",
+    "auth:save": "node scripts/saveAuthState.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}

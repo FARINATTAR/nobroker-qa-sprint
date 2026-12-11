@@ -1,0 +1,23 @@
+{
+  "homepageNavCase": {
+    "ctaText": "Post Free Property Ad",
+    "expectedPath": "/list-your-property-for-rent-sale",
+    "expectedHeading": "Sell or Rent your Property For Free"
+  },
+  "adTypeSwitchCases": {
+    "DD_FL_03_01": {
+      "propertyType": "Residential",
+      "expectedAdTypes": ["Rent", "Resale", "PG/Hostel", "Flatmates"]
+    },
+    "DD_FL_03_02": {
+      "propertyType": "Commercial",
+      "expectedAdTypes": ["Rent", "Sale"]
+    }
+  },
+  "blankValidationCase": {
+    "city": "Pune",
+    "propertyType": "Residential",
+    "adType": "Rent",
+    "expectedErrors": ["Enter your name", "Enter valid mobile number"]
+  }
+}

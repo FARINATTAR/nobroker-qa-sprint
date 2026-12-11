@@ -1,0 +1,7 @@
+caseId,testCaseId,city,propertyType,adType,name,mobile,expectedError,nameFillChar,inputLength,expectedMaxLength
+DD_FL_06_01,TC_FL_06,Pune,Residential,Rent,Test User,12345,Enter valid mobile number,,,
+DD_FL_06_02,TC_FL_06,Bangalore,Residential,Rent,Test User,999,Enter valid mobile number,,,
+DD_FL_06_03,TC_FL_06,Mumbai,Commercial,Rent,Test User,123456789,Enter valid mobile number,,,
+DD_FL_09_01,TC_FL_09,Pune,Residential,Rent,,,,A,40,40
+DD_FL_09_02,TC_FL_09,Pune,Residential,Rent,,,,A,41,40
+DD_FL_09_03,TC_FL_09,Pune,Residential,Rent,,,,A,100,40
