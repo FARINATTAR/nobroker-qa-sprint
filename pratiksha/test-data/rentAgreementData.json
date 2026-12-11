@@ -1,0 +1,33 @@
+{
+  "puneStaticCase": {
+    "route": "/rental-agreement-in-pune",
+    "city": "Pune",
+    "stampDuty": "0.25%",
+    "registrationFees": ["1,000", "500"],
+    "biometricKeywords": ["biometric", "aadhaar", "doorstep"]
+  },
+  "cityFlowCases": {
+    "DD_RA_02_01": {
+      "city": "Bangalore",
+      "expectedUrlPart": "/rental-agreement-in-bangalore",
+      "ctaText": "Start Creating Agreement"
+    },
+    "DD_RA_02_02": {
+      "city": "Pune",
+      "expectedUrlPart": "/rental-agreement-in-pune",
+      "ctaText": "Start Creating Agreement"
+    }
+  },
+  "faqCases": {
+    "DD_RA_09_01": {
+      "city": "Pune",
+      "route": "/rental-agreement-in-pune",
+      "unexpectedCity": "Bangalore"
+    },
+    "DD_RA_09_02": {
+      "city": "Mumbai",
+      "route": "/rental-agreement-in-mumbai",
+      "unexpectedCity": "Bangalore"
+    }
+  }
+}

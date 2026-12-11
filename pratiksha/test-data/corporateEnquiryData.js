@@ -1,0 +1,36 @@
+module.exports = {
+  supportedCities: [
+    'Bengaluru',
+    'Mumbai',
+    'Delhi',
+    'Hyderabad',
+    'Ahmedabad',
+    'Chennai',
+    'Kolkata',
+    'Pune',
+    'Jaipur',
+    'Surat',
+  ],
+  validEnquiry: {
+    name: 'Rahul Sharma',
+    company: 'ABC Pvt Ltd',
+    phone: '9876543210',
+    email: 'rahul@abc.com',
+    city: 'Pune',
+    employees: '50',
+  },
+  invalidInputs: {
+    shortPhone: '12345',
+    alphabeticPhone: 'abcde',
+    invalidEmail: 'invalid-email',
+    zeroEmployees: '0',
+    negativeEmployees: '-5',
+  },
+  longCompanyName150: 'A'.repeat(150),
+  corporateOffers: {
+    contactEmail: 'corporaterequests@nobroker.in',
+    expectedSteps: ['Step 1', 'Step 2', 'Step 3', 'Step 4'],
+    discountText: '15% OFF',
+    vipText: 'VIP',
+  },
+};

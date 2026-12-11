@@ -1,0 +1,37 @@
+{
+  "solutionsPage": {
+    "formHeading": "Loved what you saw?",
+    "formSubHeading": "time to get started!",
+    "submitButtonText": "Connect with us",
+    "expectedFieldCount": 6,
+    "validationBorderColor": "rgb(255, 0, 0)",
+    "requiredNameFieldKey": "name",
+    "defaultCityOptionValue": "hidden",
+    "supportedCities": [
+      "Bengaluru",
+      "Mumbai",
+      "Delhi",
+      "Hyderabad",
+      "Ahmedabad",
+      "Chennai",
+      "Kolkata",
+      "Pune",
+      "Jaipur",
+      "Surat"
+    ],
+    "citySelectionCases": {
+      "TC_CE_02": {
+        "city": "Pune",
+        "expectedValue": "pune",
+        "sampleCities": ["Bengaluru", "Mumbai", "Pune"]
+      }
+    }
+  },
+  "corporateOffers": {
+    "howItWorksHeading": "How it works?",
+    "contactEmail": "corporaterequests@nobroker.in",
+    "expectedSteps": ["Step 1", "Step 2", "Step 3", "Step 4"],
+    "discountText": "15% OFF",
+    "vipText": "VIP"
+  }
+}
