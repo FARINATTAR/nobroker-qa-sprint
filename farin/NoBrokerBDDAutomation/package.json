@@ -4,9 +4,11 @@
   "description": "Playwright + Cucumber BDD Automation for NoBroker Home Loan (Sprint 3-5)",
   "scripts": {
     "test": "cucumber-js",
-    "test:chrome": "set BROWSER=chromium&& npx cucumber-js",
-    "test:firefox": "set BROWSER=firefox&& npx cucumber-js",
-    "test:webkit": "set BROWSER=webkit&& npx cucumber-js"
+    "test:parallel": "cucumber-js --parallel 3",
+    "test:cross-browser": "node runner.js",
+    "test:chrome": "node runner.js --single chromium",
+    "test:firefox": "node runner.js --single firefox",
+    "test:webkit": "node runner.js --single webkit"
   },
   "dependencies": {},
   "devDependencies": {

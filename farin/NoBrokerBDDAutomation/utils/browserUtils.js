@@ -1,5 +1,7 @@
-// Browser utility for cross-browser testing (Chromium, Firefox, WebKit)
+// Browser utility for cross-browser testing (Chromium, Firefox, WebKit) with video recording
 const { chromium, firefox, webkit } = require('playwright');
+const fs = require('fs');
+const path = require('path');
 
 /**
  * Launch a Playwright browser instance based on the browser name.
@@ -28,9 +30,17 @@ async function launchBrowser(browserName = process.env.BROWSER || 'chromium') {
     slowMo
   });
 
-  // Create a fresh browser context and page
+  // Ensure video output directory exists
+  const videoDir = path.join(__dirname, '..', 'reports', 'videos');
+  fs.mkdirSync(videoDir, { recursive: true });
+
+  // Create a fresh browser context with video recording enabled
   const context = await browser.newContext({
-    viewport: { width: 1366, height: 768 }
+    viewport: { width: 1366, height: 768 },
+    recordVideo: {
+      dir: videoDir,
+      size: { width: 1366, height: 768 }
+    }
   });
   const page = await context.newPage();
 

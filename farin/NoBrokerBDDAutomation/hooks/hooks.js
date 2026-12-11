@@ -22,6 +22,9 @@ Before(async function () {
 });
 
 After(async function () {
-  // Always close the browser after scenario completion
+  // Close context first so Playwright flushes and saves the scenario video recording
+  if (this.context) {
+    await this.context.close().catch(() => {});
+  }
   await closeBrowser(this.browser);
 });
