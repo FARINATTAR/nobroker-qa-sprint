@@ -21,7 +21,24 @@ class BasePage {
    */
   async clickElement(locator) {
     await locator.scrollIntoViewIfNeeded();
-    await locator.click();
+    try {
+      await locator.click({ timeout: 8000 });
+    } catch (err) {
+      // Dismiss late-appearing #modal-root city overlay if it intercepted the click
+      const modalRoot = this.page.locator('#modal-root');
+      if ((await modalRoot.innerText().catch(() => '')).trim().length > 0) {
+        const mumbai = modalRoot.getByText('Mumbai', { exact: false }).first();
+        if (await mumbai.isVisible().catch(() => false)) {
+          await mumbai.click().catch(() => {});
+        } else {
+          await this.page.keyboard.press('Escape').catch(() => {});
+        }
+        await this.page.waitForTimeout(500);
+        await locator.click();
+      } else {
+        throw err;
+      }
+    }
   }
 
   /**
