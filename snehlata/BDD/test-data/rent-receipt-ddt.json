@@ -2,8 +2,8 @@
   "jsonFormCases": [
     {
       "caseId": "JSON-01",
-      "tenantName": "Ananya Desai",
-      "email": "ananya.desai@example.com",
+      "tenantName": "Ananya",
+      "email": "ananya@example.com",
       "rentAmount": "18000",
       "formattedRentAmount": "18,000",
       "startDate": "2026-05-01",
@@ -13,8 +13,8 @@
     },
     {
       "caseId": "JSON-02",
-      "tenantName": "Karan Mehta",
-      "email": "karan.mehta@example.com",
+      "tenantName": "XYZ",
+      "email": "xyz@example.com",
       "rentAmount": "22500",
       "formattedRentAmount": "22,500",
       "startDate": "2026-06-01",

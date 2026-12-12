@@ -34,11 +34,11 @@ Then('a valid phone number error is displayed', async function () {
     );
 });
 
-When('I open the FAQ {string}', async function (question) {
+When('I open the Home Services FAQ {string}', async function (question) {
     await this.homeServices.openFaq(question);
 });
 
-Then('the corresponding FAQ answer is visible', async function () {
+Then('the Home Services FAQ answer is visible', async function () {
     await expect(this.homeServices.activeFaqAnswer).toBeVisible();
 });
 

@@ -1,23 +1,26 @@
 const { After, Before, setDefaultTimeout } = require('@cucumber/cucumber');
-const { chromium } = require('@playwright/test');
 const { HomeServicesPage } = require('../tests/PageObject/HomeServicesPage');
+const {
+    captureFailureArtifacts,
+    closeBrowserSession,
+    createBrowserSession
+} = require('../tests/Utils/BrowserUtils');
 const testData = require('../test-data/home-services.json');
 
 setDefaultTimeout(150000);
 
 Before({ tags: '@homeServices' }, async function () {
-    this.browser = await chromium.launch({ headless: false });
-    this.context = await this.browser.newContext();
-    this.page = await this.context.newPage();
+    const session = await createBrowserSession();
+    this.browser = session.browser;
+    this.context = session.context;
+    this.page = session.page;
     this.homeServices = new HomeServicesPage(this.page);
     this.testData = testData;
 });
 
-After({ tags: '@homeServices' }, async function () {
-    if (this.context) {
-        await this.context.close();
+After({ tags: '@homeServices' }, async function ({ result, pickle }) {
+    if (result?.status === 'FAILED') {
+        await captureFailureArtifacts(this.page, pickle.name);
     }
-    if (this.browser) {
-        await this.browser.close();
-    }
+    await closeBrowserSession(this);
 });

@@ -6,12 +6,12 @@ Feature: NoBroker tenant plans
   Background:
     Given I open the tenant plans page
 
-  @positive @tenantPlans
-  Scenario: Verify tenant plans page displays all plans
+  @positive @tenantPlans @TP_01
+  Scenario: TP_01 - Verify tenant plans page displays all plans
     Then the Freedom, Relax, and MoneyBack plans are visible
 
-  @parameterized @tenantPlans
-  Scenario Outline: Verify plan details and contact limits
+  @parameterized @tenantPlans @TP_02
+  Scenario Outline: TP_02 - Verify plan details and contact limits
     When I view the "<planName>" plan
     Then the plan shows "<contactLimit>" owner contacts
     And the plan shows the benefit "<benefit>"
@@ -22,16 +22,16 @@ Feature: NoBroker tenant plans
       | Relax Plan     | upto 50      | Get Relationship Manager to help you SAVE time and money |
       | MoneyBack Plan | upto 50      | Get Guaranteed home or 100% Refund                       |
 
-  @negative @tenantPlans
-  Scenario: Require login before subscribing to a plan
+  @negative @tenantPlans @TP_06
+  Scenario: TP_06 - Require login before subscribing to a plan
     When I subscribe to the "Freedom Plan"
     Then the login or sign-up dialog is visible
 
-  @positive @tenantPlans
-  Scenario: Expand a tenant plan FAQ
-    When I open the FAQ "How does Assure / Relax / Freedom Plan compares?"
-    Then the corresponding FAQ answer is visible
+  @positive @tenantPlans @TP_04
+  Scenario: TP_04 - Expand a tenant plan FAQ
+    When I open the tenant plan FAQ "How does Assure / Relax / Freedom Plan compares?"
+    Then the tenant plan FAQ answer is visible
 
-  @ddt @json @excel @tenantPlans
-  Scenario: Validate tenant plan data from JSON and Excel
+  @ddt @json @excel @tenantPlans @TP_01 @TP_02
+  Scenario: TP_01/TP_02 - Validate tenant plan data from JSON and Excel
     Then plan prices and contact limits match JSON and Excel test data

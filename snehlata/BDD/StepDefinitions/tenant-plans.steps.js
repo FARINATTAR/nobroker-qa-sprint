@@ -35,11 +35,11 @@ Then('the login or sign-up dialog is visible', async function () {
     await expect(this.tenantPlans.loginDialog).toContainText('Login/Sign up');
 });
 
-When('I open the FAQ {string}', async function (question) {
+When('I open the tenant plan FAQ {string}', async function (question) {
     await this.tenantPlans.openFaq(question);
 });
 
-Then('the corresponding FAQ answer is visible', async function () {
+Then('the tenant plan FAQ answer is visible', async function () {
     await expect(this.tenantPlans.activeFaqAnswer).toBeVisible();
 });
 

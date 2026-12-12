@@ -1,0 +1,105 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Cucumber Dry Run - All",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"all",
+				"chromium",
+				"--dry-run"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber All - Chromium",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"all",
+				"chromium"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber All - Firefox",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"all",
+				"firefox"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber All - WebKit",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"all",
+				"webkit"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber All - Parallel",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"parallel",
+				"chromium"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber All - Browser Matrix",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-browser-matrix.js"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber All - Record Video",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"all",
+				"chromium",
+				"--record-video"
+			],
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Cucumber Smoke - TP_01",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/run-cucumber.js",
+				"tenantPlans",
+				"chromium",
+				"--name",
+				"TP_01"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
