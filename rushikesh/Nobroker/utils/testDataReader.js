@@ -1,0 +1,70 @@
+const fs = require('fs');
+const path = require('path');
+const XLSX = require('xlsx');
+
+const DATA_DIRECTORY = path.resolve(__dirname, '..', 'tests', 'TestData');
+const SUPPORTED_FORMATS = new Set(['xlsx', 'csv', 'json']);
+const REQUIRED_FIELDS = ['category', 'categorySlug', 'expectedHeading'];
+
+function readRows(filePath, format) {
+  if (format === 'json') {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  }
+
+  const workbook = XLSX.readFile(filePath, { raw: false });
+  const firstSheetName = workbook.SheetNames[0];
+  if (!firstSheetName) {
+    throw new Error(`No worksheet found in blog test data file: ${filePath}`);
+  }
+
+  return XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName], {
+    defval: '',
+    raw: false,
+  });
+}
+
+function validateRows(rows, filePath) {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new Error(`Blog test data must contain at least one category row: ${filePath}`);
+  }
+
+  const categories = new Set();
+  return rows.map((row, index) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) {
+      throw new Error(`Invalid category row ${index + 1} in ${filePath}`);
+    }
+
+    const categoryData = {};
+    for (const field of REQUIRED_FIELDS) {
+      const value = row[field];
+      if (typeof value !== 'string' || value.trim() === '') {
+        throw new Error(`Missing or invalid "${field}" in category row ${index + 1} of ${filePath}`);
+      }
+      categoryData[field] = value.trim();
+    }
+
+    if (categories.has(categoryData.category)) {
+      throw new Error(`Duplicate blog category "${categoryData.category}" in ${filePath}`);
+    }
+    categories.add(categoryData.category);
+    return categoryData;
+  });
+}
+
+function loadBlogCategoryData(format = process.env.BLOG_TEST_DATA_FORMAT || 'json') {
+  const normalizedFormat = format.trim().toLowerCase();
+  if (!SUPPORTED_FORMATS.has(normalizedFormat)) {
+    throw new Error(
+      `Unsupported BLOG_TEST_DATA_FORMAT "${format}". Choose one of: ${[...SUPPORTED_FORMATS].join(', ')}`
+    );
+  }
+
+  const filePath = path.join(DATA_DIRECTORY, `blogCategories.${normalizedFormat}`);
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Blog test data file does not exist: ${filePath}`);
+  }
+
+  return validateRows(readRows(filePath, normalizedFormat), filePath);
+}
+
+module.exports = { loadBlogCategoryData };

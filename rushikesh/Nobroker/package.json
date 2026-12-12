@@ -5,7 +5,22 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test --project=chromium",
-    "bdd": "cucumber-js"
+    "bdd": "cucumber-js",
+    "bdd:automated": "cucumber-js -p automated",
+    "bdd:parallel": "cucumber-js -p parallel",
+    "bdd:cross-browser": "node runner.js",
+    "bdd:chromium": "node runner.js --single chromium",
+    "bdd:firefox": "node runner.js --single firefox",
+    "bdd:webkit": "node runner.js --single webkit",
+    "bdd:painting-cleaning": "cucumber-js -p paintingCleaning",
+    "bdd:refer-and-earn": "cucumber-js -p referAndEarn",
+    "bdd:packers-movers": "cucumber-js -p packersMovers",
+    "bdd:blog": "cucumber-js -p blog",
+    "bdd:search": "cucumber-js -p search",
+    "bdd:positive": "cucumber-js -p positive",
+    "bdd:negative": "cucumber-js -p negative",
+    "bdd:static": "cucumber-js -p static",
+    "bdd:parametrized": "cucumber-js -p parametrized"
   },
   "keywords": [],
   "type": "commonjs",

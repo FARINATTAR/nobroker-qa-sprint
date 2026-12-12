@@ -12,12 +12,14 @@ class SearchObject {
 
     // City selector & landmark search input
     this.cityDropdownButton = page.locator('button[aria-label="Select"]').first();
-    this.landmarkInput = page.locator('input[role="combobox"][aria-autocomplete="list"]');
+    this.landmarkInput = page.getByPlaceholder(
+      'Search upto 3 localities, societies or landmarks'
+    );
     this.suggestionOptions = page.locator('[role="option"]');
     this.removeAnyLandmarkButton = page.locator('button[aria-label^="Remove "]');
 
     // Homepage Buy sub-filters
-    this.bhkTypeDropdown = page.locator('button[aria-label="BHK Type"]');
+    this.bhkTypeDropdown = page.getByRole('button', { name: 'BHK Type' });
     this.propertyStatusDropdown = page.locator('button[aria-label="Property Status"]');
 
     // Search CTA button
@@ -49,6 +51,14 @@ class SearchObject {
    */
   dropdownOption(optionText) {
     return this.page.locator('li[role="option"]', { hasText: new RegExp(`^${optionText}$`, 'i') });
+  }
+
+  bhkOption(bhkLabel) {
+    const bhkValue = bhkLabel.match(/\d+/)?.[0];
+    if (!bhkValue) {
+      throw new Error(`Unsupported BHK filter: ${bhkLabel}`);
+    }
+    return this.page.locator(`div[name="appartment${bhkValue}BHK"]`);
   }
 
   /**

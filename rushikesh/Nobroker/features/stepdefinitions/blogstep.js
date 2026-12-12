@@ -1,6 +1,6 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { loadBlogCategoryData } = require('../../tests/TestData/BlogTestData.spec');
+const { loadBlogCategoryData } = require('../../utils/testDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const BLOG_URL = 'https://www.nobroker.in/blog';
