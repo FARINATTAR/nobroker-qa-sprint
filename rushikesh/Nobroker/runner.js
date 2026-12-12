@@ -1,7 +1,7 @@
 const { spawn } = require('child_process');
 const path = require('path');
 
-const browserNames = ['chromium', 'firefox', 'webkit'];
+const browserNames = ['chromium', 'firefox', 'edge'];
 const args = process.argv.slice(2);
 const singleIndex = args.indexOf('--single');
 

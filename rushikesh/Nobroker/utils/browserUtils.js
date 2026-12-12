@@ -1,14 +1,15 @@
 const fs = require('fs');
 const path = require('path');
-const { chromium, firefox, webkit, devices } = require('@playwright/test');
+const { chromium, firefox, devices } = require('@playwright/test');
 
-const browserTypes = { chromium, firefox, webkit };
+const browserTypes = { chromium, firefox };
+const supportedBrowserNames = new Set([...Object.keys(browserTypes), 'edge']);
 
 function getBrowserName(browserName = process.env.BROWSER || 'chromium') {
   const normalizedName = browserName.trim().toLowerCase();
-  if (!Object.prototype.hasOwnProperty.call(browserTypes, normalizedName)) {
+  if (!supportedBrowserNames.has(normalizedName)) {
     throw new Error(
-      `Unsupported browser "${browserName}". Choose chromium, firefox, or webkit.`
+      `Unsupported browser "${browserName}". Choose chromium, firefox, or edge.`
     );
   }
   return normalizedName;
@@ -22,7 +23,11 @@ async function launchBrowser({
   recordVideo = true,
 } = {}) {
   const normalizedName = getBrowserName(browserName);
-  const browser = await browserTypes[normalizedName].launch({ headless, slowMo });
+  const launchOptions = { headless, slowMo };
+  const browser =
+    normalizedName === 'edge'
+      ? await chromium.launch({ ...launchOptions, channel: 'msedge' })
+      : await browserTypes[normalizedName].launch(launchOptions);
   const reportsDirectory = path.resolve(__dirname, '..', 'reports');
   const videoDirectory = path.join(reportsDirectory, 'videos', normalizedName);
   if (recordVideo) {
