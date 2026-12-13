@@ -3,20 +3,20 @@ const path = require('path');
 const { chromium, firefox, devices } = require('@playwright/test');
 
 const browserTypes = { chromium, firefox };
-const supportedBrowserNames = new Set([...Object.keys(browserTypes), 'edge']);
+const supportedBrowserNames = new Set(['chrome', 'edge', ...Object.keys(browserTypes)]);
 
-function getBrowserName(browserName = process.env.BROWSER || 'chromium') {
+function getBrowserName(browserName = process.env.BROWSER || 'chrome') {
   const normalizedName = browserName.trim().toLowerCase();
   if (!supportedBrowserNames.has(normalizedName)) {
     throw new Error(
-      `Unsupported browser "${browserName}". Choose chromium, firefox, or edge.`
+      `Unsupported browser "${browserName}". Choose chrome, edge, or firefox.`
     );
   }
   return normalizedName;
 }
 
 async function launchBrowser({
-  browserName = process.env.BROWSER || 'chromium',
+  browserName = process.env.BROWSER || 'chrome',
   headless = process.env.HEADED !== 'true',
   slowMo = Number(process.env.SLOWMO || 0),
   useGeolocation = false,
@@ -25,8 +25,11 @@ async function launchBrowser({
   const normalizedName = getBrowserName(browserName);
   const launchOptions = { headless, slowMo };
   const browser =
-    normalizedName === 'edge'
-      ? await chromium.launch({ ...launchOptions, channel: 'msedge' })
+    normalizedName === 'chrome' || normalizedName === 'edge'
+      ? await chromium.launch({
+          ...launchOptions,
+          channel: normalizedName === 'edge' ? 'msedge' : 'chrome',
+        })
       : await browserTypes[normalizedName].launch(launchOptions);
   const reportsDirectory = path.resolve(__dirname, '..', 'reports');
   const videoDirectory = path.join(reportsDirectory, 'videos', normalizedName);

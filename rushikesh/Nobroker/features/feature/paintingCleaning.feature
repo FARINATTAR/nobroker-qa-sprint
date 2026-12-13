@@ -16,17 +16,17 @@ Feature: TS_PaintingCleaning Painting and Cleaning Services
   Scenario: PC_02 - Verify selecting a city on the Painting and Cleaning page
     Given test case "PC_02" starts for "Painting & Cleaning"
     When the user executes the documented actions for "PC_02"
-    Then the expected result "Services and starting prices update according to the chosen city (Bangalore)." for "PC_02" should be verified
+    Then the expected result "Services and starting prices update according to the selected city from the test data." for "PC_02" should be verified
 
   # PC_09: Positive - Static Scenario
-  @PC_09 @Positive @Static @Automated
+  @PC_09 @Positive @Static @Automated @geolocation
   Scenario: PC_09 - Verify service details, inclusions, and FAQs
     Given test case "PC_09" starts for "Painting & Cleaning"
     When the user executes the documented actions for "PC_09"
     Then the expected result "Service inclusions, exclusions, and FAQ answers open and read clearly." for "PC_09" should be verified
 
   # PC_12: Negative - Static Scenario
-  @PC_12 @Negative @Static @Automated
+  @PC_12 @Negative @Static @Automated @geolocation
   Scenario: PC_12 - Verify booking cannot be confirmed without logging in
     Given test case "PC_12" starts for "Painting & Cleaning"
     When the user executes the documented actions for "PC_12"

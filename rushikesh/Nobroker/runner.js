@@ -1,12 +1,13 @@
 const { spawn } = require('child_process');
 const path = require('path');
 
-const browserNames = ['chromium', 'firefox', 'edge'];
+const browserNames = ['chrome', 'edge', 'firefox'];
+const supportedBrowserNames = [...browserNames, 'chromium'];
 const args = process.argv.slice(2);
 const singleIndex = args.indexOf('--single');
 
-if (singleIndex !== -1 && !browserNames.includes(args[singleIndex + 1])) {
-  console.error(`Usage: node runner.js [--single ${browserNames.join('|')}] [Cucumber arguments]`);
+if (singleIndex !== -1 && !supportedBrowserNames.includes(args[singleIndex + 1])) {
+  console.error(`Usage: node runner.js [--single ${supportedBrowserNames.join('|')}] [Cucumber arguments]`);
   process.exitCode = 2;
 } else {
   const browsers = singleIndex === -1 ? browserNames : [args[singleIndex + 1]];

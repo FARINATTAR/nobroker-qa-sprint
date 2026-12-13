@@ -1,0 +1,23 @@
+[
+  {
+    "tcId": "TC_01",
+    "category": "Buy",
+    "city": "Pune",
+    "landmark": "deccan corner",
+    "expectedUrlPart": "/property/sale/pune"
+  },
+  {
+    "tcId": "TC_02",
+    "category": "Rent",
+    "city": "Pune",
+    "landmark": "deccan corner",
+    "expectedUrlPart": "/property/rent/pune"
+  },
+  {
+    "tcId": "TC_03",
+    "category": "Commercial",
+    "city": "Pune",
+    "landmark": "deccan corner",
+    "expectedUrlPart": "/property/commercial/rent/pune"
+  }
+]

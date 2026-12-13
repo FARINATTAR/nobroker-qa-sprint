@@ -1,6 +1,10 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { loadBlogCategoryData } = require('../../utils/testDataReader');
+const {
+  loadBlogCategoryData,
+  loadPaintingCleaningTestData,
+  loadSearchTestData,
+} = require('../../utils/testDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const PAINTING_CLEANING_URL = 'https://www.nobroker.in/home-services?nbFr=HOME-TILE-RENT';
@@ -21,9 +25,12 @@ When('the user executes the documented actions for {string}', async function (te
       await this.paintingCleaningAction.verifyPaintingAndCleaningOpenWithoutLogin();
       break;
     case 'PC_02':
-      await this.paintingCleaningAction.openPaintingAndCleaningPage(PAINTING_CLEANING_URL);
-      await this.paintingCleaningAction.selectCityFromModal('Bangalore');
-      await this.paintingCleaningAction.verifySelectedCity('bangalore', 'Bangalore');
+      {
+        const cityData = loadPaintingCleaningTestData()[0];
+        await this.paintingCleaningAction.openPaintingAndCleaningPage(PAINTING_CLEANING_URL);
+        await this.paintingCleaningAction.selectCityFromModal(cityData.cityName);
+        await this.paintingCleaningAction.verifySelectedCity(cityData.citySlug, cityData.cityName);
+      }
       break;
     case 'PC_09':
       await this.paintingCleaningAction.openBathroomCleaningServices('pune');
@@ -126,9 +133,12 @@ When('the user executes the documented actions for {string}', async function (te
       await expect(this.searchAction.searchObj.searchButton).toBeVisible();
       break;
     case 'SF_03':
-      await this.searchAction.openHomePage(HOME_URL);
-      await this.searchAction.selectCity('Pune');
-      await this.searchAction.enterAndSelectLandmark('Wakad');
+      for (const searchData of loadSearchTestData()) {
+        await this.searchAction.openHomePage(HOME_URL);
+        await this.searchAction.selectPropertyCategory(searchData.category);
+        await this.searchAction.selectCity(searchData.city);
+        await this.searchAction.enterAndSelectLandmark(searchData.landmark);
+      }
       break;
     case 'SF_04':
       await this.searchAction.openHomePage(HOME_URL);

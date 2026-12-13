@@ -32,14 +32,14 @@ After(async function (scenario) {
         '..',
         'reports',
         'screenshots',
-        this.browserName || 'chromium'
+        this.browserName || 'chrome'
       );
       fs.mkdirSync(screenshotDirectory, { recursive: true });
       const safeName = scenario.pickle.name
         .replace(/[^a-z0-9]+/gi, '_')
         .toLowerCase();
       const status = scenario.result?.status || 'UNKNOWN';
-      const screenshot = await this.page.screenshot({ fullPage: true });
+      const screenshot = await this.page.screenshot({ fullPage: false });
       fs.writeFileSync(
         path.join(screenshotDirectory, `${safeName}_${status}.png`),
         screenshot

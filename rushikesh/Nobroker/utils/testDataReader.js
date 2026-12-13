@@ -14,7 +14,7 @@ function readRows(filePath, format) {
   const workbook = XLSX.readFile(filePath, { raw: false });
   const firstSheetName = workbook.SheetNames[0];
   if (!firstSheetName) {
-    throw new Error(`No worksheet found in blog test data file: ${filePath}`);
+    throw new Error(`No worksheet found in test data file: ${filePath}`);
   }
 
   return XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName], {
@@ -51,6 +51,48 @@ function validateRows(rows, filePath) {
   });
 }
 
+function loadDataset({ datasetName, environmentVariable, format, requiredFields, uniqueField }) {
+  const selectedFormat = format || process.env[environmentVariable] || 'json';
+  if (typeof selectedFormat !== 'string' || !SUPPORTED_FORMATS.has(selectedFormat.trim().toLowerCase())) {
+    throw new Error(
+      `Unsupported ${environmentVariable} "${selectedFormat}". Choose one of: ${[...SUPPORTED_FORMATS].join(', ')}`
+    );
+  }
+
+  const normalizedFormat = selectedFormat.trim().toLowerCase();
+  const filePath = path.join(DATA_DIRECTORY, `${datasetName}.${normalizedFormat}`);
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Test data file does not exist: ${filePath}`);
+  }
+
+  const rows = readRows(filePath, normalizedFormat);
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new Error(`Test data must contain at least one row: ${filePath}`);
+  }
+
+  const seenValues = new Set();
+  return rows.map((row, index) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) {
+      throw new Error(`Invalid data row ${index + 1} in ${filePath}`);
+    }
+
+    const data = {};
+    for (const field of requiredFields) {
+      const value = row[field];
+      if (typeof value !== 'string' || value.trim() === '') {
+        throw new Error(`Missing or invalid "${field}" in data row ${index + 1} of ${filePath}`);
+      }
+      data[field] = value.trim();
+    }
+
+    if (seenValues.has(data[uniqueField])) {
+      throw new Error(`Duplicate "${uniqueField}" value "${data[uniqueField]}" in ${filePath}`);
+    }
+    seenValues.add(data[uniqueField]);
+    return data;
+  });
+}
+
 function loadBlogCategoryData(format = process.env.BLOG_TEST_DATA_FORMAT || 'json') {
   const normalizedFormat = format.trim().toLowerCase();
   if (!SUPPORTED_FORMATS.has(normalizedFormat)) {
@@ -67,4 +109,28 @@ function loadBlogCategoryData(format = process.env.BLOG_TEST_DATA_FORMAT || 'jso
   return validateRows(readRows(filePath, normalizedFormat), filePath);
 }
 
-module.exports = { loadBlogCategoryData };
+function loadSearchTestData(format) {
+  return loadDataset({
+    datasetName: 'searchScenarios',
+    environmentVariable: 'SEARCH_TEST_DATA_FORMAT',
+    format,
+    requiredFields: ['tcId', 'category', 'city', 'landmark', 'expectedUrlPart'],
+    uniqueField: 'tcId',
+  });
+}
+
+function loadPaintingCleaningTestData(format) {
+  return loadDataset({
+    datasetName: 'paintingCleaningCities',
+    environmentVariable: 'PAINTING_CLEANING_TEST_DATA_FORMAT',
+    format,
+    requiredFields: ['cityName', 'citySlug'],
+    uniqueField: 'cityName',
+  });
+}
+
+module.exports = {
+  loadBlogCategoryData,
+  loadPaintingCleaningTestData,
+  loadSearchTestData,
+};
