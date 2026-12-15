@@ -19,12 +19,12 @@
     }
   },
   "faqCases": {
-    "DD_RA_09_01": {
+    "DD_RA_05_01": {
       "city": "Pune",
       "route": "/rental-agreement-in-pune",
       "unexpectedCity": "Bangalore"
     },
-    "DD_RA_09_02": {
+    "DD_RA_05_02": {
       "city": "Mumbai",
       "route": "/rental-agreement-in-mumbai",
       "unexpectedCity": "Bangalore"

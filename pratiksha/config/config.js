@@ -9,8 +9,12 @@ module.exports = {
     rentalAgreementMumbai: '/rental-agreement-in-mumbai',
     rentalAgreementBangalore: '/rental-agreement-in-bangalore',
     freeListing: '/list-your-property-for-rent-sale',
+    homeLoanEligibility: '/home-loan/eligibility-calculator/',
+    commercialTenantPlans: '/commercial/tenant/plans',
+    commercialOwnerPlans: '/commercial/owner/plans',
   },
   browser: {
+    name: (process.env.BROWSER || 'chromium').toLowerCase(),
     headless: process.env.HEADLESS !== 'false',
     slowMo: Number(process.env.SLOW_MO || 0),
     viewport: { width: 1440, height: 900 },
