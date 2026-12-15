@@ -1,0 +1,20 @@
+{
+  "tenantPlansStaticCase": {
+    "route": "/commercial/tenant/plans",
+    "gstText": "+18% GST",
+    "popularBadge": "MOST POPULAR",
+    "ctaText": "Subscribe",
+    "plans": [
+      { "name": "Freedom", "price": "₹1,499" },
+      { "name": "Relax", "price": "₹2,999" },
+      { "name": "Super Relax", "price": "₹7,499" }
+    ]
+  },
+  "subscribeGateCase": {
+    "route": "/commercial/tenant/plans",
+    "planName": "Relax",
+    "expectedHash": "#signup-login",
+    "modalTitle": "Login/Sign up",
+    "promptText": "Enter phone to continue"
+  }
+}
