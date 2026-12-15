@@ -24,13 +24,12 @@ Before(async function () {
 });
 
 After(async function (scenario) {
-  // Capture screenshot for every scenario and attach it to the HTML report
-  if (this.page) {
+  // Capture screenshot only when a scenario FAILS and attach it to the report
+  if (this.page && scenario.result?.status === 'FAILED') {
     const screenshotDir = path.join(__dirname, '..', 'reports', 'screenshots');
     fs.mkdirSync(screenshotDir, { recursive: true });
     const safeName = scenario.pickle.name.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
-    const status = scenario.result?.status || 'UNKNOWN';
-    const filePath = path.join(screenshotDir, `${safeName}_${status}.png`);
+    const filePath = path.join(screenshotDir, `${safeName}_FAILED.png`);
     const buffer = await this.page.screenshot({ path: filePath, fullPage: true }).catch(() => null);
     if (buffer) {
       await this.attach(buffer, 'image/png');

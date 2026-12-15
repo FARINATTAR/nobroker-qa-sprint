@@ -3,7 +3,8 @@ const common = {
   require: ['hooks/**/*.js', 'stepDefinitions/**/*.js'],
   format: [
     'progress-bar',
-    'html:reports/cucumber-report.html'
+    'html:reports/cucumber-report.html',
+    'json:reports/cucumber-report.json'
   ]
 };
 
