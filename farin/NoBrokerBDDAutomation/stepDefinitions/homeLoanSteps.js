@@ -60,8 +60,8 @@ Then('I should see the Monthly EMI section on the page', async function () {
 });
 
 // --- TC_HL_15 - TC_HL_16: Data-Driven (Excel & JSON) ---
-When('I test EMI calculation using Excel sheet {string}', async function (sheetName) {
-  const rows = readExcelData(path.join(__dirname, '..', 'data', 'testData.xlsx'), sheetName);
+When('I test EMI calculation using Excel file {string} and sheet {string}', async function (filePath, sheetName) {
+  const rows = readExcelData(filePath, sheetName);
   this.excelResults = await runEmiRows(this.homeLoanPage, rows, (r) => ({
     amount: r.LoanAmount,
     rate: r.InterestRate,

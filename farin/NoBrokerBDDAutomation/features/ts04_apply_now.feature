@@ -10,7 +10,7 @@ Feature: TS_HomeLoan_04 Apply Now Eligibility Form
   # TC_01: Positive - Data-Driven from Excel
   @ts04 @positive @datadriven
   Scenario: Fill Apply Now form with valid details from Excel
-    When the user fills Apply Now form from Excel sheet "ApplyNowData"
+    When the user fills Apply Now form from Excel file "data/testData.xlsx" and sheet "ApplyNowData"
     Then the Apply Now form fields should contain the entered valid details
 
   # TC_02: Negative - DataTable Scenario

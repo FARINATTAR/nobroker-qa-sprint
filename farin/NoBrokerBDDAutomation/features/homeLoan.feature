@@ -27,7 +27,7 @@ Feature: NoBroker Home Loan EMI Calculator
   # TC_HL_15, TC_HL_16: Positive - Data-Driven from Excel
   @Regression @Functional @Positive @DataDriven @Excel
   Scenario: Check EMI Calculator using data from Excel file
-    When I test EMI calculation using Excel sheet "EMIData"
+    When I test EMI calculation using Excel file "data/testData.xlsx" and sheet "EMIData"
     Then I should see the Monthly EMI section for every Excel row
 
   # TC_HL_15, TC_HL_16: Positive - Data-Driven from JSON
