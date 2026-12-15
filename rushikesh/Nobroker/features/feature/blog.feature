@@ -1,39 +1,33 @@
-Feature: NoBroker Blog guest access
-  As a guest user
-  I want to browse NoBroker Blog content
+@Functional @Blog
+Feature: TS_Blog NoBroker Blog
+  As a guest user on NoBroker
+  I want to browse and search blog content
   So that I can read articles without logging in
 
-  # TC_01 - Static
-  Scenario: TC_01 - Open the Blog page without login
-    Given a guest visits the NoBroker home page
-    When the guest opens the NoBroker Blog page
-    Then the Blog page should be displayed without a login popup
+  # BL_01: Positive - Static Scenario
+  @BL_01 @Positive @Static @Automated
+  Scenario: BL_01 - Verify Blog opens without logging in
+    Given test case "BL_01" starts for "Blog"
+    When the user executes the documented actions for "BL_01"
+    Then the expected result "The Blog home page opens for guests without a login wall." for "BL_01" should be verified
 
-  # TC_02 - Parameterized
-  Scenario Outline: TC_02 - Open a blog category and view relevant articles
-    Given the guest opens the NoBroker Blog page
-    When the guest selects the "<category>" category with heading "<heading>"
-    Then the category heading "<heading>" and relevant articles should be displayed
+  # BL_03: Positive - Parametrized Scenario
+  @BL_03 @Positive @Parametrized @Automated
+  Scenario: BL_03 - Verify filtering blog articles by category
+    Given test case "BL_03" starts for "Blog"
+    When the user executes the documented actions for "BL_03"
+    Then the expected result "Only articles matching the chosen category are shown." for "BL_03" should be verified
 
-    Examples:
-      | category       | heading                          |
-      | Interior Design | Commercial Interior Design Ideas |
-      | Real Estate     | Real Estate Legal Guide & Laws   |
+  # BL_04: Positive - Static Scenario
+  @BL_04 @Positive @Static @Automated
+  Scenario: BL_04 - Verify opening and reading a complete blog article
+    Given test case "BL_04" starts for "Blog"
+    When the user executes the documented actions for "BL_04"
+    Then the expected result "The full article is readable for guests without requiring login." for "BL_04" should be verified
 
-  # TC_03 - Positive
-  Scenario: TC_03 - Open and read a blog article without login
-    Given the guest opens the NoBroker Blog page
-    When the guest opens the first visible blog article
-    Then the article headline, readable text, and images should be displayed without a login popup
-
-  # TC_04 - Negative
-  Scenario: TC_04 - Search for invalid text without crashing the Blog page
-    Given the guest opens the NoBroker Blog page
-    When the guest searches for invalid text "xqz987@#$%"
-    Then no matching search results should be displayed and the Blog page should remain usable
-
-  # TC_05 - BDD
-  Scenario: TC_05 - Clicking the blog logo returns to the Blog homepage
-    Given the guest opens the NoBroker Blog page
-    When the guest clicks the NoBroker Blog logo
-    Then the Blog homepage should be displayed
+  # BL_12: Negative - Static Scenario
+  @BL_12 @Negative @Static @Automated
+  Scenario: BL_12 - Verify meaningless blog search shows a friendly message
+    Given test case "BL_12" starts for "Blog"
+    When the user executes the documented actions for "BL_12"
+    Then the expected result "A friendly no-results message appears and the page does not crash." for "BL_12" should be verified

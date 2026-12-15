@@ -1,0 +1,10 @@
+caseId,testCaseId,category,initialIncome,initialTenure,initialRate,updatedIncome,updatedTenure,updatedRate,expectedUpdatedAmount,expectedOutcome
+DD_HL_03_01,TC_HL_03,Positive,60000,15,8.4,120000,25,8.4,9768323,increased
+DD_HL_03_02,TC_HL_03,Positive,80000,10,8.5,150000,20,8.5,,increased
+DD_HL_04_01,TC_HL_04,Positive,0,,,,,,,zero_output
+DD_HL_04_02,TC_HL_04,Negative,-20000,,,,,,,blocked_or_error
+DD_HL_04_03,TC_HL_04,Negative,-1,,,,,,,blocked_or_error
+DD_HL_05_01,TC_HL_05,Positive,,,0,,,,,zero_output
+DD_HL_05_02,TC_HL_05,Negative,,,abc,,,,,text_blocked
+DD_HL_05_03,TC_HL_05,Negative,,,50,,,,,blocked_or_error
+DD_HL_05_04,TC_HL_05,Negative,,,20.1,,,,,blocked_or_error

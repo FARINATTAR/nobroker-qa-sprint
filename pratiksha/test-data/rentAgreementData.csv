@@ -1,0 +1,5 @@
+caseId,testCaseId,category,route,city,monthlyRent,depositAmount,duration,expectedOutcome
+DD_RA_03_01,TC_RA_03,Positive,/rental-agreement-in-pune,Pune,15000,50000,11 Months,calculated_enabled
+DD_RA_03_02,TC_RA_03,Positive,/rental-agreement-in-mumbai,Mumbai,25000,100000,12 Months,calculated_enabled
+DD_RA_04_01,TC_RA_04,Negative,/rental-agreement-in-pune,Pune,0,0,11 Months,zero_disabled
+DD_RA_04_02,TC_RA_04,Negative,/rental-agreement-in-pune,Pune,abc,,,text_blocked

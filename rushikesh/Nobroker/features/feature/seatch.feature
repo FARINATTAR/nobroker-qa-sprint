@@ -1,59 +1,54 @@
-Feature: NoBroker Property Search Automation
+@Functional @PropertySearch
+Feature: TS_PropertySearch NoBroker Property Search
+  As a guest user on NoBroker
+  I want to search and filter property listings
+  So that I can find homes matching my requirements
 
-  Background:
-    Given the user opens the NoBroker home page
+  # SF_01: Positive - Static Scenario
+  @SF_01 @Positive @Static @Automated
+  Scenario: SF_01 - Search Buy properties by city and landmark
+    Given test case "SF_01" starts for "Property Search"
+    When the user executes the documented actions for "SF_01"
+    Then the expected result "Buy properties near the selected city and landmark are displayed." for "SF_01" should be verified
 
-  # 1. Static Scenario (TC_01)
-  Scenario: functional_tc_01 - Search Buy properties in Pune near Deccan Corner
-    When the user selects the "Buy" property category
-    And the user selects city "Pune"
-    And the user enters and selects landmark "deccan corner"
-    And the user clicks the Search button
-    Then search results matching "/property/sale/pune" should be displayed
+  # SF_02: Positive - Static Scenario
+  @SF_02 @Positive @Static @Automated
+  Scenario: SF_02 - Verify Buy, Rent, and Commercial search controls
+    Given test case "SF_02" starts for "Property Search"
+    When the user executes the documented actions for "SF_02"
+    Then the expected result "All three tabs and search controls are visible and usable for guests." for "SF_02" should be verified
 
-  # 2. Parameterized Scenario Outline (TC_01, TC_02, TC_03)
-  Scenario Outline: functional_tc_02 - Search properties across categories in Pune near Deccan Corner
-    When the user selects the "<category>" property category
-    And the user selects city "<city>"
-    And the user enters and selects landmark "<landmark>"
-    And the user clicks the Search button
-    Then search results matching "<expectedUrlPart>" should be displayed
+  # SF_03: Positive - Parametrized Scenario
+  @SF_03 @Positive @Parametrized @Automated
+  Scenario: SF_03 - Verify city selection updates locality suggestions
+    Given test case "SF_03" starts for "Property Search"
+    When the user executes the documented actions for "SF_03"
+    Then the expected result "Locality suggestions belong to the selected city." for "SF_03" should be verified
 
-    Examples:
-      | category   | city | landmark      | expectedUrlPart           |
-      | Buy        | Pune | deccan corner | /property/sale/pune       |
-      | Rent       | Pune | deccan corner | /property/rent/pune       |
-      | Commercial | Pune | deccan corner | /property/commercial/rent |
+  # SF_04: Positive - Static Scenario
+  @SF_04 @Positive @Static @Automated
+  Scenario: SF_04 - Search rental properties under the Rent tab
+    Given test case "SF_04" starts for "Property Search"
+    When the user executes the documented actions for "SF_04"
+    Then the expected result "Rental homes load with rent, deposit, BHK, and furnishing details." for "SF_04" should be verified
 
-  # 3. Positive Scenario (TC_06, TC_08, TC_09)
-  Scenario: functional_tc_03 - Search 1 BHK Buy properties with Semi Furnishing and 2 Wheeler Parking filters
-    When the user selects the "Buy" property category
-    And the user selects city "Pune"
-    And the user enters and selects landmark "deccan corner"
-    And the user selects BHK type "1 BHK"
-    And the user clicks the Search button
-    Then search results matching "/property/sale/pune" should be displayed
-    When the user applies the "Semi" furnishing filter
-    And the user applies the "2 Wheeler" parking filter
-    Then filtered property listings should remain displayed
+  # SF_05: Positive - Static Scenario
+  @SF_05 @Positive @Static @Automated
+  Scenario: SF_05 - Search commercial properties
+    Given test case "SF_05" starts for "Property Search"
+    When the user executes the documented actions for "SF_05"
+    Then the expected result "Commercial listings appear for the selected locality." for "SF_05" should be verified
 
-  # 4. Negative Scenario (TC_04)
-  Scenario: functional_tc_04 - Delete selected landmark and verify search remains on home page
-    When the user selects the "Buy" property category
-    And the user selects city "Pune"
-    And the user enters and selects landmark "deccan corner"
-    When the user deletes the selected landmark "Deccan Corner" 
-    And the user clicks the Search button
-    Then the user should remain on the NoBroker home page
+  # SF_07: Positive - Static Scenario
+  @SF_07 @Positive @Static @Automated
+  Scenario: SF_07 - Verify BHK filter narrows property results
+    Given test case "SF_07" starts for "Property Search"
+    When the user executes the documented actions for "SF_07"
+    Then the expected result "Property results are filtered to the selected BHK type." for "SF_07" should be verified
 
-  # 5. Sort By Scenario (TC_10)
-  Scenario: functional_tc_05 - Sort Buy property results by Newest First
-    When the user selects the "Buy" property category
-    And the user selects city "Pune"
-    And the user enters and selects landmark "deccan corner"
-    And the user clicks the Search button
-    Then search results matching "/property/sale/pune" should be displayed
-    When the user sorts results by "Posted On (Newest First)"
-    Then the sort dropdown should display "Posted On (Newest First)"
-    And filtered property listings should remain displayed
-
+  # SF_12: Negative - Static Scenario
+  @SF_12 @Negative @Static @Automated
+  Scenario: SF_12 - Verify search is blocked when locality is empty
+    Given test case "SF_12" starts for "Property Search"
+    When the user executes the documented actions for "SF_12"
+    Then the expected result "Search remains blocked and the user stays on the Home Page." for "SF_12" should be verified

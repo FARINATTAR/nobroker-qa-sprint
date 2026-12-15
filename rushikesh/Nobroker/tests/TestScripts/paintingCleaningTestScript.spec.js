@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { PaintingCleaningAction } = require('../PageAction/PaintingCleaningAction.spec');
+const { loadPaintingCleaningTestData } = require('../../utils/testDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const PAINTING_CLEANING_URL = 'https://www.nobroker.in/home-services?nbFr=HOME-TILE-RENT';
@@ -15,11 +16,7 @@ test.describe('NoBroker Painting & Cleaning Automation (Humanized POM)', () => {
   });
 
   // PC_02 - PARAMETERIZED TEST CASE
-  const cityTestData = [
-    { cityName: 'Pune', citySlug: 'pune' },
-    { cityName: 'Mumbai', citySlug: 'mumbai' },
-    { cityName: 'Bangalore', citySlug: 'bangalore' },
-  ];
+  const cityTestData = loadPaintingCleaningTestData();
 
   for (const cityData of cityTestData) {
     test(`PC_02 [Parameterized] - Verify selecting ${cityData.cityName} on Painting & Cleaning page`, async ({ page }) => {

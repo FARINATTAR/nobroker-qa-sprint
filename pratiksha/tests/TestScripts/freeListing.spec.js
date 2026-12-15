@@ -25,9 +25,9 @@ test.describe('TS_FreeListing_04 - NoBroker Free Property Listing', () => {
     );
   });
 
-  test('@TC_FL_03 @Positive updates Ad Type dynamically between Residential and Commercial', async () => {
-    const resCase = flData.adTypeSwitchCases.DD_FL_03_01;
-    const comCase = flData.adTypeSwitchCases.DD_FL_03_02;
+  test('@TC_FL_02 @Positive updates Ad Type dynamically between Residential and Commercial', async () => {
+    const resCase = flData.adTypeSwitchCases.DD_FL_02_01;
+    const comCase = flData.adTypeSwitchCases.DD_FL_02_02;
 
     await freeListingPage.openListingPage();
     await freeListingPage.selectPropertyType(resCase.propertyType);
@@ -40,7 +40,7 @@ test.describe('TS_FreeListing_04 - NoBroker Free Property Listing', () => {
     expect(await freeListingPage.getVisibleAdTypes()).toEqual(resCase.expectedAdTypes);
   });
 
-  test('@TC_FL_04 @Negative blocks blank Name and Mobile with inline error messages', async ({
+  test('@TC_FL_03 @Negative blocks blank Name and Mobile with inline error messages', async ({
     page,
   }) => {
     const blankCase = flData.blankValidationCase;
@@ -58,8 +58,8 @@ test.describe('TS_FreeListing_04 - NoBroker Free Property Listing', () => {
     }
   });
 
-  for (const row of flRows.filter((r) => r.testCaseId === 'TC_FL_06')) {
-    test(`@TC_FL_06 @Negative [${row.caseId}] displays inline error for short mobile ${row.mobile}`, async ({
+  for (const row of flRows.filter((r) => r.testCaseId === 'TC_FL_04')) {
+    test(`@TC_FL_04 @Negative [${row.caseId}] displays inline error for short mobile ${row.mobile}`, async ({
       page,
     }) => {
       test.fail(
@@ -79,8 +79,8 @@ test.describe('TS_FreeListing_04 - NoBroker Free Property Listing', () => {
     });
   }
 
-  for (const row of flRows.filter((r) => r.testCaseId === 'TC_FL_09')) {
-    test(`@TC_FL_09 @Positive [${row.caseId}] enforces max length ${row.expectedMaxLength} on Name (${row.inputLength} chars)`, async () => {
+  for (const row of flRows.filter((r) => r.testCaseId === 'TC_FL_05')) {
+    test(`@TC_FL_05 @Positive [${row.caseId}] enforces max length ${row.expectedMaxLength} on Name (${row.inputLength} chars)`, async () => {
       await freeListingPage.openListingPage();
       const before = await freeListingPage.getNameLayoutMetrics();
 

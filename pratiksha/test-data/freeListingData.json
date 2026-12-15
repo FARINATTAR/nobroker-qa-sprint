@@ -5,11 +5,11 @@
     "expectedHeading": "Sell or Rent your Property For Free"
   },
   "adTypeSwitchCases": {
-    "DD_FL_03_01": {
+    "DD_FL_02_01": {
       "propertyType": "Residential",
       "expectedAdTypes": ["Rent", "Resale", "PG/Hostel", "Flatmates"]
     },
-    "DD_FL_03_02": {
+    "DD_FL_02_02": {
       "propertyType": "Commercial",
       "expectedAdTypes": ["Rent", "Sale"]
     }

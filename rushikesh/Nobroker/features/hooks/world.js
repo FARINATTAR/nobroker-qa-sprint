@@ -8,6 +8,7 @@ class CustomWorld extends World {
     this.browser = null;
     this.context = null;
     this.page = null;
+    this.browserName = null;
     this.searchAction = null;
     this.paintingCleaningAction = null;
     this.referAndEarnAction = null;

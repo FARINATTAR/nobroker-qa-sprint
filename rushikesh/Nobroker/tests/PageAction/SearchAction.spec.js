@@ -16,6 +16,16 @@ class SearchAction extends BaseClass {
    */
   async openHomePage(url = 'https://www.nobroker.in/') {
     await this.launchbrowserandgotourl(url);
+    await this.searchObj.landmarkInput.waitFor({ state: 'visible', timeout: 30000 });
+  }
+
+  async openBuyResultsPage() {
+    const resultsUrl =
+      'https://www.nobroker.in/property/sale/bangalore/Indiranagar?' +
+      'searchParam=W3sibGF0IjoxMi45NzgzNjkyLCJsb24iOjc3LjY0MDgzNTYsInBsYWNlSWQiOiJDaElKa1FOM0dLUVdyanNSTmhCUUpyaEdEN1UiLCJwbGFjZU5hbWUiOiJJbmRpcmFuYWdhciJ9XQ%3D%3D&' +
+      'radius=2.0&city=bangalore&locality=Indiranagar';
+    await this.launchbrowserandgotourl(resultsUrl);
+    await this.searchObj.propertyCards.first().waitFor({ state: 'visible', timeout: 30000 });
   }
 
   /**
@@ -37,6 +47,7 @@ class SearchAction extends BaseClass {
       throw new Error(`Unsupported property category: ${category}`);
     }
     await this.expect(this.page.locator(`#nb-hh-${categoryId}`)).toBeChecked();
+    await this.searchObj.landmarkInput.waitFor({ state: 'visible', timeout: 30000 });
     await this.humanPause(300, 500);
   }
 
@@ -46,15 +57,12 @@ class SearchAction extends BaseClass {
   async selectCity(cityName) {
     const cityButton = this.searchObj.cityDropdownButton;
     const cityOpt = this.searchObj.cityOption(cityName);
-    const selectedCity = (await cityButton.innerText()).trim();
-
-    if (selectedCity.toLowerCase() !== cityName.trim().toLowerCase()) {
-      if (!(await cityOpt.isVisible())) {
-        await cityButton.click();
-      }
-      await cityOpt.waitFor({ state: 'visible', timeout: 15000 });
-      await cityOpt.click();
+    await cityButton.waitFor({ state: 'visible', timeout: 30000 });
+    if (!(await cityOpt.isVisible().catch(() => false))) {
+      await this.humanClick(cityButton);
     }
+    await cityOpt.waitFor({ state: 'visible', timeout: 15000 });
+    await this.humanClick(cityOpt);
 
     await this.expect(cityButton).toContainText(cityName);
   }
@@ -84,8 +92,9 @@ class SearchAction extends BaseClass {
    * Opens the BHK Type dropdown and selects the requested BHK (e.g., '1 BHK').
    */
   async selectBhkType(bhkLabel) {
-    await this.humanClick(this.searchObj.bhkTypeDropdown);
-    await this.humanClick(this.searchObj.dropdownOption(bhkLabel));
+    const bhkOption = this.searchObj.bhkOption(bhkLabel);
+    await this.humanClick(bhkOption);
+    await this.expect(bhkOption).toHaveClass(/selected/, { timeout: 10000 });
   }
 
   /**

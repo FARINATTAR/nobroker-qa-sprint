@@ -32,18 +32,18 @@ Given('I am on the Corporate Enquiry form', async function () {
   await this.corporateSolutionsPage.scrollToEnquiryForm();
 });
 
-When('I check the corporate offerings', async function () {
+When('I check the corporate offerings section', async function () {
   await expect(this.corporateSolutionsPage.heroHeading).toBeVisible();
   await expect(this.corporateSolutionsPage.offeringsHeading).toBeVisible();
   await expect(this.corporateSolutionsPage.howItWorksHeading).toBeVisible();
   await expect(this.corporateSolutionsPage.employeeBenefitsHeading).toBeVisible();
 });
 
-When('I scroll to the enquiry form', async function () {
+When('I scroll down to the enquiry form', async function () {
   await this.corporateSolutionsPage.scrollToEnquiryForm();
 });
 
-Then('all expected form fields and the submit button should be visible', async function () {
+Then('all enquiry form fields and Connect with us button should be visible', async function () {
   const cfg = testData.solutionsPage;
   await expect(this.corporateSolutionsPage.formHeading).toContainText(cfg.formHeading);
   await expect(this.corporateSolutionsPage.formSubHeading).toContainText(cfg.formSubHeading);
@@ -56,11 +56,11 @@ Then('all expected form fields and the submit button should be visible', async f
   await expect(this.corporateSolutionsPage.connectButton).toHaveText(cfg.submitButtonText);
 });
 
-When('I click the City dropdown', async function () {
+When('I open the City dropdown', async function () {
   await this.corporateSolutionsPage.click(this.corporateSolutionsPage.cityDropdown);
 });
 
-Then('the City dropdown should list all supported cities for {string}', async function (caseId) {
+Then('supported cities should appear for {string}', async function (caseId) {
   const cfg = testData.solutionsPage;
   const cityCase = cfg.citySelectionCases[caseId];
   expect(cityCase, `City test case missing: ${caseId}`).toBeDefined();
@@ -72,19 +72,19 @@ Then('the City dropdown should list all supported cities for {string}', async fu
   }
 });
 
-When('I select the city for {string} from the City dropdown', async function (caseId) {
+When('I pick the city for {string}', async function (caseId) {
   const cityCase = testData.solutionsPage.citySelectionCases[caseId];
   expect(cityCase, `City test case missing: ${caseId}`).toBeDefined();
   await this.corporateSolutionsPage.selectCity(cityCase.city);
 });
 
-Then('the city for {string} should be selected', async function (caseId) {
+Then('selected city should match {string}', async function (caseId) {
   const cityCase = testData.solutionsPage.citySelectionCases[caseId];
   expect(cityCase, `City test case missing: ${caseId}`).toBeDefined();
   await expect(this.corporateSolutionsPage.cityDropdown).toHaveValue(cityCase.expectedValue);
 });
 
-When('I leave all form fields blank', async function () {
+When('I keep all fields blank', async function () {
   const page = this.corporateSolutionsPage;
   await expect(page.nameInput).toHaveValue('');
   await expect(page.companyInput).toHaveValue('');
@@ -94,7 +94,7 @@ When('I leave all form fields blank', async function () {
   await expect(page.employeesInput).toHaveValue('');
 });
 
-When('I fill the enquiry form using test data {string}', async function (caseId) {
+When('I fill the enquiry form for {string}', async function (caseId) {
   const row = getRowByCaseId(formCases, caseId);
   await this.corporateSolutionsPage.fillEnquiryForm({
     name: row.name,
@@ -106,15 +106,15 @@ When('I fill the enquiry form using test data {string}', async function (caseId)
   });
 });
 
-When('I click the submit button', async function () {
+When('I click Connect with us', async function () {
   await this.corporateSolutionsPage.submitEnquiryForm();
 });
 
-Then('form submission should be blocked', async function () {
+Then('form should not submit', async function () {
   expect(this.corporateSolutionsPage.formSubmitted).toBe(false);
 });
 
-Then('the required name field should be focused with a validation border', async function () {
+Then('Name field should get focus with red border', async function () {
   const cfg = testData.solutionsPage;
   const locator = getFieldLocator(this.corporateSolutionsPage, cfg.requiredNameFieldKey);
   await expect(locator).toBeFocused();
@@ -122,7 +122,7 @@ Then('the required name field should be focused with a validation border', async
 });
 
 Then(
-  'form submission should be blocked with a validation border for {string}',
+  'form should not submit and should show red border for {string}',
   async function (caseId) {
     const row = getRowByCaseId(formCases, caseId);
     const locator = getFieldLocator(this.corporateSolutionsPage, row.expectedFocusField);
@@ -134,16 +134,16 @@ Then(
   }
 );
 
-When('I type the phone test input for {string}', async function (caseId) {
+When('I type letters in phone field for {string}', async function (caseId) {
   const row = getRowByCaseId(formCases, caseId);
   await this.corporateSolutionsPage.typeInPhoneField(row.phone);
 });
 
-Then('the Phone number field should stay empty', async function () {
+Then('phone field should stay blank', async function () {
   await expect(this.corporateSolutionsPage.phoneInput).toHaveValue('');
 });
 
-Then('the target field for {string} should be focused with a validation border', async function (caseId) {
+Then('the invalid field for {string} should get focus with red border', async function (caseId) {
   const row = getRowByCaseId(formCases, caseId);
   const locator = getFieldLocator(this.corporateSolutionsPage, row.expectedFocusField);
   await expect(locator).toBeFocused();
@@ -153,7 +153,7 @@ Then('the target field for {string} should be focused with a validation border',
   );
 });
 
-When('I enter the long company name for {string}', async function (caseId) {
+When('I enter long company name for {string}', async function (caseId) {
   const row = getRowByCaseId(formCases, caseId);
   this.layoutBefore = await this.corporateSolutionsPage.getCompanyFieldLayout();
   await this.corporateSolutionsPage.fillEnquiryForm({
@@ -162,7 +162,7 @@ When('I enter the long company name for {string}', async function (caseId) {
 });
 
 Then(
-  'the Company name field should accept the full value for {string} without breaking layout',
+  'Company name field should keep full text for {string} without breaking layout',
   async function (caseId) {
     const row = getRowByCaseId(formCases, caseId);
     const expectedValue = buildLongCompanyValue(row);
@@ -181,7 +181,7 @@ Given('I open the Corporate Offers page', async function () {
   await this.corporateOffersPage.open();
 });
 
-When('I check the How it works section', async function () {
+When('I check the How it works steps', async function () {
   await this.corporateOffersPage.scrollToHowItWorks();
   await expect(this.corporateOffersPage.howItWorksHeading).toBeVisible();
   await expect(this.corporateOffersPage.howItWorksHeading).toContainText(
@@ -189,7 +189,7 @@ When('I check the How it works section', async function () {
   );
 });
 
-Then('all expected onboarding steps should appear in order', async function () {
+Then('all onboarding steps should display in order', async function () {
   const steps = await this.corporateOffersPage.getOnboardingSteps();
   const expectedSteps = testData.corporateOffers.expectedSteps;
 
@@ -200,11 +200,11 @@ Then('all expected onboarding steps should appear in order', async function () {
   }
 });
 
-When('I scroll through the Corporate Offers page', async function () {
+When('I scroll through Corporate Offers page', async function () {
   await this.corporateOffersPage.scrollThroughOffersPage();
 });
 
-Then('the expected corporate email link should be visible', async function () {
+Then('corporate contact email link should be visible', async function () {
   const expectedEmail = testData.corporateOffers.contactEmail;
   await expect(this.corporateOffersPage.corporateEmailLink).toBeVisible();
   await expect(this.corporateOffersPage.corporateEmailLink).toHaveAttribute(
@@ -213,7 +213,7 @@ Then('the expected corporate email link should be visible', async function () {
   );
 });
 
-Then('the expected discount and VIP benefits should be visible', async function () {
+Then('employee discount and VIP benefits should be visible', async function () {
   const offersCfg = testData.corporateOffers;
   await expect(this.corporateOffersPage.discountHeading).toContainText(offersCfg.discountText);
   await expect(this.corporateOffersPage.vipBenefitCard).toContainText(offersCfg.vipText);

@@ -70,10 +70,11 @@ class ReferAndEarnAction extends BaseClass {
    * Clicks the Refer CTA button (Enter Owner Details) and verifies the login popup opens.
    */
   async clickReferNowAndVerifyLoginPopup() {
-    await this.humanClick(this.referAndEarnObj.referOwnerDetailsButton);
-    try {
-      await this.referAndEarnObj.loginPopupHeading.waitFor({ state: 'visible', timeout: 4000 });
-    } catch {
+    const loginPopupAlreadyOpen =
+      (await this.referAndEarnObj.loginPopupHeading.isVisible()) ||
+      (await this.referAndEarnObj.mobileNumberInput.isVisible());
+
+    if (!loginPopupAlreadyOpen) {
       await this.humanClick(this.referAndEarnObj.referOwnerDetailsButton);
     }
     await this.expect(this.referAndEarnObj.loginPopupHeading).toBeVisible({ timeout: 15000 });

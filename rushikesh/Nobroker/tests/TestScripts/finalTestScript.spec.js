@@ -1,5 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { SearchAction } = require('../PageAction/SearchAction.spec');
+const { loadSearchTestData } = require('../../utils/testDataReader');
 
 const BASE_URL = 'https://www.nobroker.in/';
 
@@ -19,11 +20,7 @@ test.describe('NoBroker Search Automatiomn', () => {
   });
 
   // 2. PARAMETERIZED TEST CASE (TC_01, TC_02, TC_03)
-  const searchScenarios = [
-    { tcId: 'TC_01', category: 'Buy', city: 'Pune', landmark: 'deccan corner', expectedUrlPart: '/property/sale/pune' },
-    { tcId: 'TC_02', category: 'Rent', city: 'Pune', landmark: 'deccan corner', expectedUrlPart: '/property/rent/pune' },
-    { tcId: 'TC_03', category: 'Commercial', city: 'Pune', landmark: 'deccan corner', expectedUrlPart: '/property/commercial/rent/pune' },
-  ];
+  const searchScenarios = loadSearchTestData();
 
   for (const data of searchScenarios) {
     test(`2. [Parameterized] ${data.tcId} - Search ${data.category} properties in ${data.city} near ${data.landmark}`, async ({ page }) => {
