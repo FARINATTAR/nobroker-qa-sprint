@@ -4,6 +4,7 @@ const path = require('path');
 
 const jsonPath = path.join(__dirname, '..', 'reports', 'cucumber-report.json');
 const outPath = path.join(__dirname, '..', 'reports', 'custom-report.html');
+const failedOutPath = path.join(__dirname, '..', 'reports', 'failed-report.html');
 
 function escapeHtml(str) {
   return String(str || '')
@@ -143,7 +144,31 @@ function generateCustomReport() {
 </html>`;
 
   fs.writeFileSync(outPath, html, 'utf8');
+
+  const failedOnlyHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NoBroker Home Loan - Failed Test Cases Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; color: #1e293b; }
+    .meta { color: #64748b; margin-bottom: 20px; font-size: 14px; }
+    .fail-card { background: #fef2f2; border-left: 4px solid #dc2626; padding: 16px; border-radius: 6px; margin-bottom: 16px; }
+    .fail-card pre { background: #fff; padding: 10px; overflow-x: auto; border-radius: 4px; font-size: 12px; }
+    .fail-card img { max-width: 100%; border: 1px solid #cbd5e1; margin-top: 10px; border-radius: 4px; }
+    .empty-ok { background: #dcfce7; color: #166534; padding: 14px 18px; border-radius: 6px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>NoBroker Home Loan - Failed Test Cases Only</h1>
+  <div class="meta">Tester: Farin | Browser: ${escapeHtml(browser)} | Total Run: ${total} | Failed: ${failed} | Generated: ${new Date().toLocaleString()}</div>
+  ${failedHtml}
+</body>
+</html>`;
+
+  fs.writeFileSync(failedOutPath, failedOnlyHtml, 'utf8');
   console.log(`Custom report generated: ${outPath} (Total: ${total}, Passed: ${passed}, Failed: ${failed})`);
+  console.log(`Failed-only report generated: ${failedOutPath} (Failed: ${failed})`);
 }
 
 generateCustomReport();
