@@ -1,5 +1,6 @@
 // Cucumber Hooks: Launch browser before each scenario and close it after each scenario
 const { Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
+const { expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 const { launchBrowser, closeBrowser } = require('../utils/browserUtils');
@@ -16,6 +17,7 @@ const { HomeServicesPage } = require('../pages/HomeServicesPage');
 const { PropertySearchPage } = require('../pages/PropertySearchPage');
 const { TenantPlansPage } = require('../pages/TenantPlansPage');
 const CommercialPage = require('../pages/CommercialPage');
+const CorporateOffersPage = require('../pages/CorporateOffersPage');
 const CorporateSolutionsPage = require('../pages/CorporateSolutionsPage');
 const FreeListingPage = require('../pages/FreeListingPage');
 const PratikshaHomeLoanPage = require('../pages/PratikshaHomeLoanPage');
@@ -58,15 +60,16 @@ Before(async function (scenario) {
   this.propertySearch = new PropertySearchPage(this.page);
   this.tenantPlans = new TenantPlansPage(this.page);
   this.commercialPage = new CommercialPage(this.page);
+  this.corporateOffersPage = new CorporateOffersPage(this.page);
   this.corporateSolutionsPage = new CorporateSolutionsPage(this.page);
   this.freeListingPage = new FreeListingPage(this.page);
   this.pratikshaHomeLoanPage = new PratikshaHomeLoanPage(this.page);
   this.rentAgreementPage = new RentAgreementPage(this.page);
-  this.blogAction = new BlogAction(this.page);
-  this.packersMoversAction = new PackersMoversAction(this.page);
-  this.paintingCleaningAction = new PaintingCleaningAction(this.page);
-  this.referAndEarnAction = new ReferAndEarnAction(this.page);
-  this.searchAction = new SearchAction(this.page);
+  this.blogAction = new BlogAction(this.page, expect);
+  this.packersMoversAction = new PackersMoversAction(this.page, expect);
+  this.paintingCleaningAction = new PaintingCleaningAction(this.page, expect);
+  this.referAndEarnAction = new ReferAndEarnAction(this.page, expect);
+  this.searchAction = new SearchAction(this.page, expect);
 
   const uri = scenario?.gherkinDocument?.uri || '';
   for (const [key, loader] of Object.entries(snehlataDataMap)) {
@@ -74,6 +77,10 @@ Before(async function (scenario) {
       this.testData = loader();
       break;
     }
+  }
+  if (uri.includes('rent-receipt')) {
+    await this.base.openWebsite();
+    await this.base.waitForPage();
   }
 });
 

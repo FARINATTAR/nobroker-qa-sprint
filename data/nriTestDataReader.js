@@ -3,12 +3,12 @@ const ExcelJS = require('exceljs');
 const { readFile } = require('node:fs/promises');
 const { fileURLToPath } = require('node:url');
 
-const workbookUrl = path.join(__dirname, '');
-const jsonUrl = path.join(__dirname, '');
+const workbookUrl = path.join(__dirname, 'nriTestData.xlsx');
+const jsonUrl = path.join(__dirname, 'nriTestData.json');
 
 async function readNriEnquiryData(testCaseId) {
   const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.readFile(fileURLToPath(workbookUrl));
+  await workbook.xlsx.readFile(workbookUrl);
 
   const worksheet = workbook.getWorksheet('NRI');
   if (!worksheet) {
