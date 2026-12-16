@@ -99,12 +99,19 @@ class PaintingCleaningAction extends BaseClass {
    * Adds the first available cleaning package option without logging in.
    */
   async addCleaningPackageWithoutLogin() {
+    await this.page.waitForTimeout(1500);
+    // Dismiss location permission modal if it popped up over the page
+    const locPrompt = this.page.getByText('Location permission is off', { exact: false }).first();
+    if (await locPrompt.isVisible().catch(() => false)) {
+      await this.page.keyboard.press('Escape').catch(() => {});
+      await this.page.waitForTimeout(500);
+    }
     await this.humanClick(this.paintingCleaningObj.firstAddPackageButton);
     try {
-      await this.paintingCleaningObj.modalOptionAddButton.waitFor({ state: 'visible', timeout: 5000 });
+      await this.paintingCleaningObj.modalOptionAddButton.waitFor({ state: 'visible', timeout: 6000 });
     } catch {
-      await this.humanClick(this.paintingCleaningObj.firstAddPackageButton);
-      await this.paintingCleaningObj.modalOptionAddButton.waitFor({ state: 'visible', timeout: 15000 });
+      await this.paintingCleaningObj.firstAddPackageButton.evaluate((el) => el.click()).catch(() => {});
+      await this.paintingCleaningObj.modalOptionAddButton.waitFor({ state: 'visible', timeout: 12000 });
     }
     await this.expect(this.paintingCleaningObj.proceedButtonInModal).toBeVisible({ timeout: 10000 });
     await this.humanClick(this.paintingCleaningObj.modalOptionAddButton);

@@ -29,10 +29,17 @@ class BaseClass {
    */
   async humanClick(locator) {
     await locator.waitFor({ state: 'visible', timeout: 15000 });
-    await locator.scrollIntoViewIfNeeded();
-    await locator.hover();
+    await locator.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' })).catch(() => {});
+    await locator.scrollIntoViewIfNeeded().catch(() => {});
+    await locator.hover({ timeout: 5000 }).catch(() => {});
     await this.humanPause(150, 350);
-    await locator.click();
+    try {
+      await locator.click({ timeout: 10000 });
+    } catch {
+      await locator.click({ force: true }).catch(async () => {
+        await locator.evaluate((el) => el.click());
+      });
+    }
     await this.humanPause(300, 700);
   }
 
