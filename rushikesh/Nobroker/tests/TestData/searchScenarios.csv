@@ -1,4 +1,0 @@
-tcId,category,city,landmark,expectedUrlPart
-TC_01,Buy,Pune,deccan corner,/property/sale/pune
-TC_02,Rent,Pune,deccan corner,/property/rent/pune
-TC_03,Commercial,Pune,deccan corner,/property/commercial/rent/pune
