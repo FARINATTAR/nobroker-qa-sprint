@@ -112,7 +112,7 @@ function generateCustomReport() {
 </head>
 <body>
   <h1>NoBroker Home Loan - Custom Test Report</h1>
-  <div class="meta">Tester: Farin | Browser: ${escapeHtml(browser)} | Generated: ${new Date().toLocaleString()}</div>
+  <div class="meta">Browser: ${escapeHtml(browser)} | Generated: ${new Date().toLocaleString()}</div>
   <div class="cards">
     <div class="card"><div>Total</div><div class="num">${total}</div></div>
     <div class="card pass"><div>Passed</div><div class="num">${passed}</div></div>
@@ -161,7 +161,7 @@ function generateCustomReport() {
 </head>
 <body>
   <h1>NoBroker Home Loan - Failed Test Cases Only</h1>
-  <div class="meta">Tester: Farin | Browser: ${escapeHtml(browser)} | Total Run: ${total} | Failed: ${failed} | Generated: ${new Date().toLocaleString()}</div>
+  <div class="meta">Browser: ${escapeHtml(browser)} | Total Run: ${total} | Failed: ${failed} | Generated: ${new Date().toLocaleString()}</div>
   ${failedHtml}
 </body>
 </html>`;
