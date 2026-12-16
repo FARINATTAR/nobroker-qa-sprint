@@ -1,0 +1,27 @@
+{
+  "planNames": [
+    "Power Plan",
+    "Property Expert Plan",
+    "Property Expert MoneyBack Plan"
+  ],
+  "plans": [
+    {
+      "planName": "Power Plan",
+      "price": "1,899",
+      "contacts": "upto 25",
+      "benefit": "Loan Assistance"
+    },
+    {
+      "planName": "Property Expert Plan",
+      "price": "1,999",
+      "contacts": "upto 50",
+      "benefit": "FREE Loan Assistance"
+    },
+    {
+      "planName": "Property Expert MoneyBack Plan",
+      "price": "4,999",
+      "contacts": "upto 50",
+      "benefit": "100% Refund"
+    }
+  ]
+}

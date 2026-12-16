@@ -1,0 +1,12 @@
+[
+  {
+    "category": "Interior Design",
+    "categorySlug": "commercial-interior",
+    "expectedHeading": "Commercial Interior Design Ideas"
+  },
+  {
+    "category": "Real Estate",
+    "categorySlug": "real-estate-legal-guide",
+    "expectedHeading": "Real Estate Legal Guide & Laws"
+  }
+]

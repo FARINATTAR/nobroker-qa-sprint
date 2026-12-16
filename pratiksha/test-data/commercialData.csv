@@ -1,0 +1,11 @@
+caseId,testCaseId,category,flowType,route,planName,phoneInput,expectedValidity,expectedHighlight,expectedDisabledFeature,expectedError
+DD_CP_02_01,TC_CP_02,Positive,Tenant,/commercial/tenant/plans,Freedom,,90 Days,Get 25,,
+DD_CP_02_02,TC_CP_02,Positive,Tenant,/commercial/tenant/plans,Relax,,45 Days,Get 50,,
+DD_CP_02_03,TC_CP_02,Positive,Tenant,/commercial/tenant/plans,Super Relax,,45 Days,Field Relationship Manager (FRM),,
+DD_CP_03_01,TC_CP_03,Positive,Owner,/commercial/owner/plans,Relax,,45 Days,Best Rental Consultation,Guaranteed Tenants,
+DD_CP_03_02,TC_CP_03,Positive,Owner,/commercial/owner/plans,Super Relax,,45 Days,Personal Field Assistant,Guaranteed Tenants,
+DD_CP_03_03,TC_CP_03,Positive,Owner,/commercial/owner/plans,MoneyBack,,60 Days,Guaranteed Tenants,Personal Field Assistant,
+DD_CP_03_04,TC_CP_03,Positive,Owner,/commercial/owner/plans,Super MoneyBack,,60 Days,Personal Field Assistant,NONE,
+DD_CP_05_01,TC_CP_05,Negative,LoginModal,/commercial/tenant/plans,Relax,12345,,,,Please enter valid phone number
+DD_CP_05_02,TC_CP_05,Negative,LoginModal,/commercial/tenant/plans,Relax,<EMPTY>,,,,Please enter valid phone number
+DD_CP_05_03,TC_CP_05,Negative,LoginModal,/commercial/tenant/plans,Relax,999999999,,,,Please enter valid phone number

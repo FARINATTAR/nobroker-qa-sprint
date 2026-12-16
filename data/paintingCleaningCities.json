@@ -1,0 +1,14 @@
+[
+  {
+    "cityName": "Pune",
+    "citySlug": "pune"
+  },
+  {
+    "cityName": "Mumbai",
+    "citySlug": "mumbai"
+  },
+  {
+    "cityName": "Bangalore",
+    "citySlug": "bangalore"
+  }
+]

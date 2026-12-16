@@ -1,0 +1,44 @@
+{
+  "name": "nobroker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test --project=chrome",
+    "test:chrome": "playwright test --project=chrome",
+    "test:firefox": "playwright test --project=firefox",
+    "bdd": "cucumber-js",
+    "bdd:automated": "cucumber-js -p automated",
+    "bdd:parallel": "cucumber-js -p parallel",
+    "bdd:cross-browser": "node runner.js",
+    "bdd:chrome": "node runner.js --single chrome",
+    "bdd:chromium": "node runner.js --single chromium",
+    "bdd:firefox": "node runner.js --single firefox",
+    "bdd:edge": "node runner.js --single edge",
+    "test:edge": "playwright test --project=edge",
+    "bdd:painting-cleaning": "cucumber-js -p paintingCleaning",
+    "bdd:refer-and-earn": "cucumber-js -p referAndEarn",
+    "bdd:packers-movers": "cucumber-js -p packersMovers",
+    "bdd:blog": "cucumber-js -p blog",
+    "bdd:search": "cucumber-js -p search",
+    "bdd:positive": "cucumber-js -p positive",
+    "bdd:negative": "cucumber-js -p negative",
+    "bdd:static": "cucumber-js -p static",
+    "bdd:parametrized": "cucumber-js -p parametrized"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "chai": "^6.3.0",
+    "cross-env": "^10.1.0",
+    "multiple-cucumber-html-reporter": "^4.7.1",
+    "rimraf": "^6.1.4"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}

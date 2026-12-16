@@ -1,0 +1,7 @@
+caseId,name,company,phone,email,city,employees,companyFillChar,companyLength,expectedFocusField
+TC_CE_04,Rahul Sharma,ABC Pvt Ltd,12345,rahul@abc.com,Pune,50,,,phone
+TC_CE_05,,,abcde,,,,,,phone
+TC_CE_06,Rahul Sharma,ABC Pvt Ltd,9876543210,invalid-email,Pune,50,,,email
+TC_CE_07_ZERO,Rahul Sharma,ABC Pvt Ltd,9876543210,rahul@abc.com,Pune,0,,,employees
+TC_CE_07_NEG,Rahul Sharma,ABC Pvt Ltd,9876543210,rahul@abc.com,Pune,-5,,,employees
+TC_CE_08,,,,,,,A,150,company
