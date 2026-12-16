@@ -27,7 +27,7 @@ module.exports = {
     ...common,
     paths: [
       'features/ts01_navigation_city.feature',
-      'features/homeLoan.feature',
+      'features/ts02_emi_calculator.feature',
       'features/ts03_emi_edge_cases.feature',
       'features/ts04_apply_now.feature',
       'features/ts05_banks_faq_links.feature'
@@ -74,7 +74,7 @@ module.exports = {
 
   // Home Loan module profiles
   ts01: { ...common, paths: ['features/ts01_navigation_city.feature'] },
-  ts02: { ...common, paths: ['features/homeLoan.feature'] },
+  ts02: { ...common, paths: ['features/ts02_emi_calculator.feature'] },
   ts03: { ...common, paths: ['features/ts03_emi_edge_cases.feature'] },
   ts04: { ...common, paths: ['features/ts04_apply_now.feature'] },
   ts05: { ...common, paths: ['features/ts05_banks_faq_links.feature'] },
