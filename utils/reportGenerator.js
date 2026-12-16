@@ -14,13 +14,58 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function parseFailureDetails(errorMessage) {
+  const text = String(errorMessage || '').replace(/\u001b\[[0-9;]*m/g, '');
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+
+  const expectedLine = lines.find((l) => /^Expected:/i.test(l));
+  const receivedLine = lines.find((l) => /^Received:/i.test(l));
+  const innerErrorLine = lines.find((l, idx) => idx > 0 && /^Error:/i.test(l));
+  const timeoutLine = lines.find((l) => /^Timeout:/i.test(l));
+  const locatorLine = lines.find((l) => /^Locator:/i.test(l));
+  const firstLine = lines[0] || 'Test step failed';
+
+  const expected = expectedLine ? expectedLine.replace(/^Expected:\s*/i, '') : '';
+  const actual = receivedLine
+    ? receivedLine.replace(/^Received:\s*/i, '')
+    : innerErrorLine
+      ? innerErrorLine.replace(/^Error:\s*/i, '')
+      : '';
+
+  // Build a clear human-readable reason dynamically from whatever error occurred
+  let reason = firstLine.replace(/^Error:\s*/i, '');
+  if (innerErrorLine) {
+    reason += ` — ${innerErrorLine.replace(/^Error:\s*/i, '')}`;
+  } else if (/Timeout\s+\d+ms\s+exceeded/i.test(firstLine)) {
+    const waitingLine = lines.find((l) => /^-\s*waiting for/i.test(l));
+    if (waitingLine) {
+      reason += ` (${waitingLine.replace(/^-\s*/, '')})`;
+    }
+  }
+  if (timeoutLine && !reason.includes(timeoutLine)) {
+    reason += ` (${timeoutLine})`;
+  }
+
+  return {
+    reason,
+    expected,
+    actual,
+    locator: locatorLine ? locatorLine.replace(/^Locator:\s*/i, '') : ''
+  };
+}
+
 function generateCustomReport() {
   if (!fs.existsSync(jsonPath)) {
     console.error(`JSON report not found at: ${jsonPath}. Run Cucumber tests first.`);
     process.exit(1);
   }
 
-  const features = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+  const rawJson = fs.readFileSync(jsonPath, 'utf8').trim();
+  if (!rawJson) {
+    console.error(`JSON report is empty at: ${jsonPath}. Run Cucumber tests to completion first.`);
+    process.exit(1);
+  }
+  const features = JSON.parse(rawJson);
   const scenarios = [];
 
   for (const feature of features) {
@@ -41,6 +86,17 @@ function generateCustomReport() {
           screenshotSrc = `data:image/png;base64,${img.data}`;
         }
       }
+      if (!screenshotSrc) {
+        for (const step of steps) {
+          const img = (step.embeddings || []).find((e) => e.mime_type === 'image/png');
+          if (img?.data) {
+            screenshotSrc = `data:image/png;base64,${img.data}`;
+          }
+        }
+      }
+
+      const rawError = failedStep?.result?.error_message || '';
+      const details = failedStep ? parseFailureDetails(rawError) : null;
 
       scenarios.push({
         feature: feature.name,
@@ -49,7 +105,8 @@ function generateCustomReport() {
         status,
         durationMs,
         failedStep: failedStep ? `${failedStep.keyword}${failedStep.name}` : '',
-        errorMessage: failedStep?.result?.error_message || '',
+        errorMessage: rawError,
+        details,
         screenshotSrc
       });
     }
@@ -68,6 +125,9 @@ function generateCustomReport() {
       <div class="fail-card">
         <h3>${escapeHtml(s.name)}</h3>
         <p><strong>Feature:</strong> ${escapeHtml(s.feature)} &nbsp;|&nbsp; <strong>Failed Step:</strong> ${escapeHtml(s.failedStep)}</p>
+        <p><strong>Reason:</strong> ${escapeHtml(s.details?.reason || 'See error details below')}</p>
+        ${s.details?.expected ? `<p><strong>Expected:</strong> ${escapeHtml(s.details.expected)}${s.details?.actual ? ` &nbsp;|&nbsp; <strong>Actual:</strong> ${escapeHtml(s.details.actual)}` : ''}</p>` : ''}
+        ${s.details?.locator ? `<p><strong>Locator:</strong> <code>${escapeHtml(s.details.locator)}</code></p>` : ''}
         <pre>${escapeHtml(s.errorMessage)}</pre>
         ${s.screenshotSrc ? `<img src="${s.screenshotSrc}" alt="Failure Screenshot" />` : ''}
       </div>
@@ -87,7 +147,7 @@ function generateCustomReport() {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>NoBroker Home Loan - Custom QA Report</title>
+  <title>NoBroker - Custom QA Report</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; color: #1e293b; }
     h1 { margin-bottom: 4px; }
@@ -111,7 +171,7 @@ function generateCustomReport() {
   </style>
 </head>
 <body>
-  <h1>NoBroker Home Loan - Custom Test Report</h1>
+  <h1>NoBroker - Custom Test Report</h1>
   <div class="meta">Browser: ${escapeHtml(browser)} | Generated: ${new Date().toLocaleString()}</div>
   <div class="cards">
     <div class="card"><div>Total</div><div class="num">${total}</div></div>
@@ -149,7 +209,7 @@ function generateCustomReport() {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>NoBroker Home Loan - Failed Test Cases Report</title>
+  <title>NoBroker - Failed Test Case Report</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 24px; background: #f8fafc; color: #1e293b; }
     .meta { color: #64748b; margin-bottom: 20px; font-size: 14px; }
@@ -160,7 +220,7 @@ function generateCustomReport() {
   </style>
 </head>
 <body>
-  <h1>NoBroker Home Loan - Failed Test Cases Only</h1>
+  <h1>NoBroker - Failed Test Case</h1>
   <div class="meta">Browser: ${escapeHtml(browser)} | Total Run: ${total} | Failed: ${failed} | Generated: ${new Date().toLocaleString()}</div>
   ${failedHtml}
 </body>
