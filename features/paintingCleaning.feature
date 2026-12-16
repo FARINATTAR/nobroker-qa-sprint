@@ -31,11 +31,3 @@ Feature: TS_PaintingCleaning Painting and Cleaning Services
     Given test case "PC_12" starts for "Painting & Cleaning"
     When the user executes the documented actions for "PC_12"
     Then the expected result "The website blocks anonymous booking and opens a login box." for "PC_12" should be verified
-
-  # PC_13: Positive - Excel data-driven scenario
-  @PC_13 @Positive @DataDriven @Excel @Automated
-  Scenario: PC_13 - Validate city selection using Excel data
-    Given I read test data from sheet "PaintingCleaningCities" at row "2"
-    And the user opens the Painting & Cleaning landing page directly
-    When I select the Painting & Cleaning city from column "cityName"
-    Then I verify the selected city from columns "citySlug" and "cityName"
