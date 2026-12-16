@@ -1,0 +1,38 @@
+{
+  "name": "nobroker-qa-sprint",
+  "version": "1.0.0",
+  "description": "Unified Playwright + Cucumber BDD Automation Framework for NoBroker QA Sprint",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:parallel": "cucumber-js -p parallel",
+    "test:cross-browser": "node runner.js",
+    "test:chrome": "node runner.js --single chromium",
+    "test:firefox": "node runner.js --single firefox",
+    "test:webkit": "node runner.js --single webkit",
+    "test:farin": "cucumber-js -p farin",
+    "test:mehak": "cucumber-js -p mehak",
+    "test:pratiksha": "cucumber-js -p pratiksha",
+    "test:rushikesh": "cucumber-js -p rushikesh",
+    "test:snehlata": "cucumber-js -p snehlata",
+    "test:ts01": "cucumber-js -p ts01",
+    "test:ts02": "cucumber-js -p ts02",
+    "test:ts03": "cucumber-js -p ts03",
+    "test:ts04": "cucumber-js -p ts04",
+    "test:ts05": "cucumber-js -p ts05",
+    "test:positive": "cucumber-js -p positive",
+    "test:negative": "cucumber-js -p negative",
+    "report": "node utils/reportGenerator.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.2.0",
+    "@playwright/test": "^1.50.0",
+    "chai": "^4.5.0",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.50.0",
+    "read-excel-file": "^9.3.25"
+  }
+}
