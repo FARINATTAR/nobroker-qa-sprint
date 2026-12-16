@@ -31,3 +31,11 @@ Feature: TS_Blog NoBroker Blog
     Given test case "BL_12" starts for "Blog"
     When the user executes the documented actions for "BL_12"
     Then the expected result "A friendly no-results message appears and the page does not crash." for "BL_12" should be verified
+
+  # BL_13: Positive - Excel data-driven scenario
+  @BL_13 @Positive @DataDriven @Excel @Automated
+  Scenario: BL_13 - Validate blog category using Excel data
+    Given I read test data from sheet "BlogCategories" at row "2"
+    And the guest opens the NoBroker Blog page
+    When I select the blog category from column "categorySlug"
+    Then I verify the blog heading from column "expectedHeading"

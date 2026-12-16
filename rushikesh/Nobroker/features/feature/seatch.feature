@@ -52,3 +52,14 @@ Feature: TS_PropertySearch NoBroker Property Search
     Given test case "SF_12" starts for "Property Search"
     When the user executes the documented actions for "SF_12"
     Then the expected result "Search remains blocked and the user stays on the Home Page." for "SF_12" should be verified
+
+  # SF_13: Positive - Excel data-driven scenario
+  @SF_13 @Positive @DataDriven @Excel @Automated
+  Scenario: SF_13 - Validate property search using Excel data
+    Given I read test data from sheet "SearchScenarios" at row "2"
+    And the user opens the NoBroker home page
+    When I select the property category from column "category"
+    And I select the city from column "city"
+    And I enter and select the landmark from column "landmark"
+    And I click the Search button
+    Then I verify the result from column "expectedUrlPart"

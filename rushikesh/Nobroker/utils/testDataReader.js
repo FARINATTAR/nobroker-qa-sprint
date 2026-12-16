@@ -1,136 +1,158 @@
-const fs = require('fs');
-const path = require('path');
 const XLSX = require('xlsx');
+const { EXCEL_DATA_FILE, EXCEL_SHEET_NAMES } = require('../config/testData');
 
-const DATA_DIRECTORY = path.resolve(__dirname, '..', 'tests', 'TestData');
-const SUPPORTED_FORMATS = new Set(['xlsx', 'csv', 'json']);
-const REQUIRED_FIELDS = ['category', 'categorySlug', 'expectedHeading'];
-
-function readRows(filePath, format) {
-  if (format === 'json') {
-    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+function getWorkbook() {
+  try {
+    return XLSX.readFile(EXCEL_DATA_FILE, { raw: false });
+  } catch (error) {
+    throw new Error(`Unable to read Excel test data file "${EXCEL_DATA_FILE}": ${error.message}`);
   }
-
-  const workbook = XLSX.readFile(filePath, { raw: false });
-  const firstSheetName = workbook.SheetNames[0];
-  if (!firstSheetName) {
-    throw new Error(`No worksheet found in test data file: ${filePath}`);
-  }
-
-  return XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName], {
-    defval: '',
-    raw: false,
-  });
 }
 
-function validateRows(rows, filePath) {
-  if (!Array.isArray(rows) || rows.length === 0) {
-    throw new Error(`Blog test data must contain at least one category row: ${filePath}`);
+function getWorksheet(sheetName) {
+  if (typeof sheetName !== 'string' || sheetName.trim() === '') {
+    throw new Error('Excel sheet name must be a non-empty string');
   }
 
-  const categories = new Set();
-  return rows.map((row, index) => {
-    if (!row || typeof row !== 'object' || Array.isArray(row)) {
-      throw new Error(`Invalid category row ${index + 1} in ${filePath}`);
-    }
-
-    const categoryData = {};
-    for (const field of REQUIRED_FIELDS) {
-      const value = row[field];
-      if (typeof value !== 'string' || value.trim() === '') {
-        throw new Error(`Missing or invalid "${field}" in category row ${index + 1} of ${filePath}`);
-      }
-      categoryData[field] = value.trim();
-    }
-
-    if (categories.has(categoryData.category)) {
-      throw new Error(`Duplicate blog category "${categoryData.category}" in ${filePath}`);
-    }
-    categories.add(categoryData.category);
-    return categoryData;
-  });
-}
-
-function loadDataset({ datasetName, environmentVariable, format, requiredFields, uniqueField }) {
-  const selectedFormat = format || process.env[environmentVariable] || 'json';
-  if (typeof selectedFormat !== 'string' || !SUPPORTED_FORMATS.has(selectedFormat.trim().toLowerCase())) {
+  const workbook = getWorkbook();
+  const worksheet = workbook.Sheets[sheetName.trim()];
+  if (!worksheet) {
     throw new Error(
-      `Unsupported ${environmentVariable} "${selectedFormat}". Choose one of: ${[...SUPPORTED_FORMATS].join(', ')}`
+      `Excel sheet "${sheetName}" was not found in "${EXCEL_DATA_FILE}". ` +
+        `Available sheets: ${workbook.SheetNames.join(', ') || 'none'}`
     );
   }
 
-  const normalizedFormat = selectedFormat.trim().toLowerCase();
-  const filePath = path.join(DATA_DIRECTORY, `${datasetName}.${normalizedFormat}`);
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`Test data file does not exist: ${filePath}`);
+  return worksheet;
+}
+
+function readExcelRows(sheetName) {
+  const worksheet = getWorksheet(sheetName);
+  const rows = XLSX.utils.sheet_to_json(worksheet, {
+    defval: '',
+    raw: false,
+  });
+
+  if (rows.length === 0) {
+    throw new Error(`Excel sheet "${sheetName}" does not contain any data rows`);
   }
 
-  const rows = readRows(filePath, normalizedFormat);
-  if (!Array.isArray(rows) || rows.length === 0) {
-    throw new Error(`Test data must contain at least one row: ${filePath}`);
+  return rows;
+}
+
+function readExcelRow(sheetName, rowNumber) {
+  const parsedRowNumber = Number(rowNumber);
+  if (!Number.isInteger(parsedRowNumber) || parsedRowNumber < 2) {
+    throw new Error(
+      `Invalid Excel row number "${rowNumber}" for sheet "${sheetName}". ` +
+        'Use a whole number starting from 2 (row 1 contains headers).'
+    );
   }
 
-  const seenValues = new Set();
-  return rows.map((row, index) => {
-    if (!row || typeof row !== 'object' || Array.isArray(row)) {
-      throw new Error(`Invalid data row ${index + 1} in ${filePath}`);
+  const rows = readExcelRows(sheetName);
+  const row = rows[parsedRowNumber - 2];
+  if (!row) {
+    throw new Error(
+      `Excel row ${parsedRowNumber} does not exist in sheet "${sheetName}". ` +
+        `Available data rows: 2-${rows.length + 1}`
+    );
+  }
+
+  return row;
+}
+
+function readExcelValues(sheetName, rowNumber, columnNames) {
+  const requestedColumns = Array.isArray(columnNames) ? columnNames : [columnNames];
+  if (requestedColumns.length === 0) {
+    throw new Error('At least one Excel column name must be provided');
+  }
+
+  for (const columnName of requestedColumns) {
+    if (typeof columnName !== 'string' || columnName.trim() === '') {
+      throw new Error('Excel column names must be non-empty strings');
+    }
+  }
+
+  const row = readExcelRow(sheetName, rowNumber);
+  const values = {};
+  for (const columnName of requestedColumns) {
+    const normalizedColumnName = columnName.trim();
+    if (!Object.prototype.hasOwnProperty.call(row, normalizedColumnName)) {
+      throw new Error(
+        `Excel column "${normalizedColumnName}" was not found in sheet "${sheetName}" ` +
+          `at row ${rowNumber}. Available columns: ${Object.keys(row).join(', ') || 'none'}`
+      );
     }
 
+    const value = row[normalizedColumnName];
+    if (value === null || value === undefined || String(value).trim() === '') {
+      throw new Error(
+        `Excel cell "${normalizedColumnName}" is empty in sheet "${sheetName}" at row ${rowNumber}`
+      );
+    }
+
+    values[normalizedColumnName] = String(value).trim();
+  }
+
+  return Array.isArray(columnNames) ? values : values[requestedColumns[0].trim()];
+}
+
+function validateDataset(rows, sheetName, requiredFields, uniqueField) {
+  const seenValues = new Set();
+  return rows.map((row, index) => {
     const data = {};
     for (const field of requiredFields) {
       const value = row[field];
       if (typeof value !== 'string' || value.trim() === '') {
-        throw new Error(`Missing or invalid "${field}" in data row ${index + 1} of ${filePath}`);
+        throw new Error(
+          `Missing or invalid "${field}" in Excel sheet "${sheetName}" at row ${index + 2}`
+        );
       }
       data[field] = value.trim();
     }
 
     if (seenValues.has(data[uniqueField])) {
-      throw new Error(`Duplicate "${uniqueField}" value "${data[uniqueField]}" in ${filePath}`);
+      throw new Error(
+        `Duplicate "${uniqueField}" value "${data[uniqueField]}" in Excel sheet "${sheetName}"`
+      );
     }
     seenValues.add(data[uniqueField]);
     return data;
   });
 }
 
-function loadBlogCategoryData(format = process.env.BLOG_TEST_DATA_FORMAT || 'json') {
-  const normalizedFormat = format.trim().toLowerCase();
-  if (!SUPPORTED_FORMATS.has(normalizedFormat)) {
-    throw new Error(
-      `Unsupported BLOG_TEST_DATA_FORMAT "${format}". Choose one of: ${[...SUPPORTED_FORMATS].join(', ')}`
-    );
-  }
-
-  const filePath = path.join(DATA_DIRECTORY, `blogCategories.${normalizedFormat}`);
-  if (!fs.existsSync(filePath)) {
-    throw new Error(`Blog test data file does not exist: ${filePath}`);
-  }
-
-  return validateRows(readRows(filePath, normalizedFormat), filePath);
+function loadBlogCategoryData() {
+  return validateDataset(
+    readExcelRows(EXCEL_SHEET_NAMES.BLOG_CATEGORIES),
+    EXCEL_SHEET_NAMES.BLOG_CATEGORIES,
+    ['category', 'categorySlug', 'expectedHeading'],
+    'category'
+  );
 }
 
-function loadSearchTestData(format) {
-  return loadDataset({
-    datasetName: 'searchScenarios',
-    environmentVariable: 'SEARCH_TEST_DATA_FORMAT',
-    format,
-    requiredFields: ['tcId', 'category', 'city', 'landmark', 'expectedUrlPart'],
-    uniqueField: 'tcId',
-  });
+function loadSearchTestData() {
+  return validateDataset(
+    readExcelRows(EXCEL_SHEET_NAMES.SEARCH_SCENARIOS),
+    EXCEL_SHEET_NAMES.SEARCH_SCENARIOS,
+    ['tcId', 'category', 'city', 'landmark', 'expectedUrlPart'],
+    'tcId'
+  );
 }
 
-function loadPaintingCleaningTestData(format) {
-  return loadDataset({
-    datasetName: 'paintingCleaningCities',
-    environmentVariable: 'PAINTING_CLEANING_TEST_DATA_FORMAT',
-    format,
-    requiredFields: ['cityName', 'citySlug'],
-    uniqueField: 'cityName',
-  });
+function loadPaintingCleaningTestData() {
+  return validateDataset(
+    readExcelRows(EXCEL_SHEET_NAMES.PAINTING_CLEANING_CITIES),
+    EXCEL_SHEET_NAMES.PAINTING_CLEANING_CITIES,
+    ['cityName', 'citySlug'],
+    'cityName'
+  );
 }
 
 module.exports = {
   loadBlogCategoryData,
   loadPaintingCleaningTestData,
   loadSearchTestData,
+  readExcelRow,
+  readExcelRows,
+  readExcelValues,
 };

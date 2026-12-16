@@ -4,6 +4,7 @@ const {
   loadBlogCategoryData,
   loadPaintingCleaningTestData,
   loadSearchTestData,
+  readExcelRow,
 } = require('../../utils/testDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
@@ -11,6 +12,14 @@ const PAINTING_CLEANING_URL = 'https://www.nobroker.in/home-services?nbFr=HOME-T
 const REFER_AND_EARN_URL = 'https://www.nobroker.in/refer-and-earn';
 const PACKERS_MOVERS_URL = 'https://www.nobroker.in/packers-and-movers';
 const BLOG_URL = 'https://www.nobroker.in/blog';
+
+Given(
+  'I read test data from sheet {string} at row {string}',
+  async function (sheetName, rowNumber) {
+    readExcelRow(sheetName, rowNumber);
+    this.excelTestData = { sheetName, rowNumber };
+  }
+);
 
 Given('test case {string} starts for {string}', async function (testCaseId, moduleName) {
   this.testCaseId = testCaseId;

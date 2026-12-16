@@ -1,7 +1,20 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
+const { readExcelValues } = require('../../utils/testDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const PAINTING_CLEANING_URL = 'https://www.nobroker.in/home-services?nbFr=HOME-TILE-RENT';
+
+function getExcelValue(world, columnName) {
+  if (!world.excelTestData) {
+    throw new Error('Read the Excel test data before requesting a column value');
+  }
+
+  return readExcelValues(
+    world.excelTestData.sheetName,
+    world.excelTestData.rowNumber,
+    columnName
+  );
+}
 
 Given('the user visits the NoBroker home page', async function () {
   await this.paintingCleaningAction.openNoBrokerHomePage(HOME_URL);
@@ -23,6 +36,10 @@ When('the user chooses {string} from the city selection modal', async function (
   await this.paintingCleaningAction.selectCityFromModal(cityName);
 });
 
+When('I select the Painting & Cleaning city from column {string}', async function (columnName) {
+  await this.paintingCleaningAction.selectCityFromModal(getExcelValue(this, columnName));
+});
+
 When('the user adds the first cleaning package option without login', async function () {
   await this.paintingCleaningAction.addCleaningPackageWithoutLogin();
 });
@@ -39,6 +56,21 @@ Then(
   'the Painting & Cleaning page should update to city {string} and display {string}',
   async function (citySlug, cityName) {
     await this.paintingCleaningAction.verifySelectedCity(citySlug, cityName);
+  }
+);
+
+Then(
+  'I verify the selected city from columns {string} and {string}',
+  async function (citySlugColumn, cityNameColumn) {
+    const values = readExcelValues(
+      this.excelTestData.sheetName,
+      this.excelTestData.rowNumber,
+      [citySlugColumn, cityNameColumn]
+    );
+    await this.paintingCleaningAction.verifySelectedCity(
+      values[citySlugColumn],
+      values[cityNameColumn]
+    );
   }
 );
 

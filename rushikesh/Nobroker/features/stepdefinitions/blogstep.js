@@ -1,9 +1,22 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { loadBlogCategoryData } = require('../../utils/testDataReader');
+const { loadBlogCategoryData, readExcelValues } = require('../../utils/testDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const BLOG_URL = 'https://www.nobroker.in/blog';
+
+function getExcelValue(world, columnName) {
+  if (!world.excelTestData) {
+    throw new Error('Read the Excel test data before requesting a column value');
+  }
+
+  return readExcelValues(
+    world.excelTestData.sheetName,
+    world.excelTestData.rowNumber,
+    columnName
+  );
+}
+
 Given('a guest visits the NoBroker home page', async function () {
   await this.blogAction.openBlogHome(HOME_URL);
   await expect(this.blogAction.blogObj.logInLink).toBeVisible();
@@ -30,6 +43,19 @@ When(
 
 When('the guest opens the first visible blog article', async function () {
   await this.blogAction.openFirstArticle();
+});
+
+When('I select the blog category from column {string}', async function (columnName) {
+  await this.blogAction.navigateToCategory(
+    getExcelValue(this, columnName),
+    getExcelValue(this, 'expectedHeading')
+  );
+});
+
+Then('I verify the blog heading from column {string}', async function (columnName) {
+  await expect(
+    this.blogAction.blogObj.categoryHeading(getExcelValue(this, columnName))
+  ).toBeVisible();
 });
 
 When('the guest searches for invalid text {string}', async function (query) {

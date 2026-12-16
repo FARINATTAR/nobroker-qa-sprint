@@ -1,11 +1,46 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-
+const { readExcelValues } = require('../../utils/testDataReader');
 
 const BASE_URL = 'https://www.nobroker.in/';
 
+function getExcelValue(world, columnName) {
+  if (!world.excelTestData) {
+    throw new Error('Read the Excel test data before requesting a column value');
+  }
+
+  return readExcelValues(
+    world.excelTestData.sheetName,
+    world.excelTestData.rowNumber,
+    columnName
+  );
+}
+
 Given('the user opens the NoBroker home page', async function () {
   await this.searchAction.openHomePage(BASE_URL);
+});
+
+When('I select the property category from column {string}', async function (columnName) {
+  await this.searchAction.selectPropertyCategory(getExcelValue(this, columnName));
+});
+
+When('I select the city from column {string}', async function (columnName) {
+  await this.searchAction.selectCity(getExcelValue(this, columnName));
+});
+
+When(
+  'I enter and select the landmark from column {string}',
+  async function (columnName) {
+    await this.searchAction.enterAndSelectLandmark(getExcelValue(this, columnName));
+  }
+);
+
+Then('I verify the result from column {string}', async function (columnName) {
+  await this.searchAction.verifyResultsDisplayed(getExcelValue(this, columnName));
+});
+
+When('I click the Search button', async function () {
+  await this.searchAction.clickSearch();
 });
 
 When('the user selects the {string} property category', async function (category) {
