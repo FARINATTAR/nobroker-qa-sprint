@@ -1,55 +1,112 @@
-# NoBroker QA Sprint Project
+# NoBroker QA Sprint — Unified Playwright BDD Automation Framework
 
-Team repository for **Manual Testing** and **Playwright + Cucumber (BDD) / POM Automation** on the **[NoBroker](https://www.nobroker.in/)** web application.
-
----
-
-## Team Members & Modules
-
-| Member | Folder | Assigned Modules |
-| :--- | :--- | :--- |
-| **Farin** | `farin/` | Home Loan & EMI Calculator |
-| **Rushikesh** | `rushikesh/` | Property Search, Painting & Cleaning, Refer & Earn, Packers & Movers, Blog |
-| **Snehlata** | `snehlata/` | Rent Receipt Generator, Home Services, Tenant Plans |
-| **Mehak** | `mehak/` | Post Property, Contact Us, Click & Earn, Pay Tuition Fees, NoBroker for NRIs |
-| **Pratiksha** | `pratiksha/` | Consolidated NoBroker Test Suite |
+A unified **Manual Testing + Playwright + Cucumber (BDD) + Page Object Model (POM)** automation framework for **[NoBroker](https://www.nobroker.in/)**, built collaboratively by a 5-member QA team.
 
 ---
 
-## Sprint Day-Wise Plan
+## Team Coverage (133 Scenarios | 445 Steps)
 
-### Day 1 — Requirement Analysis & Manual Test Design
-- Explored live NoBroker website flows across all assigned modules without module overlap.
-- Prepared User Stories, Positive & Negative Test Scenarios, and Manual Test Cases in Markdown and Excel workbooks.
-
-### Day 2 — Test Execution, Defect Logging & Framework Setup
-- Executed manual test cases against `https://www.nobroker.in/` and logged observed defects.
-- Initialized Playwright **Page Object Model (POM)** and **Cucumber (BDD)** automation frameworks.
-- Set up browser hooks, page objects, and initial feature/step definition files.
-
-### Day 3 — BDD Expansion, Data-Driven Testing & Integration
-- Expanded automation coverage with **Static**, **Parametrized (`Scenario Outline`)**, **DataTable**, **Excel (`.xlsx`)**, **JSON (`.json`)**, and **CSV** data-driven tests.
-- Added negative validation and caution-message checks across modules.
-- Integrated all 5 team members' manual workbooks and automation suites into `main`.
+| Member | Modules Automated | Profile | Scenarios |
+| :--- | :--- | :--- | :---: |
+| **Farin** | Home Loan Navigation, EMI Calculator, Edge Cases, Apply Now, Banking Partners & FAQs | `farin` (`ts01`–`ts05`) | 16 |
+| **Mehak** | Click & Earn, NRI Services, Pay Tuition Fees | `mehak` | 15 |
+| **Pratiksha** | Commercial Plans, Corporate Enquiry, Free Listing, Home Loan Eligibility, Rent Agreement | `pratiksha` | 41 |
+| **Rushikesh** | Blog, Packers & Movers, Painting & Cleaning, Refer & Earn, Property Search | `rushikesh` | 25 |
+| **Snehlata** | Buyer Plans, Home Services, Property Search, Rent Receipt Generator, Tenant Plans | `snehlata` | 36 |
+| **Total** | **23 Feature Files** | `default` | **133** |
 
 ---
 
-## Repository Structure
+## Framework Highlights
+- **Single Unified Architecture:** One `package.json`, `cucumber.js`, `runner.js`, `hooks/hooks.js`, and shared `utils/`.
+- **BDD + POM:** Plain-English Gherkin features (`Given` / `When` / `Then` / `And` / `But`) backed by reusable Page Objects.
+- **Data-Driven Testing:** Supports Excel (`.xlsx`), JSON (`.json`), CSV (`.csv`), `Scenario Outline`, and `DataTable`.
+- **Cross-Browser & Parallel Execution:** Run on **Chromium**, **Firefox**, and **WebKit** sequentially or simultaneously via `runner.js` and `parallel` profile.
+- **Media & Custom Reporting:**
+  - `.webm` video recording for every scenario (`reports/videos/`)
+  - Automatic `.png` screenshots on failure (`reports/screenshots/`)
+  - Default Cucumber HTML, **Custom Dashboard** (`reports/custom-report.html`), and **Failed-Only Report** (`reports/failed-report.html`)
+
+---
+
+## Project Structure
 
 ```text
 sprint/
-├── README.md
-├── farin/
-├── mehak/
-├── pratiksha/
-├── rushikesh/
-└── snehlata/
+├── features/          # All 23 Gherkin .feature files
+├── stepDefinitions/   # All 24 Cucumber step definition files
+├── pages/             # BasePage & all module Page Objects / Actions
+├── hooks/             # Shared Before/After hooks (browser, video, fail screenshots)
+├── utils/             # browserUtils, excelReader, jsonReader, reportGenerator, helpers
+├── data/              # Excel (.xlsx), JSON (.json), and CSV (.csv) test data
+├── docs/              # Manual Excel test deliverables & documentation per member
+├── reports/           # HTML reports, failure screenshots, and execution videos
+├── cucumber.js        # Profiles (default, parallel, per-member, ts01-ts05, positive, negative)
+├── runner.js          # Parallel cross-browser runner (Chromium + Firefox + WebKit)
+└── package.json       # One-click npm scripts
 ```
+
+---
+
+## Quick Start
+
+```bash
+npm install
+npx playwright install
+```
+
+### Run Commands
+```bash
+# Run all 133 scenarios
+npm test
+
+# Run in parallel (3 workers)
+npm run test:parallel
+
+# Run parallel cross-browser (Chromium + Firefox + WebKit)
+npm run test:cross-browser
+
+# Run an individual team member's suite
+npm run test:farin
+npm run test:mehak
+npm run test:pratiksha
+npm run test:rushikesh
+npm run test:snehlata
+
+# Run tag-based profiles
+npx cucumber-js -p positive
+npx cucumber-js -p negative
+
+# Run headless
+HEADLESS=true npm run test:farin
+
+# Generate Custom & Failed-Only HTML reports
+npm run report
+```
+
+---
+
+## Git Branch Workflow (For Collaborators)
+
+1. Pull the latest unified `main` branch:
+   ```bash
+   git checkout main
+   git pull origin main
+   ```
+2. Create your own branch:
+   ```bash
+   git checkout -b <your-name>
+   ```
+3. Make updates in your module's files, test locally, commit, and push to your branch:
+   ```bash
+   git push -u origin <your-name>
+   ```
+4. Open a **Pull Request** on GitHub to merge into `main`.
 
 ---
 
 ## Tech Stack
 - **Automation:** Playwright, Cucumber.js (`@cucumber/cucumber`)
 - **Language:** JavaScript (Node.js)
-- **Patterns:** Page Object Model (POM) & Behavior-Driven Development (BDD / Gherkin)
-- **Test Data & Reporting:** Excel (`.xlsx`), JSON, CSV, Node `assert`, Cucumber HTML Report
+- **Design Pattern:** Behavior-Driven Development (BDD) + Page Object Model (POM)
+- **Data & Reporting:** `xlsx`, `exceljs`, `read-excel-file`, JSON, CSV, Node `assert`, Playwright Expect, Custom HTML Reports
