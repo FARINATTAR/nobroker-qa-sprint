@@ -1,4 +1,4 @@
-// Unified Cucumber configuration file with shared & per-member profiles
+// Unified Cucumber configuration file with shared & per-module profiles
 const common = {
   require: ['hooks/**/*.js', 'stepDefinitions/**/*.js'],
   format: [
@@ -9,7 +9,7 @@ const common = {
 };
 
 module.exports = {
-  // Run all feature files across all collaborators
+  // Run all feature files across the team
   default: {
     ...common,
     paths: ['features/**/*.feature']
@@ -22,32 +22,26 @@ module.exports = {
     parallel: 3
   },
 
-  // Per-member profiles
-  farin: {
-    ...common,
-    paths: ['features/farin/**/*.feature']
-  },
-
-  // Farin Home Loan per-feature profiles
+  // Home Loan module profiles
   ts01: {
     ...common,
-    paths: ['features/farin/ts01_navigation_city.feature']
+    paths: ['features/ts01_navigation_city.feature']
   },
   ts02: {
     ...common,
-    paths: ['features/farin/homeLoan.feature']
+    paths: ['features/homeLoan.feature']
   },
   ts03: {
     ...common,
-    paths: ['features/farin/ts03_emi_edge_cases.feature']
+    paths: ['features/ts03_emi_edge_cases.feature']
   },
   ts04: {
     ...common,
-    paths: ['features/farin/ts04_apply_now.feature']
+    paths: ['features/ts04_apply_now.feature']
   },
   ts05: {
     ...common,
-    paths: ['features/farin/ts05_banks_faq_links.feature']
+    paths: ['features/ts05_banks_faq_links.feature']
   },
 
   // Tag-based profiles
