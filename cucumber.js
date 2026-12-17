@@ -54,11 +54,11 @@ module.exports = {
   rushikesh: {
     ...common,
     paths: [
-      'features/blog.feature',
-      'features/packersMovers.feature',
-      'features/paintingCleaning.feature',
-      'features/referAndEarn.feature',
-      'features/seatch.feature'
+      'features/services_and_blog/blog.feature',
+      'features/services_and_blog/packersMovers.feature',
+      'features/services_and_blog/paintingCleaning.feature',
+      'features/services_and_blog/referAndEarn.feature',
+      'features/services_and_blog/search.feature'
     ]
   },
   snehlata: {
