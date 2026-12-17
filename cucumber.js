@@ -44,11 +44,11 @@ module.exports = {
   pratiksha: {
     ...common,
     paths: [
-      'features/commercial.feature',
-      'features/corporateEnquiry.feature',
-      'features/freeListing.feature',
-      'features/pratikshaHomeLoan.feature',
-      'features/rentAgreement.feature'
+      'features/commercial_and_listings/commercial.feature',
+      'features/commercial_and_listings/corporateEnquiry.feature',
+      'features/commercial_and_listings/freeListing.feature',
+      'features/commercial_and_listings/pratikshaHomeLoan.feature',
+      'features/commercial_and_listings/rentAgreement.feature'
     ]
   },
   rushikesh: {
