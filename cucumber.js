@@ -26,11 +26,11 @@ module.exports = {
   farin: {
     ...common,
     paths: [
-      'features/ts01_navigation_city.feature',
-      'features/ts02_emi_calculator.feature',
-      'features/ts03_emi_edge_cases.feature',
-      'features/ts04_apply_now.feature',
-      'features/ts05_banks_faq_links.feature'
+      'features/home_loan/ts01_navigation_city.feature',
+      'features/home_loan/ts02_emi_calculator.feature',
+      'features/home_loan/ts03_emi_edge_cases.feature',
+      'features/home_loan/ts04_apply_now.feature',
+      'features/home_loan/ts05_banks_faq_links.feature'
     ]
   },
   mehak: {
@@ -73,11 +73,11 @@ module.exports = {
   },
 
   // Home Loan module profiles
-  ts01: { ...common, paths: ['features/ts01_navigation_city.feature'] },
-  ts02: { ...common, paths: ['features/ts02_emi_calculator.feature'] },
-  ts03: { ...common, paths: ['features/ts03_emi_edge_cases.feature'] },
-  ts04: { ...common, paths: ['features/ts04_apply_now.feature'] },
-  ts05: { ...common, paths: ['features/ts05_banks_faq_links.feature'] },
+  ts01: { ...common, paths: ['features/home_loan/ts01_navigation_city.feature'] },
+  ts02: { ...common, paths: ['features/home_loan/ts02_emi_calculator.feature'] },
+  ts03: { ...common, paths: ['features/home_loan/ts03_emi_edge_cases.feature'] },
+  ts04: { ...common, paths: ['features/home_loan/ts04_apply_now.feature'] },
+  ts05: { ...common, paths: ['features/home_loan/ts05_banks_faq_links.feature'] },
 
   // Tag-based profiles
   positive: { ...common, paths: ['features/**/*.feature'], tags: '@positive or @Positive' },
