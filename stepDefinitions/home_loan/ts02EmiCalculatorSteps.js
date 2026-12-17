@@ -2,8 +2,8 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
 const path = require('path');
-const { readExcelData } = require('../utils/excelReader');
-const { readJsonData } = require('../utils/jsonReader');
+const { readExcelData } = require('../../utils/excelReader');
+const { readJsonData } = require('../../utils/jsonReader');
 
 // Helper to run EMI checks across Excel / JSON rows
 async function runEmiRows(homeLoanPage, rows, getValues) {
@@ -75,7 +75,7 @@ Then('I should see the Monthly EMI section for every Excel row', async function 
 });
 
 When('I test EMI calculation using JSON file {string}', async function (fileName) {
-  const rows = readJsonData(path.join(__dirname, '..', 'data', fileName));
+  const rows = readJsonData(path.join(__dirname, '..', '..', 'data', fileName));
   this.jsonResults = await runEmiRows(this.homeLoanPage, rows, (r) => ({
     amount: r.loanAmount,
     rate: r.interestRate,

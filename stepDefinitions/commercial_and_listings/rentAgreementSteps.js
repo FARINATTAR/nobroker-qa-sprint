@@ -1,6 +1,6 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { readJson, readCsv, getRowByCaseId } = require('../utils/pratikshaDataReader');
+const { readJson, readCsv, getRowByCaseId } = require('../../utils/pratikshaDataReader');
 
 const raData = readJson('data/rentAgreementData.json');
 const raRows = readCsv('data/rentAgreementData.csv');

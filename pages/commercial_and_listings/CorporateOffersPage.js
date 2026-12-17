@@ -1,4 +1,4 @@
-const config = require('../utils/pratikshaConfig');
+const config = require('../../utils/pratikshaConfig');
 const PageAction = require('./PratikshaPageAction');
 
 class CorporateOffersPage extends PageAction {

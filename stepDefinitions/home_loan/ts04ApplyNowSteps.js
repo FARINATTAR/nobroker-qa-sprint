@@ -1,7 +1,7 @@
 // Step Definitions for TS_HomeLoan_04 (Apply Now Eligibility Form)
 const { When, Then } = require('@cucumber/cucumber');
 const assert = require('assert');
-const { readExcelData } = require('../utils/excelReader');
+const { readExcelData } = require('../../utils/excelReader');
 
 // TC_01: Fill Apply Now form from Excel
 When('the user fills Apply Now form from Excel file {string} and sheet {string}', async function (filePath, sheetName) {

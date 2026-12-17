@@ -4,7 +4,7 @@ const {
   loadBlogCategoryData,
   loadPaintingCleaningTestData,
   loadSearchTestData,
-} = require('../utils/rushikeshTestDataReader');
+} = require('../../utils/rushikeshTestDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const PAINTING_CLEANING_URL = 'https://www.nobroker.in/home-services?nbFr=HOME-TILE-RENT';

@@ -1,5 +1,5 @@
 // Page Object for NoBroker Home Page (Page 1 in 3-page flow)
-const { BasePage } = require('./BasePage');
+const { BasePage } = require('../BasePage');
 
 class HomePage extends BasePage {
   /**

@@ -1,6 +1,6 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect, chromium, firefox, webkit } = require('@playwright/test');
-const { readNriEnquiryData } = require('../data/nriTestDataReader.js');
+const { readNriEnquiryData } = require('../../data/nriTestDataReader.js');
 
 const testName = process.env.NRI_TEST_NAME || 'Rahul Sharma';
 const testPhone = process.env.NRI_TEST_PHONE || '2025550123';

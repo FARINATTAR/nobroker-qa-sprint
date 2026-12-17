@@ -1,7 +1,7 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect, chromium, firefox, webkit } = require('@playwright/test');
 
-const { readExcelReferralData, readJsonTestData } = require('../data/clickEarnDataReader.js');
+const { readExcelReferralData, readJsonTestData } = require('../../data/clickEarnDataReader.js');
 
 const browserMatrix = [
   { name: 'Chrome', type: chromium, options: { channel: 'chrome' } },

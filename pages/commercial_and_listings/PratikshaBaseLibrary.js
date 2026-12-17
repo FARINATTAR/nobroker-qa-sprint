@@ -1,4 +1,4 @@
-const config = require('../utils/pratikshaConfig');
+const config = require('../../utils/pratikshaConfig');
 
 class BaseLibrary {
   /**

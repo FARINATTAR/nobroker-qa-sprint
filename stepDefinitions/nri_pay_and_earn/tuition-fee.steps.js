@@ -1,6 +1,6 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { readTuitionPhoneInputs } = require('../data/tuitionTestDataReader.js');
+const { readTuitionPhoneInputs } = require('../../data/tuitionTestDataReader.js');
 
 async function openDetailsForm(world) {
   await world.tuitionFeePage.openEntry();

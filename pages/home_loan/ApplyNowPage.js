@@ -1,5 +1,5 @@
 // Page Object for NoBroker Home Loan Apply Now (Eligibility Check) Form
-const { BasePage } = require('./BasePage');
+const { BasePage } = require('../BasePage');
 
 class ApplyNowPage extends BasePage {
   /**

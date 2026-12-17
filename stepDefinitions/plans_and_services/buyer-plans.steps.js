@@ -42,8 +42,7 @@ Then('the corresponding Buyer Plans FAQ answer is visible', async function () {
 Then('buyer plan prices and contact limits match JSON and Excel test data', async function () {
     const workbookPath = path.join(
         __dirname,
-        '..',
-        'data',
+        '..', '..', 'data',
         'buyer-plans-ddt.xlsx'
     );
     const [worksheet] = await readXlsxFile(workbookPath, {

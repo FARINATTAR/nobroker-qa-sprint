@@ -46,8 +46,7 @@ Then('the tenant plan FAQ answer is visible', async function () {
 Then('plan prices and contact limits match JSON and Excel test data', async function () {
     const workbookPath = path.join(
         __dirname,
-        '..',
-        'data',
+        '..', '..', 'data',
         'tenant-plans-ddt.xlsx'
     );
     const [worksheet] = await readXlsxFile(workbookPath, {

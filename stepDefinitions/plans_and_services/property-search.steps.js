@@ -43,8 +43,7 @@ Then('locality suggestions are displayed', async function () {
 Then('search values and transaction types match JSON and Excel test data', async function () {
     const workbookPath = path.join(
         __dirname,
-        '..',
-        'data',
+        '..', '..', 'data',
         'property-search-ddt.xlsx'
     );
     const [worksheet] = await readXlsxFile(workbookPath, {

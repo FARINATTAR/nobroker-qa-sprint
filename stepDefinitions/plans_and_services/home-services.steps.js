@@ -45,8 +45,7 @@ Then('the Home Services FAQ answer is visible', async function () {
 Then('category names and offers match JSON and Excel test data', async function () {
     const workbookPath = path.join(
         __dirname,
-        '..',
-        'data',
+        '..', '..', 'data',
         'home-services-ddt.xlsx'
     );
     const [worksheet] = await readXlsxFile(workbookPath, {

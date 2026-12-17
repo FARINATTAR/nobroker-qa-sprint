@@ -1,5 +1,5 @@
 // Page Object for NoBroker Home Loan & EMI Calculator Page
-const { BasePage } = require('./BasePage');
+const { BasePage } = require('../BasePage');
 
 class HomeLoanPage extends BasePage {
   /**
