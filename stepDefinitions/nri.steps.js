@@ -1,6 +1,6 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect, chromium, firefox, webkit } = require('@playwright/test');
-const { readNriEnquiryData } = require('../data/nriTestDataReader.js');
+const { readCombinedCaseData } = require('../utils/mehakDataHelper.js');
 
 const testName = process.env.NRI_TEST_NAME || 'Rahul Sharma';
 const testPhone = process.env.NRI_TEST_PHONE || '2025550123';
@@ -25,10 +25,13 @@ When('I enter static NRI enquiry details', async function () {
   });
 });
 
-When('I enter NRI enquiry details from Excel and JSON for {string}', async function (testCaseId) {
-  const enquiryData = await readNriEnquiryData(testCaseId);
-  await enterAndRememberEnquiry(this, enquiryData);
-});
+When(
+  'I enter NRI enquiry details from Excel file {string} sheet {string} and JSON file {string} for {string}',
+  async function (excelPath, sheetName, jsonPath, testCaseId) {
+    const enquiryData = readCombinedCaseData(excelPath, sheetName, jsonPath, testCaseId);
+    await enterAndRememberEnquiry(this, enquiryData);
+  },
+);
 
 When(
   'I enter NRI enquiry details {string}, {string}, {string}, {string}',
@@ -36,6 +39,11 @@ When(
     await enterAndRememberEnquiry(this, { name, phone, email, service });
   },
 );
+
+When('I enter NRI enquiry details from DataTable:', async function (dataTable) {
+  const [enquiryData] = dataTable.hashes();
+  await enterAndRememberEnquiry(this, enquiryData);
+});
 
 When('I enter dynamically generated NRI enquiry details', async function () {
   const uniqueId = `${Date.now()}${Math.floor(Math.random() * 1000)}`;

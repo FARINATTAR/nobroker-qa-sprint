@@ -13,12 +13,24 @@ Feature: NoBroker for NRIs
 
   @nri @data-driven
   Scenario: NRI enquiry details are entered from Excel and JSON
-    When I enter NRI enquiry details from Excel and JSON for "NRI_DD_01"
+    When I enter NRI enquiry details from Excel file "data/nriTestData.xlsx" sheet "NRI" and JSON file "data/nriTestData.json" for "NRI_DD_01"
     Then the NRI enquiry form should contain those details
 
-  @nri @parameterized
-  Scenario: Parameterized enquiry details can be entered
-    When I enter NRI enquiry details "Asha Patel", "2025550144", "asha.patel@example.com", "To RENT Out your property"
+  @nri @parameterized @scenario-outline
+  Scenario Outline: Parameterized enquiry details can be entered
+    When I enter NRI enquiry details "<name>", "<phone>", "<email>", "<service>"
+    Then the NRI enquiry form should contain those details
+
+    Examples:
+      | name       | phone      | email                  | service                   |
+      | Asha Patel | 2025550144 | asha.patel@example.com | To RENT Out your property |
+      | Rohan Nair | 2025550188 | rohan.nair@example.com | To BUY a property         |
+
+  @nri @datatable
+  Scenario: NRI enquiry details can be entered using a DataTable
+    When I enter NRI enquiry details from DataTable:
+      | name        | phone      | email                   | service                   |
+      | Kavya Menon | 2025550155 | kavya.menon@example.com | To RENT Out your property |
     Then the NRI enquiry form should contain those details
 
   @nri @dynamic

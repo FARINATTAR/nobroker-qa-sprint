@@ -1,7 +1,7 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect, chromium, firefox, webkit } = require('@playwright/test');
 
-const { readExcelReferralData, readJsonTestData } = require('../data/clickEarnDataReader.js');
+const { readExcelCaseRow, readJsonCaseData } = require('../utils/mehakDataHelper.js');
 
 const browserMatrix = [
   { name: 'Chrome', type: chromium, options: { channel: 'chrome' } },
@@ -31,13 +31,28 @@ Given('I open the NoBroker Click and Earn page', async function () {
   await this.clickEarnPage.open();
 });
 
-When('I enter referral data from Excel for {string}', async function (testCaseId) {
-  const referralData = await readExcelReferralData(testCaseId);
-  await enterReferralData(this, referralData);
+When(
+  'I enter referral data from Excel file {string} and sheet {string} for {string}',
+  async function (excelPath, sheetName, testCaseId) {
+    const referralData = readExcelCaseRow(excelPath, sheetName, testCaseId);
+    await enterReferralData(this, referralData);
+  },
+);
+
+When(
+  'I enter referral data from JSON file {string} for {string}',
+  async function (jsonPath, testCaseId) {
+    const referralData = readJsonCaseData(jsonPath, testCaseId);
+    await enterReferralData(this, referralData);
+  },
+);
+
+When('I enter referral city {string} and photo {string}', async function (city, imageName) {
+  await enterReferralData(this, { city, imageName });
 });
 
-When('I enter referral data from JSON for {string}', async function (testCaseId) {
-  const referralData = await readJsonTestData(testCaseId);
+When('I enter referral details from DataTable:', async function (dataTable) {
+  const [referralData] = dataTable.hashes();
   await enterReferralData(this, referralData);
 });
 

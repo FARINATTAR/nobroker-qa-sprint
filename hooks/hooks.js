@@ -10,6 +10,8 @@ const { ApplyNowPage } = require('../pages/ApplyNowPage');
 const { ClickEarnPage } = require('../pages/ClickEarnPage');
 const { NriServicesPage } = require('../pages/NriServicesPage');
 const { TuitionFeePage } = require('../pages/TuitionFeePage');
+const { PostPropertyPage } = require('../pages/PostPropertyPage');
+const { ContactUsPage } = require('../pages/ContactUsPage');
 const { BasePage: SnehlataBasePage } = require('../pages/SnehlataBasePage');
 const { RentReceiptPage } = require('../pages/RentReceiptPage');
 const { BuyerPlansPage } = require('../pages/BuyerPlansPage');
@@ -53,6 +55,8 @@ Before(async function (scenario) {
   this.clickEarnPage = new ClickEarnPage(this.page);
   this.nriPage = new NriServicesPage(this.page);
   this.tuitionFeePage = new TuitionFeePage(this.page);
+  this.postPropertyPage = new PostPropertyPage(this.page);
+  this.contactUsPage = new ContactUsPage(this.page);
   this.base = new SnehlataBasePage(this.page);
   this.receipt = new RentReceiptPage(this.page);
   this.buyerPlans = new BuyerPlansPage(this.page);

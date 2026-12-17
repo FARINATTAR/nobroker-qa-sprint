@@ -11,6 +11,7 @@
     "test:webkit": "node runner.js --single webkit",
     "test:farin": "cucumber-js -p farin",
     "test:mehak": "cucumber-js -p mehak",
+    "test:mehak:cross-browser": "node runner.js -p mehak",
     "test:pratiksha": "cucumber-js -p pratiksha",
     "test:rushikesh": "cucumber-js -p rushikesh",
     "test:snehlata": "cucumber-js -p snehlata",

@@ -37,8 +37,10 @@ module.exports = {
     ...common,
     paths: [
       'features/click-and-earn.feature',
+      'features/contact-us.feature',
       'features/nri-services.feature',
-      'features/pay-tuition-fees.feature'
+      'features/pay-tuition-fees.feature',
+      'features/post-property.feature'
     ]
   },
   pratiksha: {

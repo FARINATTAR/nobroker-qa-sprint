@@ -1,6 +1,6 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { readTuitionPhoneInputs } = require('../data/tuitionTestDataReader.js');
+const { readExcelCaseRow, readJsonCaseData } = require('../utils/mehakDataHelper.js');
 
 async function openDetailsForm(world) {
   await world.tuitionFeePage.openEntry();
@@ -54,20 +54,45 @@ When('I enter the tuition phone number {string}', async function (phone) {
   await this.tuitionFeePage.enterPhoneNumber(phone);
 });
 
+When('I enter tuition phone numbers from DataTable:', async function (dataTable) {
+  const rows = dataTable.hashes();
+  this.tuitionDataTableObservations = [];
+  for (const row of rows) {
+    const observation = await this.tuitionFeePage.observePhoneNumber(row.phone);
+    this.tuitionDataTableObservations.push(observation);
+  }
+});
+
+Then('all DataTable tuition phone numbers should be accepted', async function () {
+  expect(this.tuitionDataTableObservations.length).toBeGreaterThan(0);
+  for (const observation of this.tuitionDataTableObservations) {
+    expect(observation.enteredDigits).toBe(observation.expectedDigits);
+    expect(observation.otpEnabled).toBe(true);
+  }
+});
+
 When('I enter a dynamically generated tuition phone number', async function () {
   const suffix = String(Math.floor(Math.random() * 100)).padStart(2, '0');
   this.tuitionPhoneNumber = `20255501${suffix}`;
   await this.tuitionFeePage.enterPhoneNumber(this.tuitionPhoneNumber);
 });
 
-When('I enter the tuition phone numbers from Excel and JSON for {string}', async function (testCaseId) {
-  const phoneInputs = await readTuitionPhoneInputs(testCaseId);
-  this.tuitionPhoneObservations = [];
-  for (const phoneInput of phoneInputs) {
-    const observation = await this.tuitionFeePage.observePhoneNumber(phoneInput.phone);
-    this.tuitionPhoneObservations.push({ ...phoneInput, ...observation });
-  }
-});
+When(
+  'I enter tuition phone numbers from Excel file {string} sheet {string} and JSON file {string} for {string}',
+  async function (excelPath, sheetName, jsonPath, testCaseId) {
+    const excelRow = readExcelCaseRow(excelPath, sheetName, testCaseId);
+    const jsonRow = readJsonCaseData(jsonPath, testCaseId);
+    const phoneInputs = [
+      { source: 'Excel', phone: excelRow.phone },
+      { source: 'JSON', phone: String(jsonRow.phone).trim() },
+    ];
+    this.tuitionPhoneObservations = [];
+    for (const phoneInput of phoneInputs) {
+      const observation = await this.tuitionFeePage.observePhoneNumber(phoneInput.phone);
+      this.tuitionPhoneObservations.push({ ...phoneInput, ...observation });
+    }
+  },
+);
 
 Then('the tuition phone number should be accepted', async function () {
   await this.tuitionFeePage.expectPhoneNumberAccepted(this.tuitionPhoneNumber);

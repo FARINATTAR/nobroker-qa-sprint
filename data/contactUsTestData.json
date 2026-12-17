@@ -1,0 +1,13 @@
+{
+  "CU_DD_01": {
+    "socialDomains": [
+      "facebook.com",
+      "twitter.com",
+      "instagram.com",
+      "linkedin.com",
+      "youtube.com"
+    ],
+    "menuTab": "FAQ",
+    "expectedTabHeading": "Frequenty Asked Questions"
+  }
+}
