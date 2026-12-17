@@ -4,6 +4,31 @@ const fs = require('fs');
 const path = require('path');
 
 /**
+ * Launch the requested browser, falling back to system Chrome or Edge if
+ * Playwright's bundled Chromium executable is not installed.
+ * @param {import('playwright').BrowserType} browserType
+ * @param {import('playwright').LaunchOptions} launchOptions
+ * @returns {Promise<import('playwright').Browser>}
+ */
+async function launchWithFallback(browserType, launchOptions) {
+  try {
+    return await browserType.launch(launchOptions);
+  } catch (err) {
+    if (browserType !== chromium || !/Executable doesn't exist/i.test(err.message)) {
+      throw err;
+    }
+    for (const channel of ['chrome', 'msedge']) {
+      try {
+        return await browserType.launch({ ...launchOptions, channel });
+      } catch {
+        // Try next installed system channel
+      }
+    }
+    throw err;
+  }
+}
+
+/**
  * Launch a Playwright browser instance based on the browser name.
  * Defaults to 'chromium' if BROWSER env variable is not provided.
  * @param {string} browserName - 'chromium' | 'firefox' | 'webkit'
@@ -25,7 +50,7 @@ async function launchBrowser(browserName = process.env.BROWSER || 'chromium') {
   // Launch browser in headed mode (set HEADLESS=true for headless, SLOWMO=1200 to slow down demo)
   const isHeadless = process.env.HEADLESS === 'true';
   const slowMo = process.env.SLOWMO ? Number(process.env.SLOWMO) : (isHeadless ? 0 : 700);
-  const browser = await browserType.launch({
+  const browser = await launchWithFallback(browserType, {
     headless: isHeadless,
     slowMo
   });
