@@ -4,11 +4,11 @@ const assert = require('assert');
 
 // TC_01: Monthly EMI, Principal, and Interest labels visible
 Then('Monthly EMI, Principal, and Interest labels should be visible', async function () {
-  const isMonthlyEmiVisible = await this.homeLoanPage.isVisible(this.homeLoanPage.monthlyEmiLabel);
-  const isPrincipalVisible = await this.homeLoanPage.isVisible(
+  const isMonthlyEmiVisible = await this.homeLoanAction.isVisible(this.homeLoanObject.monthlyEmiLabel);
+  const isPrincipalVisible = await this.homeLoanAction.isVisible(
     this.page.getByText('Principal', { exact: false }).first()
   );
-  const isInterestVisible = await this.homeLoanPage.isVisible(
+  const isInterestVisible = await this.homeLoanAction.isVisible(
     this.page.getByText('Interest', { exact: false }).first()
   );
 

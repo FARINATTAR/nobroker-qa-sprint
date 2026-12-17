@@ -4,9 +4,12 @@ const { expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 const { launchBrowser, closeBrowser } = require('../utils/browserUtils');
-const { HomePage } = require('../pages/home_loan/HomePage');
-const { HomeLoanPage } = require('../pages/home_loan/HomeLoanPage');
-const { ApplyNowPage } = require('../pages/home_loan/ApplyNowPage');
+const { HomeObject } = require('../pages/home_loan/HomeObject');
+const { HomeAction } = require('../pages/home_loan/HomeAction');
+const { HomeLoanObject } = require('../pages/home_loan/HomeLoanObject');
+const { HomeLoanAction } = require('../pages/home_loan/HomeLoanAction');
+const { ApplyNowObject } = require('../pages/home_loan/ApplyNowObject');
+const { ApplyNowAction } = require('../pages/home_loan/ApplyNowAction');
 const { ClickEarnPage } = require('../pages/nri_pay_and_earn/ClickEarnPage');
 const { NriServicesPage } = require('../pages/nri_pay_and_earn/NriServicesPage');
 const { TuitionFeePage } = require('../pages/nri_pay_and_earn/TuitionFeePage');
@@ -46,10 +49,13 @@ Before(async function (scenario) {
   this.context = context;
   this.page = page;
 
-  // Initialize Page Objects on the Cucumber World (this)
-  this.homePage = new HomePage(this.page);
-  this.homeLoanPage = new HomeLoanPage(this.page);
-  this.applyNowPage = new ApplyNowPage(this.page);
+  // Initialize Page Objects and Page Actions on the Cucumber World (this)
+  this.homeObject = new HomeObject(this.page);
+  this.homeAction = new HomeAction(this.page);
+  this.homeLoanObject = new HomeLoanObject(this.page);
+  this.homeLoanAction = new HomeLoanAction(this.page);
+  this.applyNowObject = new ApplyNowObject(this.page);
+  this.applyNowAction = new ApplyNowAction(this.page);
   this.clickEarnPage = new ClickEarnPage(this.page);
   this.nriPage = new NriServicesPage(this.page);
   this.tuitionFeePage = new TuitionFeePage(this.page);

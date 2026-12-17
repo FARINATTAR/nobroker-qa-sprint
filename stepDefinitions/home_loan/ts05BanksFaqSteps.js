@@ -5,25 +5,25 @@ const assert = require('assert');
 // TC_01: Banking Partners Show more / Show fewer
 When('the user clicks Show more banks button', async function () {
   const showMoreBtn = this.page.getByRole('button', { name: /Show .* more banks/i });
-  await this.homeLoanPage.clickElement(showMoreBtn);
+  await this.homeLoanAction.clickElement(showMoreBtn);
   await this.page.waitForTimeout(500);
 });
 
 Then('Show fewer banks button should be visible', async function () {
   const showFewerBtn = this.page.getByRole('button', { name: /Show fewer banks/i });
-  const isVisible = await this.homeLoanPage.isVisible(showFewerBtn);
+  const isVisible = await this.homeLoanAction.isVisible(showFewerBtn);
   assert.strictEqual(isVisible, true, 'Show fewer banks button should be visible after expanding');
 });
 
 When('the user clicks Show fewer banks button', async function () {
   const showFewerBtn = this.page.getByRole('button', { name: /Show fewer banks/i });
-  await this.homeLoanPage.clickElement(showFewerBtn);
+  await this.homeLoanAction.clickElement(showFewerBtn);
   await this.page.waitForTimeout(500);
 });
 
 Then('Show more banks button should be visible again', async function () {
   const showMoreBtn = this.page.getByRole('button', { name: /Show .* more banks/i });
-  const isVisible = await this.homeLoanPage.isVisible(showMoreBtn);
+  const isVisible = await this.homeLoanAction.isVisible(showMoreBtn);
   assert.strictEqual(isVisible, true, 'Show more banks button should be visible again after collapsing');
 });
 
@@ -36,7 +36,7 @@ When('the user scrolls to the FAQ section', async function () {
 
 Then('the FAQ section should be visible on the page', async function () {
   const faqHeading = this.page.getByText('How to Get a Lower Home Loan Interest Rate', { exact: false }).first();
-  const isVisible = await this.homeLoanPage.isVisible(faqHeading);
+  const isVisible = await this.homeLoanAction.isVisible(faqHeading);
   assert.strictEqual(isVisible, true, 'FAQ / Guide section should be visible');
 });
 
@@ -49,7 +49,7 @@ When('the user refreshes the Home Loan page', async function () {
 
 When('the user clicks the NoBroker logo', async function () {
   const logo = this.page.getByRole('img', { name: 'NoBroker' }).first();
-  await this.homeLoanPage.clickElement(logo);
+  await this.homeLoanAction.clickElement(logo);
   await this.page.waitForLoadState('domcontentloaded');
   await this.page.waitForTimeout(1000);
 });
