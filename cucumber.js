@@ -86,6 +86,13 @@ module.exports = {
   pratikshaHomeLoan: { ...common, paths: ['features/commercial_and_listings/pratikshaHomeLoan.feature'] },
   rentAgreement: { ...common, paths: ['features/commercial_and_listings/rentAgreement.feature'] },
 
+  // Rushikesh module profiles
+  blog: { ...common, paths: ['features/services_and_blog/blog.feature'] },
+  packersMovers: { ...common, paths: ['features/services_and_blog/packersMovers.feature'] },
+  paintingCleaning: { ...common, paths: ['features/services_and_blog/paintingCleaning.feature'] },
+  referAndEarn: { ...common, paths: ['features/services_and_blog/referAndEarn.feature'] },
+  search: { ...common, paths: ['features/services_and_blog/search.feature'] },
+
   // Tag-based profiles
   positive: { ...common, paths: ['features/**/*.feature'], tags: '@positive or @Positive' },
   negative: { ...common, paths: ['features/**/*.feature'], tags: '@negative or @Negative' },
