@@ -13,12 +13,16 @@ const { ApplyNowAction } = require('../pages/home_loan/ApplyNowAction');
 const { ClickEarnPage } = require('../pages/nri_pay_and_earn/ClickEarnPage');
 const { NriServicesPage } = require('../pages/nri_pay_and_earn/NriServicesPage');
 const { TuitionFeePage } = require('../pages/nri_pay_and_earn/TuitionFeePage');
-const { BasePage: SnehlataBasePage } = require('../pages/plans_and_services/SnehlataBasePage');
-const { RentReceiptPage } = require('../pages/plans_and_services/RentReceiptPage');
-const { BuyerPlansPage } = require('../pages/plans_and_services/BuyerPlansPage');
-const { HomeServicesPage } = require('../pages/plans_and_services/HomeServicesPage');
-const { PropertySearchPage } = require('../pages/plans_and_services/PropertySearchPage');
-const { TenantPlansPage } = require('../pages/plans_and_services/TenantPlansPage');
+const { RentReceiptObject } = require('../pages/plans_and_services/RentReceiptObject');
+const { RentReceiptAction } = require('../pages/plans_and_services/RentReceiptAction');
+const { BuyerPlansObject } = require('../pages/plans_and_services/BuyerPlansObject');
+const { BuyerPlansAction } = require('../pages/plans_and_services/BuyerPlansAction');
+const { HomeServicesObject } = require('../pages/plans_and_services/HomeServicesObject');
+const { HomeServicesAction } = require('../pages/plans_and_services/HomeServicesAction');
+const { PropertySearchObject } = require('../pages/plans_and_services/PropertySearchObject');
+const { PropertySearchAction } = require('../pages/plans_and_services/PropertySearchAction');
+const { TenantPlansObject } = require('../pages/plans_and_services/TenantPlansObject');
+const { TenantPlansAction } = require('../pages/plans_and_services/TenantPlansAction');
 const CommercialPage = require('../pages/commercial_and_listings/CommercialPage');
 const CorporateOffersPage = require('../pages/commercial_and_listings/CorporateOffersPage');
 const CorporateSolutionsPage = require('../pages/commercial_and_listings/CorporateSolutionsPage');
@@ -59,12 +63,16 @@ Before(async function (scenario) {
   this.clickEarnPage = new ClickEarnPage(this.page);
   this.nriPage = new NriServicesPage(this.page);
   this.tuitionFeePage = new TuitionFeePage(this.page);
-  this.base = new SnehlataBasePage(this.page);
-  this.receipt = new RentReceiptPage(this.page);
-  this.buyerPlans = new BuyerPlansPage(this.page);
-  this.homeServices = new HomeServicesPage(this.page);
-  this.propertySearch = new PropertySearchPage(this.page);
-  this.tenantPlans = new TenantPlansPage(this.page);
+  this.rentReceiptObject = new RentReceiptObject(this.page);
+  this.rentReceiptAction = new RentReceiptAction(this.page);
+  this.buyerPlansObject = new BuyerPlansObject(this.page);
+  this.buyerPlansAction = new BuyerPlansAction(this.page);
+  this.homeServicesObject = new HomeServicesObject(this.page);
+  this.homeServicesAction = new HomeServicesAction(this.page);
+  this.propertySearchObject = new PropertySearchObject(this.page);
+  this.propertySearchAction = new PropertySearchAction(this.page);
+  this.tenantPlansObject = new TenantPlansObject(this.page);
+  this.tenantPlansAction = new TenantPlansAction(this.page);
   this.commercialPage = new CommercialPage(this.page);
   this.corporateOffersPage = new CorporateOffersPage(this.page);
   this.corporateSolutionsPage = new CorporateSolutionsPage(this.page);
@@ -85,8 +93,8 @@ Before(async function (scenario) {
     }
   }
   if (uri.includes('rent-receipt')) {
-    await this.base.openWebsite();
-    await this.base.waitForPage();
+    await this.rentReceiptAction.openPage();
+    await this.rentReceiptAction.waitForPage();
   }
 });
 

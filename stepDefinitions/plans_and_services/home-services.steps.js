@@ -4,42 +4,42 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
 
 Given('I open the Home Services page', async function () {
-    await this.homeServices.open();
+    await this.homeServicesAction.open();
 });
 
 Then('the Home Cleaning, Packers & Movers, and Painting categories are visible', async function () {
     for (const category of this.testData.categories) {
-        await expect(this.homeServices.category(category.name)).toBeVisible();
+        await expect(this.homeServicesObject.category(category.name)).toBeVisible();
     }
 });
 
 When('I view the {string} service', async function (serviceName) {
-    await expect(this.homeServices.category(serviceName)).toBeVisible();
+    await expect(this.homeServicesObject.category(serviceName)).toBeVisible();
 });
 
 Then('the service displays {string}', async function (offerText) {
-    await expect(this.page.getByText(new RegExp(offerText))).toBeVisible();
+    await expect(this.homeServicesObject.offerText(offerText)).toBeVisible();
 });
 
 When('I open login and enter an invalid mobile number', async function () {
-    await this.homeServices.submitInvalidPhone(
+    await this.homeServicesAction.submitInvalidPhone(
         this.testData.negativeCases.invalidMobile
     );
 });
 
 Then('a valid phone number error is displayed', async function () {
-    await expect(this.homeServices.phoneError).toBeVisible();
-    await expect(this.homeServices.phoneError).toHaveText(
+    await expect(this.homeServicesObject.phoneError).toBeVisible();
+    await expect(this.homeServicesObject.phoneError).toHaveText(
         this.testData.expected.invalidPhoneMessage
     );
 });
 
 When('I open the Home Services FAQ {string}', async function (question) {
-    await this.homeServices.openFaq(question);
+    await this.homeServicesAction.openFaq(question);
 });
 
 Then('the Home Services FAQ answer is visible', async function () {
-    await expect(this.homeServices.activeFaqAnswer).toBeVisible();
+    await expect(this.homeServicesObject.faqAnswer).toBeVisible();
 });
 
 Then('category names and offers match JSON and Excel test data', async function () {
@@ -75,7 +75,7 @@ Then('category names and offers match JSON and Excel test data', async function 
     expect(excelRows).toEqual(jsonRows);
 
     for (const category of this.testData.categories) {
-        await expect(this.homeServices.category(category.name)).toBeVisible();
-        await expect(this.page.getByText(new RegExp(category.offer))).toBeVisible();
+        await expect(this.homeServicesObject.category(category.name)).toBeVisible();
+        await expect(this.homeServicesObject.offerText(category.offer)).toBeVisible();
     }
 });
