@@ -1,4 +1,4 @@
-const { BaseClass } = require('./RushikeshBaseClassLibrary');
+const { BaseClass } = require('./BaseClass');
 const { PaintingCleaningObject } = require('./PaintingCleaningObject');
 
 class PaintingCleaningAction extends BaseClass {
