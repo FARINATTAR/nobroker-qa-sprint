@@ -1,11 +1,15 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-
+const { loadSearchTestData } = require('../../utils/rushikeshTestDataReader');
 
 const BASE_URL = 'https://www.nobroker.in/';
 
 Given('the user opens the NoBroker home page', async function () {
   await this.searchAction.openHomePage(BASE_URL);
+});
+
+Given('the user opens the Buy property search results page', async function () {
+  await this.searchAction.openBuyResultsPage();
 });
 
 When('the user selects the {string} property category', async function (category) {
@@ -30,6 +34,20 @@ When('the user deletes the selected landmark {string}', async function (landmark
 
 When('the user clicks the Search button', async function () {
   await this.searchAction.clickSearch();
+});
+
+When('the user clicks the Search button without entering a locality', async function () {
+  await this.searchAction.clickSearch();
+});
+
+When('the user enters landmarks from search test data for each city and category', async function () {
+  for (const searchData of loadSearchTestData()) {
+    await this.searchAction.openHomePage(BASE_URL);
+    await this.searchAction.selectPropertyCategory(searchData.category);
+    await this.searchAction.selectCity(searchData.city);
+    await this.searchAction.enterAndSelectLandmark(searchData.landmark);
+  }
+  this.searchDataChecked = true;
 });
 
 When('the user applies the {string} furnishing filter', async function (furnishingType) {
@@ -59,4 +77,21 @@ Then('the user should remain on the NoBroker home page', async function () {
 
 Then('the sort dropdown should display {string}', async function (sortLabel) {
   await expect(this.searchAction.searchObj.sortByContainer).toContainText(sortLabel);
+});
+
+Then('the Buy, Rent, Commercial tabs and search controls should be visible', async function () {
+  await expect(this.searchAction.searchObj.buyTab).toBeVisible();
+  await expect(this.searchAction.searchObj.rentTab).toBeVisible();
+  await expect(this.searchAction.searchObj.commercialTab).toBeVisible();
+  await expect(this.searchAction.searchObj.cityDropdownButton).toBeVisible();
+  await expect(this.searchAction.searchObj.landmarkInput).toBeVisible();
+  await expect(this.searchAction.searchObj.searchButton).toBeVisible();
+});
+
+Then('locality suggestions should be selectable for each configured city', async function () {
+  expect(this.searchDataChecked).toBe(true);
+});
+
+Then('the locality search input should remain empty', async function () {
+  await expect(this.searchAction.searchObj.landmarkInput).toHaveValue('');
 });

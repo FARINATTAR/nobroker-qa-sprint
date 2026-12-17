@@ -7,27 +7,26 @@ Feature: TS_Blog NoBroker Blog
   # BL_01: Positive - Static Scenario
   @BL_01 @Positive @Static @Automated
   Scenario: BL_01 - Verify Blog opens without logging in
-    Given test case "BL_01" starts for "Blog"
-    When the user executes the documented actions for "BL_01"
-    Then the expected result "The Blog home page opens for guests without a login wall." for "BL_01" should be verified
+    Given the guest opens the NoBroker Blog page
+    Then the Blog page should be displayed without a login popup
 
   # BL_03: Positive - Parametrized Scenario
   @BL_03 @Positive @Parametrized @Automated
   Scenario: BL_03 - Verify filtering blog articles by category
-    Given test case "BL_03" starts for "Blog"
-    When the user executes the documented actions for "BL_03"
-    Then the expected result "Only articles matching the chosen category are shown." for "BL_03" should be verified
+    Given the guest opens the NoBroker Blog page
+    When the guest selects the "Interior Design" category with heading "Commercial Interior Design Ideas"
+    Then the category heading "Commercial Interior Design Ideas" and relevant articles should be displayed
 
   # BL_04: Positive - Static Scenario
   @BL_04 @Positive @Static @Automated
   Scenario: BL_04 - Verify opening and reading a complete blog article
-    Given test case "BL_04" starts for "Blog"
-    When the user executes the documented actions for "BL_04"
-    Then the expected result "The full article is readable for guests without requiring login." for "BL_04" should be verified
+    Given the guest opens the NoBroker Blog page
+    When the guest opens the first visible blog article
+    Then the article headline, readable text, and images should be displayed without a login popup
 
   # BL_12: Negative - Static Scenario
   @BL_12 @Negative @Static @Automated
   Scenario: BL_12 - Verify meaningless blog search shows a friendly message
-    Given test case "BL_12" starts for "Blog"
-    When the user executes the documented actions for "BL_12"
-    Then the expected result "A friendly no-results message appears and the page does not crash." for "BL_12" should be verified
+    Given the guest opens the NoBroker Blog page
+    When the guest searches for invalid text "xqz987@#$%"
+    Then no matching search results should be displayed and the Blog page should remain usable
