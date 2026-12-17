@@ -10,12 +10,17 @@ Feature: TS_Blog NoBroker Blog
     Given the guest opens the NoBroker Blog page
     Then the Blog page should be displayed without a login popup
 
-  # BL_03: Positive - Parametrized Scenario
-  @BL_03 @Positive @Parametrized @Automated
-  Scenario: BL_03 - Verify filtering blog articles by category
+  # BL_03: Positive - Excel-driven Scenario
+  @BL_03 @Positive @DataDriven @Excel @Automated
+  Scenario Outline: BL_03 - Verify filtering blog articles by category from Excel
     Given the guest opens the NoBroker Blog page
-    When the guest selects the "Interior Design" category with heading "Commercial Interior Design Ideas"
-    Then the category heading "Commercial Interior Design Ideas" and relevant articles should be displayed
+    When the guest selects category from Excel file "<fileName>", sheet "<sheetName>", and cell "<cellRef>"
+    Then the category heading from Excel should be displayed
+
+    Examples:
+      | fileName             | sheetName      | cellRef |
+      | blogCategories.xlsx  | BlogCategories | A2      |
+      | blogCategories.xlsx  | BlogCategories | A3      |
 
   # BL_04: Positive - Static Scenario
   @BL_04 @Positive @Static @Automated

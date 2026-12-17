@@ -109,6 +109,66 @@ function loadBlogCategoryData(format = process.env.BLOG_TEST_DATA_FORMAT || 'jso
   return validateRows(readRows(filePath, normalizedFormat), filePath);
 }
 
+function loadExcelRow(fileName, sheetName, cellReference, requiredFields) {
+  const filePath = path.resolve(DATA_DIRECTORY, fileName);
+  const relativePath = path.relative(DATA_DIRECTORY, filePath);
+  if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) {
+    throw new Error(`Excel test data file must be inside the data directory: ${fileName}`);
+  }
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Excel test data file does not exist: ${filePath}`);
+  }
+
+  const workbook = XLSX.readFile(filePath, { raw: false });
+  const worksheet = workbook.Sheets[sheetName];
+  if (!worksheet) {
+    throw new Error(`Worksheet "${sheetName}" not found in ${fileName}`);
+  }
+
+  let decodedCell;
+  try {
+    decodedCell = XLSX.utils.decode_cell(cellReference);
+  } catch {
+    throw new Error(`Invalid Excel cell reference: ${cellReference}`);
+  }
+
+  const rows = XLSX.utils.sheet_to_json(worksheet, {
+    header: 1,
+    defval: '',
+    raw: false,
+  });
+  const headers = rows[0];
+  const values = rows[decodedCell.r];
+  if (!headers || !values) {
+    throw new Error(`No Excel row found for cell reference ${cellReference} in ${fileName}`);
+  }
+
+  const row = {};
+  headers.forEach((header, index) => {
+    row[header] = values[index];
+  });
+
+  for (const field of requiredFields) {
+    const value = row[field];
+    if (typeof value !== 'string' || value.trim() === '') {
+      throw new Error(`Missing or invalid "${field}" in Excel cell reference ${cellReference}`);
+    }
+    row[field] = value.trim();
+  }
+
+  return row;
+}
+
+function loadBlogCategoryDataFromExcel(fileName, sheetName, cellReference) {
+  const row = loadExcelRow(fileName, sheetName, cellReference, REQUIRED_FIELDS);
+  const filePath = path.join(DATA_DIRECTORY, fileName);
+  return validateRows([row], filePath)[0];
+}
+
+function loadPaintingCleaningCityFromExcel(fileName, sheetName, cellReference) {
+  return loadExcelRow(fileName, sheetName, cellReference, ['cityName', 'citySlug']);
+}
+
 function loadSearchTestData(format) {
   return loadDataset({
     datasetName: 'searchScenarios',
@@ -131,6 +191,8 @@ function loadPaintingCleaningTestData(format) {
 
 module.exports = {
   loadBlogCategoryData,
+  loadBlogCategoryDataFromExcel,
   loadPaintingCleaningTestData,
+  loadPaintingCleaningCityFromExcel,
   loadSearchTestData,
 };

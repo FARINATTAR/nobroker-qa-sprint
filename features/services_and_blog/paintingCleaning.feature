@@ -11,12 +11,18 @@ Feature: TS_PaintingCleaning Painting and Cleaning Services
     When the user opens the Painting & Cleaning service from the home page
     Then the Painting & Cleaning page should open without requiring login
 
-  # PC_02: Positive - Parametrized Scenario
-  @PC_02 @Positive @Parametrized @Automated
-  Scenario: PC_02 - Verify selecting a city on the Painting and Cleaning page
+  # PC_02: Positive - Excel-driven Scenario
+  @PC_02 @Positive @DataDriven @Excel @Automated
+  Scenario Outline: PC_02 - Verify selecting a city from Excel
     Given the user opens the Painting & Cleaning landing page directly
-    When the user chooses "Pune" from the city selection modal
-    Then the Painting & Cleaning page should update to city "pune" and display "Pune"
+    When the user chooses city from Excel file "<fileName>", sheet "<sheetName>", and cell "<cellRef>"
+    Then the Painting & Cleaning page should update to city from Excel
+
+    Examples:
+      | fileName                    | sheetName               | cellRef |
+      | paintingCleaningCities.xlsx | PaintingCleaningCities  | A2      |
+      | paintingCleaningCities.xlsx | PaintingCleaningCities  | A3      |
+      | paintingCleaningCities.xlsx | PaintingCleaningCities  | A4      |
 
   # PC_09: Positive - Static Scenario
   @PC_09 @Positive @Static @Automated @geolocation
