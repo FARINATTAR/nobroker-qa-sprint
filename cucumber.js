@@ -79,6 +79,13 @@ module.exports = {
   ts04: { ...common, paths: ['features/home_loan/ts04_apply_now.feature'] },
   ts05: { ...common, paths: ['features/home_loan/ts05_banks_faq_links.feature'] },
 
+  // Pratiksha module profiles
+  commercial: { ...common, paths: ['features/commercial_and_listings/commercial.feature'] },
+  corporateEnquiry: { ...common, paths: ['features/commercial_and_listings/corporateEnquiry.feature'] },
+  freeListing: { ...common, paths: ['features/commercial_and_listings/freeListing.feature'] },
+  pratikshaHomeLoan: { ...common, paths: ['features/commercial_and_listings/pratikshaHomeLoan.feature'] },
+  rentAgreement: { ...common, paths: ['features/commercial_and_listings/rentAgreement.feature'] },
+
   // Tag-based profiles
   positive: { ...common, paths: ['features/**/*.feature'], tags: '@positive or @Positive' },
   negative: { ...common, paths: ['features/**/*.feature'], tags: '@negative or @Negative' },
