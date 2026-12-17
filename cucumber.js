@@ -86,13 +86,6 @@ module.exports = {
   pratikshaHomeLoan: { ...common, paths: ['features/commercial_and_listings/pratikshaHomeLoan.feature'] },
   rentAgreement: { ...common, paths: ['features/commercial_and_listings/rentAgreement.feature'] },
 
-  // Pratiksha single-feature module profiles
-  commercial: { ...common, paths: ['features/commercial.feature'] },
-  corporateEnquiry: { ...common, paths: ['features/corporateEnquiry.feature'] },
-  freeListing: { ...common, paths: ['features/freeListing.feature'] },
-  pratikshaHomeLoan: { ...common, paths: ['features/pratikshaHomeLoan.feature'] },
-  rentAgreement: { ...common, paths: ['features/rentAgreement.feature'] },
-
   // Tag-based profiles
   positive: { ...common, paths: ['features/**/*.feature'], tags: '@positive or @Positive' },
   negative: { ...common, paths: ['features/**/*.feature'], tags: '@negative or @Negative' },
