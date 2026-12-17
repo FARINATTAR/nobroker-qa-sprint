@@ -64,11 +64,11 @@ module.exports = {
   snehlata: {
     ...common,
     paths: [
-      'features/buyer-plans.feature',
-      'features/home-services.feature',
-      'features/property-search.feature',
-      'features/rent-receipt.feature',
-      'features/tenant-plans.feature'
+      'features/plans_and_services/buyer-plans.feature',
+      'features/plans_and_services/home-services.feature',
+      'features/plans_and_services/property-search.feature',
+      'features/plans_and_services/rent-receipt.feature',
+      'features/plans_and_services/tenant-plans.feature'
     ]
   },
 
