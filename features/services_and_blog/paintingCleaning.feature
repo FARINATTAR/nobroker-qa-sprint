@@ -25,7 +25,7 @@ Feature: TS_PaintingCleaning Painting and Cleaning Services
       | paintingCleaningCities.xlsx | PaintingCleaningCities  | A4      |
 
   # PC_09: Positive - Static Scenario
-  @PC_09 @Positive @Static @Automated @geolocation
+  @PC_09 @Positive @Static @Automated
   Scenario: PC_09 - Verify service details, inclusions, and FAQs
     Given the user opens Bathroom Cleaning services in "pune" without logging in
     When the user clicks View details on a cleaning package
