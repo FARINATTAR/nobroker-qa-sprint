@@ -4,40 +4,40 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
 
 Given('I open the property search page', async function () {
-    await this.propertySearch.open();
+    await this.propertySearchAction.open();
 });
 
 Then('the city, locality, BHK, and Search controls are visible', async function () {
-    await expect(this.propertySearch.cityButton).toBeVisible();
-    await expect(this.propertySearch.localityInput).toBeVisible();
-    await expect(this.propertySearch.bhkButton).toBeVisible();
-    await expect(this.propertySearch.searchButton).toBeVisible();
+    await expect(this.propertySearchObject.cityButton).toBeVisible();
+    await expect(this.propertySearchObject.localityInput).toBeVisible();
+    await expect(this.propertySearchObject.bhkButton).toBeVisible();
+    await expect(this.propertySearchObject.searchButton).toBeVisible();
 });
 
 When('I select the {string} transaction', async function (transactionType) {
-    await this.propertySearch.selectTransaction(transactionType);
+    await this.propertySearchAction.selectTransaction(transactionType);
 });
 
 Then('the {string} tab is selected', async function (transactionType) {
     await expect(
-        this.propertySearch.transactionTab(transactionType)
+        this.propertySearchObject.transactionTab(transactionType)
     ).toBeChecked();
 });
 
 When('I search without entering a locality', async function () {
-    await this.propertySearch.searchWithoutLocality();
+    await this.propertySearchAction.searchWithoutLocality();
 });
 
 Then('a locality validation message is displayed', async function () {
-    await expect(this.propertySearch.localityValidation).toBeVisible();
+    await expect(this.propertySearchObject.localityValidation).toBeVisible();
 });
 
 When('I enter {string} in the locality search', async function (locality) {
-    await this.propertySearch.enterLocality(locality);
+    await this.propertySearchAction.enterLocality(locality);
 });
 
 Then('locality suggestions are displayed', async function () {
-    await expect(this.propertySearch.suggestions.first()).toBeVisible();
+    await expect(this.propertySearchObject.suggestions.first()).toBeVisible();
 });
 
 Then('search values and transaction types match JSON and Excel test data', async function () {
@@ -69,11 +69,11 @@ Then('search values and transaction types match JSON and Excel test data', async
     expect(excelRows).toEqual(this.testData.searchCases);
 
     for (const searchCase of this.testData.searchCases) {
-        await this.propertySearch.selectTransaction(searchCase.transaction);
+        await this.propertySearchAction.selectTransaction(searchCase.transaction);
         await expect(
-            this.propertySearch.transactionTab(searchCase.transaction)
+            this.propertySearchObject.transactionTab(searchCase.transaction)
         ).toBeChecked();
-        await this.propertySearch.enterLocality(searchCase.locality);
-        await expect(this.propertySearch.suggestions.first()).toBeVisible();
+        await this.propertySearchAction.enterLocality(searchCase.locality);
+        await expect(this.propertySearchObject.suggestions.first()).toBeVisible();
     }
 });

@@ -4,43 +4,43 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
 
 Given('I open the tenant plans page', async function () {
-    await this.tenantPlans.open();
+    await this.tenantPlansAction.open();
 });
 
 When('I view the {string} plan', async function (planName) {
-    this.tenantPlans.activePlan = this.tenantPlans.planCard(planName);
-    await expect(this.tenantPlans.activePlan).toBeVisible();
+    this.activeTenantPlan = this.tenantPlansObject.planCard(planName);
+    await expect(this.activeTenantPlan).toBeVisible();
 });
 
 Then('the Freedom, Relax, and MoneyBack plans are visible', async function () {
     for (const planName of this.testData.planNames) {
-        await expect(this.tenantPlans.planCard(planName)).toBeVisible();
+        await expect(this.tenantPlansObject.planCard(planName)).toBeVisible();
     }
 });
 
 Then('the plan shows {string} owner contacts', async function (contactLimit) {
-    await expect(this.tenantPlans.activePlan).toContainText(contactLimit);
+    await expect(this.activeTenantPlan).toContainText(contactLimit);
 });
 
 Then('the plan shows the benefit {string}', async function (benefit) {
-    await expect(this.tenantPlans.activePlan).toContainText(benefit);
+    await expect(this.activeTenantPlan).toContainText(benefit);
 });
 
 When('I subscribe to the {string}', async function (planName) {
-    await this.tenantPlans.subscribeTo(planName);
+    await this.tenantPlansAction.subscribeTo(planName);
 });
 
 Then('the login or sign-up dialog is visible', async function () {
-    await expect(this.tenantPlans.loginDialog).toBeVisible();
-    await expect(this.tenantPlans.loginDialog).toContainText('Login/Sign up');
+    await expect(this.tenantPlansObject.loginDialog).toBeVisible();
+    await expect(this.tenantPlansObject.loginDialog).toContainText('Login/Sign up');
 });
 
 When('I open the tenant plan FAQ {string}', async function (question) {
-    await this.tenantPlans.openFaq(question);
+    await this.tenantPlansAction.openFaq(question);
 });
 
 Then('the tenant plan FAQ answer is visible', async function () {
-    await expect(this.tenantPlans.activeFaqAnswer).toBeVisible();
+    await expect(this.tenantPlansObject.faqAnswer).toBeVisible();
 });
 
 Then('plan prices and contact limits match JSON and Excel test data', async function () {
@@ -80,7 +80,7 @@ Then('plan prices and contact limits match JSON and Excel test data', async func
         expect(excelRow.price).toBe(expected.price);
         expect(excelRow.contacts).toBe(expected.contacts);
 
-        const card = this.tenantPlans.planCard(expected.planName);
+        const card = this.tenantPlansObject.planCard(expected.planName);
         await expect(card).toContainText(expected.price);
         await expect(card).toContainText(expected.contacts);
     }

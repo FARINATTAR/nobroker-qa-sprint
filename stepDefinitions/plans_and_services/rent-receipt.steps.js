@@ -2,15 +2,15 @@ const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
 
 Given('I open the rent receipt generator', async function () {
-    await expect(this.receipt.generateButton).toBeVisible();
+    await expect(this.rentReceiptObject.generateButton).toBeVisible();
 });
 
 Given('I fill the rent receipt form with valid details', async function () {
-    await this.receipt.fillRentReceiptForm(this.testData.validRentReceipt);
+    await this.rentReceiptAction.fillRentReceiptForm(this.testData.validRentReceipt);
 });
 
 When('I submit the rent receipt form', async function () {
-    await this.receipt.generateReceipt();
+    await this.rentReceiptAction.generateReceipt();
 });
 
 When(
@@ -19,50 +19,50 @@ When(
         this.downloadPromise = this.page.waitForEvent('download', {
             timeout: 10000
         }).catch(() => null);
-        await this.receipt.generateReceipt();
+        await this.rentReceiptAction.generateReceipt();
         this.download = await this.downloadPromise;
     }
 );
 
 When('I enter the invalid tenant phone from test data', async function () {
-    await this.receipt.fillTenantPhone(
+    await this.rentReceiptAction.fillTenantPhone(
         this.testData.negativeCases.invalidTenantPhone
     );
 });
 
 When('I enter {string} as the rent amount', async function (amount) {
-    await this.receipt.fillRentAmount(amount);
+    await this.rentReceiptAction.fillRentAmount(amount);
 });
 
 When('I enter the invalid date range from test data', async function () {
     const { startDate, endDate } = this.testData.negativeCases.invalidDateRange;
-    await this.receipt.fillReceiptStartDate(startDate);
-    await this.receipt.fillReceiptEndDate(endDate);
+    await this.rentReceiptAction.fillReceiptStartDate(startDate);
+    await this.rentReceiptAction.fillReceiptEndDate(endDate);
 });
 
 When('I enter the valid owner PAN from test data', async function () {
-    await this.receipt.fillOwnerPAN(this.testData.validRentReceipt.ownerPAN);
+    await this.rentReceiptAction.fillOwnerPAN(this.testData.validRentReceipt.ownerPAN);
 });
 
 When('I enter the invalid owner PAN from test data', async function () {
-    await this.receipt.fillOwnerPAN(
+    await this.rentReceiptAction.fillOwnerPAN(
         this.testData.negativeCases.invalidOwnerPAN
     );
 });
 
 Then('all rent receipt form fields are visible', async function () {
     const fields = [
-        this.receipt.tenantName,
-        this.receipt.ownerName,
-        this.receipt.tenantPhone,
-        this.receipt.ownerPhone,
-        this.receipt.rentAmount,
-        this.receipt.ownerPAN,
-        this.receipt.propertyAddress,
-        this.receipt.ownerAddress,
-        this.receipt.startDate,
-        this.receipt.endDate,
-        this.receipt.email
+        this.rentReceiptObject.tenantName,
+        this.rentReceiptObject.ownerName,
+        this.rentReceiptObject.tenantPhone,
+        this.rentReceiptObject.ownerPhone,
+        this.rentReceiptObject.rentAmount,
+        this.rentReceiptObject.ownerPAN,
+        this.rentReceiptObject.propertyAddress,
+        this.rentReceiptObject.ownerAddress,
+        this.rentReceiptObject.startDate,
+        this.rentReceiptObject.endDate,
+        this.rentReceiptObject.email
     ];
 
     for (const field of fields) {
@@ -74,69 +74,64 @@ Then('the form is populated with the valid test data', async function () {
     const data = this.testData.validRentReceipt;
     const expected = this.testData.expected;
 
-    await expect(this.receipt.tenantName).toHaveValue(data.tenantName);
-    await expect(this.receipt.ownerName).toHaveValue(data.ownerName);
-    await expect(this.receipt.tenantPhone).toHaveValue(data.tenantPhone);
-    await expect(this.receipt.ownerPhone).toHaveValue(data.ownerPhone);
-    await expect(this.receipt.rentAmount).toHaveValue(expected.formattedRentAmount);
-    await expect(this.receipt.ownerPAN).toHaveValue(data.ownerPAN);
-    await expect(this.receipt.propertyAddress).toHaveValue(data.propertyAddress);
-    await expect(this.receipt.ownerAddress).toHaveValue(data.ownerAddress);
-    await expect(this.receipt.startDate).toHaveValue(expected.startDateDisplay);
-    await expect(this.receipt.endDate).toHaveValue(expected.endDateDisplay);
-    await expect(this.receipt.email).toHaveValue(data.email);
+    await expect(this.rentReceiptObject.tenantName).toHaveValue(data.tenantName);
+    await expect(this.rentReceiptObject.ownerName).toHaveValue(data.ownerName);
+    await expect(this.rentReceiptObject.tenantPhone).toHaveValue(data.tenantPhone);
+    await expect(this.rentReceiptObject.ownerPhone).toHaveValue(data.ownerPhone);
+    await expect(this.rentReceiptObject.rentAmount).toHaveValue(expected.formattedRentAmount);
+    await expect(this.rentReceiptObject.ownerPAN).toHaveValue(data.ownerPAN);
+    await expect(this.rentReceiptObject.propertyAddress).toHaveValue(data.propertyAddress);
+    await expect(this.rentReceiptObject.ownerAddress).toHaveValue(data.ownerAddress);
+    await expect(this.rentReceiptObject.startDate).toHaveValue(expected.startDateDisplay);
+    await expect(this.rentReceiptObject.endDate).toHaveValue(expected.endDateDisplay);
+    await expect(this.rentReceiptObject.email).toHaveValue(data.email);
 });
 
 Then('the phone country code from test data is displayed', async function () {
     await expect(
-        this.page.getByText(
-            this.testData.expected.phoneCountryCode,
-            { exact: true }
-        ).first()
+        this.rentReceiptObject.phoneCountryCode(
+            this.testData.expected.phoneCountryCode
+        )
     ).toBeVisible();
 });
 
 Then('rent receipt output is visible', async function () {
-    await expect(
-        this.page.getByText(/receipt|success|download|print/i).first()
-    ).toBeVisible();
+    await expect(this.rentReceiptObject.receiptOutput()).toBeVisible();
 });
 
 Then('a required field message is visible', async function () {
     await expect(
-        this.page.getByText(
-            this.testData.expected.requiredFieldMessage,
-            { exact: true }
-        ).first()
+        this.rentReceiptObject.requiredFieldMessage(
+            this.testData.expected.requiredFieldMessage
+        )
     ).toBeVisible();
 });
 
 Then('the tenant phone field contains the invalid test value', async function () {
-    await expect(this.receipt.tenantPhone).toHaveValue(
+    await expect(this.rentReceiptObject.tenantPhone).toHaveValue(
         this.testData.negativeCases.invalidTenantPhone
     );
 });
 
 Then('the rent amount field displays {string}', async function (displayValue) {
-    await expect(this.receipt.rentAmount).toHaveValue(displayValue);
+    await expect(this.rentReceiptObject.rentAmount).toHaveValue(displayValue);
 });
 
 Then('both receipt date fields are visible', async function () {
-    await expect(this.receipt.startDate).toBeVisible();
-    await expect(this.receipt.endDate).toBeVisible();
+    await expect(this.rentReceiptObject.startDate).toBeVisible();
+    await expect(this.rentReceiptObject.endDate).toBeVisible();
 });
 
 Then('the owner PAN field contains the valid test PAN', async function () {
-    await expect(this.receipt.ownerPAN).toHaveValue(
+    await expect(this.rentReceiptObject.ownerPAN).toHaveValue(
         this.testData.validRentReceipt.ownerPAN
     );
 });
 
 Then('an invalid PAN message is visible', async function () {
     await expect(
-        this.page.getByText(
-            this.testData.expected.invalidPANMessage,
-            { exact: true }
+        this.rentReceiptObject.invalidPanMessage(
+            this.testData.expected.invalidPANMessage
         )
     ).toBeVisible();
 });
