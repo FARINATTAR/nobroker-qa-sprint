@@ -1,4 +1,4 @@
-const { BaseClass } = require('./RushikeshBaseClassLibrary');
+const { BaseClass } = require('./BaseClass');
 const { SearchObject } = require('./SearchObject');
 
 class SearchAction extends BaseClass {

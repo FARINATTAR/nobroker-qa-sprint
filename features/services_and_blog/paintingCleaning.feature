@@ -7,27 +7,34 @@ Feature: TS_PaintingCleaning Painting and Cleaning Services
   # PC_01: Positive - Static Scenario
   @PC_01 @Positive @Static @Automated
   Scenario: PC_01 - Verify Painting and Cleaning page opens without logging in
-    Given test case "PC_01" starts for "Painting & Cleaning"
-    When the user executes the documented actions for "PC_01"
-    Then the expected result "The Painting & Cleaning page opens cleanly and shows services without asking the user to log in." for "PC_01" should be verified
+    Given the user visits the NoBroker home page
+    When the user opens the Painting & Cleaning service from the home page
+    Then the Painting & Cleaning page should open without requiring login
 
-  # PC_02: Positive - Parametrized Scenario
-  @PC_02 @Positive @Parametrized @Automated
-  Scenario: PC_02 - Verify selecting a city on the Painting and Cleaning page
-    Given test case "PC_02" starts for "Painting & Cleaning"
-    When the user executes the documented actions for "PC_02"
-    Then the expected result "Services and starting prices update according to the selected city from the test data." for "PC_02" should be verified
+  # PC_02: Positive - Excel-driven Scenario
+  @PC_02 @Positive @DataDriven @Excel @Automated
+  Scenario Outline: PC_02 - Verify selecting a city from Excel
+    Given the user opens the Painting & Cleaning landing page directly
+    When the user chooses city from Excel file "<fileName>", sheet "<sheetName>", and cell "<cellRef>"
+    Then the Painting & Cleaning page should update to city from Excel
+
+    Examples:
+      | fileName                    | sheetName               | cellRef |
+      | paintingCleaningCities.xlsx | PaintingCleaningCities  | A2      |
+      | paintingCleaningCities.xlsx | PaintingCleaningCities  | A3      |
+      | paintingCleaningCities.xlsx | PaintingCleaningCities  | A4      |
 
   # PC_09: Positive - Static Scenario
-  @PC_09 @Positive @Static @Automated @geolocation
+  @PC_09 @Positive @Static @Automated
   Scenario: PC_09 - Verify service details, inclusions, and FAQs
-    Given test case "PC_09" starts for "Painting & Cleaning"
-    When the user executes the documented actions for "PC_09"
-    Then the expected result "Service inclusions, exclusions, and FAQ answers open and read clearly." for "PC_09" should be verified
+    Given the user opens Bathroom Cleaning services in "pune" without logging in
+    When the user clicks View details on a cleaning package
+    Then service details, inclusions, warranty, and FAQs should be visible
 
   # PC_12: Negative - Static Scenario
   @PC_12 @Negative @Static @Automated @geolocation
   Scenario: PC_12 - Verify booking cannot be confirmed without logging in
-    Given test case "PC_12" starts for "Painting & Cleaning"
-    When the user executes the documented actions for "PC_12"
-    Then the expected result "The website blocks anonymous booking and opens a login box." for "PC_12" should be verified
+    Given the user opens Bathroom Cleaning services in "pune" without logging in
+    When the user adds the first cleaning package option without login
+    Then the cleaning package cart flow should open without prior login
+    And confirming the booking without login should be blocked by the mobile login prompt

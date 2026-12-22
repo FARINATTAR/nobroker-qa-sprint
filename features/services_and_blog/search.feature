@@ -7,48 +7,59 @@ Feature: TS_PropertySearch NoBroker Property Search
   # SF_01: Positive - Static Scenario
   @SF_01 @Positive @Static @Automated
   Scenario: SF_01 - Search Buy properties by city and landmark
-    Given test case "SF_01" starts for "Property Search"
-    When the user executes the documented actions for "SF_01"
-    Then the expected result "Buy properties near the selected city and landmark are displayed." for "SF_01" should be verified
+    Given the user opens the NoBroker home page
+    When the user selects the "Buy" property category
+    And the user selects city "Bangalore"
+    And the user enters and selects landmark "Indiranagar"
+    And the user clicks the Search button
+    Then search results matching "/property/sale/bangalore" should be displayed
 
   # SF_02: Positive - Static Scenario
   @SF_02 @Positive @Static @Automated
   Scenario: SF_02 - Verify Buy, Rent, and Commercial search controls
-    Given test case "SF_02" starts for "Property Search"
-    When the user executes the documented actions for "SF_02"
-    Then the expected result "All three tabs and search controls are visible and usable for guests." for "SF_02" should be verified
+    Given the user opens the NoBroker home page
+    When the user selects the "Buy" property category
+    Then the Buy, Rent, Commercial tabs and search controls should be visible
 
   # SF_03: Positive - Parametrized Scenario
   @SF_03 @Positive @Parametrized @Automated
   Scenario: SF_03 - Verify city selection updates locality suggestions
-    Given test case "SF_03" starts for "Property Search"
-    When the user executes the documented actions for "SF_03"
-    Then the expected result "Locality suggestions belong to the selected city." for "SF_03" should be verified
+    Given the user opens the NoBroker home page
+    When the user enters landmarks from search test data for each city and category
+    Then locality suggestions should be selectable for each configured city
 
   # SF_04: Positive - Static Scenario
   @SF_04 @Positive @Static @Automated
   Scenario: SF_04 - Search rental properties under the Rent tab
-    Given test case "SF_04" starts for "Property Search"
-    When the user executes the documented actions for "SF_04"
-    Then the expected result "Rental homes load with rent, deposit, BHK, and furnishing details." for "SF_04" should be verified
+    Given the user opens the NoBroker home page
+    When the user selects the "Rent" property category
+    And the user selects city "Bangalore"
+    And the user enters and selects landmark "Whitefield"
+    And the user clicks the Search button
+    Then search results matching "/property/rent/bangalore" should be displayed
 
   # SF_05: Positive - Static Scenario
   @SF_05 @Positive @Static @Automated
   Scenario: SF_05 - Search commercial properties
-    Given test case "SF_05" starts for "Property Search"
-    When the user executes the documented actions for "SF_05"
-    Then the expected result "Commercial listings appear for the selected locality." for "SF_05" should be verified
+    Given the user opens the NoBroker home page
+    When the user selects the "Commercial" property category
+    And the user selects city "Pune"
+    And the user enters and selects landmark "Hinjewadi"
+    And the user clicks the Search button
+    Then search results matching "/property/commercial/rent" should be displayed
 
   # SF_07: Positive - Static Scenario
   @SF_07 @Positive @Static @Automated
   Scenario: SF_07 - Verify BHK filter narrows property results
-    Given test case "SF_07" starts for "Property Search"
-    When the user executes the documented actions for "SF_07"
-    Then the expected result "Property results are filtered to the selected BHK type." for "SF_07" should be verified
+    Given the user opens the Buy property search results page
+    When the user selects BHK type "2 BHK"
+    Then filtered property listings should remain displayed
 
   # SF_12: Negative - Static Scenario
   @SF_12 @Negative @Static @Automated
   Scenario: SF_12 - Verify search is blocked when locality is empty
-    Given test case "SF_12" starts for "Property Search"
-    When the user executes the documented actions for "SF_12"
-    Then the expected result "Search remains blocked and the user stays on the Home Page." for "SF_12" should be verified
+    Given the user opens the NoBroker home page
+    When the user selects the "Buy" property category
+    And the user clicks the Search button without entering a locality
+    Then the user should remain on the NoBroker home page
+    And the locality search input should remain empty

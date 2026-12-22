@@ -320,6 +320,46 @@ function buildExtentHtml(meta, scenarios, stats) {
 </html>`;
 }
 
+function parseCucumberJson(rawJson, jsonPath) {
+  try {
+    return JSON.parse(rawJson);
+  } catch (err) {
+    // Recover if a non-truncated overwrite or OneDrive lock left trailing bytes after the root JSON array
+    if (rawJson.startsWith('[')) {
+      let depth = 0;
+      let inString = false;
+      let escaped = false;
+      for (let i = 0; i < rawJson.length; i++) {
+        const ch = rawJson[i];
+        if (escaped) {
+          escaped = false;
+          continue;
+        }
+        if (ch === '\\' && inString) {
+          escaped = true;
+          continue;
+        }
+        if (ch === '"') {
+          inString = !inString;
+          continue;
+        }
+        if (!inString) {
+          if (ch === '[') depth++;
+          else if (ch === ']') {
+            depth--;
+            if (depth === 0) {
+              const recovered = rawJson.slice(0, i + 1);
+              console.warn(`Recovered valid Cucumber JSON from trailing bytes in ${jsonPath}`);
+              return JSON.parse(recovered);
+            }
+          }
+        }
+      }
+    }
+    throw err;
+  }
+}
+
 function generateCustomReport(options = {}) {
   const jsonPath = options.jsonPath || DEFAULT_JSON_PATH;
   const browser = options.browser || process.env.BROWSER || 'chromium';
@@ -336,7 +376,7 @@ function generateCustomReport(options = {}) {
     console.error(`JSON report is empty at: ${jsonPath}. Run Cucumber tests to completion first.`);
     process.exit(1);
   }
-  const features = JSON.parse(rawJson);
+  const features = parseCucumberJson(rawJson, jsonPath);
   const scenarios = [];
 
   for (const feature of features) {
@@ -556,4 +596,4 @@ if (require.main === module) {
   generateCustomReport();
 }
 
-module.exports = { generateCustomReport, parseFailureDetails, formatDuration };
+module.exports = { generateCustomReport, parseCucumberJson, parseFailureDetails, formatDuration };

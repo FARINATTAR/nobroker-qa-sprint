@@ -1,4 +1,4 @@
-const { BaseClass } = require('./RushikeshBaseClassLibrary');
+const { BaseClass } = require('./BaseClass');
 const { ReferAndEarnObject } = require('./ReferAndEarnObject');
 
 class ReferAndEarnAction extends BaseClass {

@@ -1,4 +1,4 @@
-const { BaseClass } = require('./RushikeshBaseClassLibrary');
+const { BaseClass } = require('./BaseClass');
 const { BlogObject } = require('./BlogObject');
 
 class BlogAction extends BaseClass {

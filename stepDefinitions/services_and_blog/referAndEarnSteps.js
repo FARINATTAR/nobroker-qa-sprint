@@ -20,6 +20,10 @@ When('the user clicks the Refer Owner Details button to open the login popup', a
   await this.referAndEarnAction.clickReferNowAndVerifyLoginPopup();
 });
 
+When('the user expands and collapses FAQ item {int}', async function (faqIndex) {
+  await this.referAndEarnAction.verifyFaqExpandAndCollapse(faqIndex);
+});
+
 When('the user expands and collapses FAQ item {int} and FAQ item {int}', async function (firstIndex, secondIndex) {
   await this.referAndEarnAction.verifyFaqExpandAndCollapse(firstIndex);
   await this.referAndEarnAction.verifyFaqExpandAndCollapse(secondIndex);
@@ -36,6 +40,10 @@ Then('the Refer and Earn page should open without requiring login', async functi
 Then('the Refer and Earn login popup should be visible', async function () {
   await expect(this.referAndEarnAction.referAndEarnObj.loginPopupHeading).toBeVisible({ timeout: 10000 });
   await expect(this.referAndEarnAction.referAndEarnObj.mobileNumberInput).toBeVisible({ timeout: 10000 });
+});
+
+Then('the FAQ answer for item {int} should toggle and collapse cleanly', async function (faqIndex) {
+  await expect(this.referAndEarnAction.referAndEarnObj.faqAnswerByIndex(faqIndex)).toBeHidden({ timeout: 10000 });
 });
 
 Then('the FAQ answers should toggle between expanded and collapsed states', async function () {

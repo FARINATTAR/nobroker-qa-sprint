@@ -1,4 +1,4 @@
-const { BaseClass } = require('./RushikeshBaseClassLibrary');
+const { BaseClass } = require('./BaseClass');
 const { PackersMoversObject } = require('./PackersMoversObject');
 
 class PackersMoversAction extends BaseClass {

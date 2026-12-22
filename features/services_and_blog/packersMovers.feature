@@ -7,27 +7,30 @@ Feature: TS_PackersMovers Packers and Movers
   # PM_01: Positive - Static Scenario
   @PM_01 @Positive @Static @Automated
   Scenario: PM_01 - Verify Packers and Movers page opens without logging in
-    Given test case "PM_01" starts for "Packers and Movers"
-    When the user executes the documented actions for "PM_01"
-    Then the expected result "The Packers and Movers page and quote form are visible to a guest." for "PM_01" should be verified
+    Given the user opens the Packers and Movers page directly
+    Then the Packers and Movers page and shifting form should be visible
 
   # PM_03: Positive - Static Scenario
   @PM_03 @Positive @Static @Automated
   Scenario: PM_03 - Verify Within City pickup and drop locations
-    Given test case "PM_03" starts for "Packers and Movers"
-    When the user executes the documented actions for "PM_03"
-    Then the expected result "Pickup and drop localities are accepted and the flow moves forward." for "PM_03" should be verified
+    Given the user opens the Packers and Movers page directly
+    When the user selects Within City shifting in "Bangalore" from "Koramangala" to "Whitefield"
+    And the user checks shifting prices
+    Then the next booking step should be displayed
 
   # PM_04: Positive - Parametrized Scenario
   @PM_04 @Positive @Parametrized @Automated
   Scenario: PM_04 - Verify Between Cities shifting details
-    Given test case "PM_04" starts for "Packers and Movers"
-    When the user executes the documented actions for "PM_04"
-    Then the expected result "Both cities are selected and Check Prices moves to the next step." for "PM_04" should be verified
+    Given the user opens the Packers and Movers page directly
+    When the user selects Between Cities shifting from "Pune" to "Mumbai"
+    And the user selects a shifting date if one is available
+    And the user checks shifting prices
+    Then the next booking step should be displayed
 
   # PM_12: Negative - Static Scenario
   @PM_12 @Negative @Static @Automated
   Scenario: PM_12 - Verify empty pickup and drop locations are rejected
-    Given test case "PM_12" starts for "Packers and Movers"
-    When the user executes the documented actions for "PM_12"
-    Then the expected result "Validation errors appear and the form does not proceed." for "PM_12" should be verified
+    Given the user opens the Packers and Movers page directly
+    When the user selects Within City shifting in "Bangalore"
+    And the user checks shifting prices
+    Then validation errors for pickup and drop locations should be displayed

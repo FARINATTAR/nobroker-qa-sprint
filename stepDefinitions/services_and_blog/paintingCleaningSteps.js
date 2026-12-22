@@ -1,4 +1,7 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
+const {
+  loadPaintingCleaningCityFromExcel,
+} = require('../../utils/rushikeshTestDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const PAINTING_CLEANING_URL = 'https://www.nobroker.in/home-services?nbFr=HOME-TILE-RENT';
@@ -23,6 +26,15 @@ When('the user chooses {string} from the city selection modal', async function (
   await this.paintingCleaningAction.selectCityFromModal(cityName);
 });
 
+When(
+  'the user chooses city from Excel file {string}, sheet {string}, and cell {string}',
+  async function (fileName, sheetName, cellReference) {
+    const cityData = loadPaintingCleaningCityFromExcel(fileName, sheetName, cellReference);
+    this.paintingCleaningExcelCity = cityData;
+    await this.paintingCleaningAction.selectCityFromModal(cityData.cityName);
+  }
+);
+
 When('the user adds the first cleaning package option without login', async function () {
   await this.paintingCleaningAction.addCleaningPackageWithoutLogin();
 });
@@ -41,6 +53,11 @@ Then(
     await this.paintingCleaningAction.verifySelectedCity(citySlug, cityName);
   }
 );
+
+Then('the Painting & Cleaning page should update to city from Excel', async function () {
+  const { citySlug, cityName } = this.paintingCleaningExcelCity;
+  await this.paintingCleaningAction.verifySelectedCity(citySlug, cityName);
+});
 
 Then('the cleaning package cart flow should open without prior login', async function () {
   await this.paintingCleaningAction.verifyPackageAddedToCartFlow();

@@ -1,6 +1,9 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { loadBlogCategoryData } = require('../../utils/rushikeshTestDataReader');
+const {
+  loadBlogCategoryData,
+  loadBlogCategoryDataFromExcel,
+} = require('../../utils/rushikeshTestDataReader');
 
 const HOME_URL = 'https://www.nobroker.in/';
 const BLOG_URL = 'https://www.nobroker.in/blog';
@@ -28,6 +31,18 @@ When(
   }
 );
 
+When(
+  'the guest selects category from Excel file {string}, sheet {string}, and cell {string}',
+  async function (fileName, sheetName, cellReference) {
+    const categoryData = loadBlogCategoryDataFromExcel(fileName, sheetName, cellReference);
+    this.blogExcelCategory = categoryData;
+    await this.blogAction.navigateToCategory(
+      categoryData.categorySlug,
+      categoryData.expectedHeading
+    );
+  }
+);
+
 When('the guest opens the first visible blog article', async function () {
   await this.blogAction.openFirstArticle();
 });
@@ -51,6 +66,12 @@ Then(
     await expect(this.blogAction.blogObj.articleCards.first()).toBeVisible();
   }
 );
+
+Then('the category heading from Excel should be displayed', async function () {
+  const heading = this.blogExcelCategory.expectedHeading;
+  await expect(this.blogAction.blogObj.categoryHeading(heading)).toBeVisible();
+  await expect(this.blogAction.blogObj.articleCards.first()).toBeVisible();
+});
 
 Then(
   'the article headline, readable text, and images should be displayed without a login popup',
