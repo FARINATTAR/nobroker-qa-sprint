@@ -1,11 +1,11 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { readTuitionPhoneInputs } = require('../../data/tuitionTestDataReader.js');
+const { readExcelCaseRow, readJsonCaseData } = require('../../utils/mehakDataHelper.js');
 
 async function openDetailsForm(world) {
-  await world.tuitionFeePage.openEntry();
-  await world.tuitionFeePage.startTuitionFlow();
-  await world.tuitionFeePage.expectDetailsForm();
+  await world.tuitionFeeAction.openEntry();
+  await world.tuitionFeeAction.startTuitionFlow();
+  await world.tuitionFeeAction.expectDetailsForm();
   if (!process.env.TUITION_SANDBOX_URL) {
     await world.page.route('**/*', async (route) => {
       if (route.request().method() === 'POST') {
@@ -18,18 +18,18 @@ async function openDetailsForm(world) {
 }
 
 async function fillValidDetails(world) {
-  await world.tuitionFeePage.fillStudentAndInstitutionDetails();
-  await world.tuitionFeePage.fillBeneficiaryDetails();
+  await world.tuitionFeeAction.fillStudentAndInstitutionDetails();
+  await world.tuitionFeeAction.fillBeneficiaryDetails();
 }
 
 async function attemptSave(world) {
-  await world.tuitionFeePage.saveDetails();
+  await world.tuitionFeeAction.saveDetails();
 }
 
 async function openPaymentMode(world) {
   await openDetailsForm(world);
   await fillValidDetails(world);
-  await world.tuitionFeePage.attachValidProof();
+  await world.tuitionFeeAction.attachValidProof();
   await attemptSave(world);
   await expect(world.page.getByText(/payment mode|choose payment|select payment/i).first()).toBeVisible({
     timeout: 15000,
@@ -37,40 +37,65 @@ async function openPaymentMode(world) {
 }
 
 Given('I open the NoBroker Pay Tuition Fee entry page', async function () {
-  await this.tuitionFeePage.openEntry();
+  await this.tuitionFeeAction.openEntry();
 });
 
 When('I select Tuition Fee', async function () {
-  await this.tuitionFeePage.startTuitionFlow();
+  await this.tuitionFeeAction.startTuitionFlow();
 });
 
 When('I enter the static tuition phone number {string}', async function (phone) {
   this.tuitionPhoneNumber = phone;
-  await this.tuitionFeePage.enterPhoneNumber(phone);
+  await this.tuitionFeeAction.enterPhoneNumber(phone);
 });
 
 When('I enter the tuition phone number {string}', async function (phone) {
   this.tuitionPhoneNumber = phone;
-  await this.tuitionFeePage.enterPhoneNumber(phone);
+  await this.tuitionFeeAction.enterPhoneNumber(phone);
+});
+
+When('I enter tuition phone numbers from DataTable:', async function (dataTable) {
+  const rows = dataTable.hashes();
+  this.tuitionDataTableObservations = [];
+  for (const row of rows) {
+    const observation = await this.tuitionFeeAction.observePhoneNumber(row.phone);
+    this.tuitionDataTableObservations.push(observation);
+  }
+});
+
+Then('all DataTable tuition phone numbers should be accepted', async function () {
+  expect(this.tuitionDataTableObservations.length).toBeGreaterThan(0);
+  for (const observation of this.tuitionDataTableObservations) {
+    expect(observation.enteredDigits).toBe(observation.expectedDigits);
+    expect(observation.otpEnabled).toBe(true);
+  }
 });
 
 When('I enter a dynamically generated tuition phone number', async function () {
   const suffix = String(Math.floor(Math.random() * 100)).padStart(2, '0');
   this.tuitionPhoneNumber = `20255501${suffix}`;
-  await this.tuitionFeePage.enterPhoneNumber(this.tuitionPhoneNumber);
+  await this.tuitionFeeAction.enterPhoneNumber(this.tuitionPhoneNumber);
 });
 
-When('I enter the tuition phone numbers from Excel and JSON for {string}', async function (testCaseId) {
-  const phoneInputs = await readTuitionPhoneInputs(testCaseId);
-  this.tuitionPhoneObservations = [];
-  for (const phoneInput of phoneInputs) {
-    const observation = await this.tuitionFeePage.observePhoneNumber(phoneInput.phone);
-    this.tuitionPhoneObservations.push({ ...phoneInput, ...observation });
-  }
-});
+When(
+  'I enter tuition phone numbers from Excel file {string} sheet {string} and JSON file {string} for {string}',
+  async function (excelPath, sheetName, jsonPath, testCaseId) {
+    const excelRow = readExcelCaseRow(excelPath, sheetName, testCaseId);
+    const jsonRow = readJsonCaseData(jsonPath, testCaseId);
+    const phoneInputs = [
+      { source: 'Excel', phone: excelRow.phone },
+      { source: 'JSON', phone: String(jsonRow.phone).trim() },
+    ];
+    this.tuitionPhoneObservations = [];
+    for (const phoneInput of phoneInputs) {
+      const observation = await this.tuitionFeeAction.observePhoneNumber(phoneInput.phone);
+      this.tuitionPhoneObservations.push({ ...phoneInput, ...observation });
+    }
+  },
+);
 
 Then('the tuition phone number should be accepted', async function () {
-  await this.tuitionFeePage.expectPhoneNumberAccepted(this.tuitionPhoneNumber);
+  await this.tuitionFeeAction.expectPhoneNumberAccepted(this.tuitionPhoneNumber);
 });
 
 Then('the phone numbers from both data files should be accepted', async function () {
@@ -85,21 +110,21 @@ Then('the phone numbers from both data files should be accepted', async function
 
 Then('I should see the phone-based sign-in prompt', async function () {
   await expect(this.page.getByText(/sign in to complete the payment/i)).toBeVisible();
-  await expect(this.tuitionFeePage.phoneInput).toBeVisible();
-  await expect(this.tuitionFeePage.getOtpButton).toBeVisible();
+  await expect(this.tuitionFeeObject.phoneInput).toBeVisible();
+  await expect(this.tuitionFeeObject.getOtpButton).toBeVisible();
 });
 
 When('I enter the short phone number {string}', async function (phone) {
-  await this.tuitionFeePage.phoneInput.fill(phone);
+  await this.tuitionFeeObject.phoneInput.fill(phone);
 });
 
 Then('Get OTP should remain disabled', async function () {
-  await expect(this.tuitionFeePage.getOtpButton).toBeDisabled();
+  await expect(this.tuitionFeeObject.getOtpButton).toBeDisabled();
 });
 
 Then('the sign-in form should not expose an email field', async function () {
   await expect(this.page.locator('input[type="email"]')).toHaveCount(0);
-  await expect(this.tuitionFeePage.phoneInput).toBeVisible();
+  await expect(this.tuitionFeeObject.phoneInput).toBeVisible();
 });
 
 Given('I open the authenticated tuition details form', async function () {
@@ -107,31 +132,31 @@ Given('I open the authenticated tuition details form', async function () {
 });
 
 Then('I should see the student, institution, beneficiary, and proof fields', async function () {
-  await this.tuitionFeePage.expectDetailsForm();
+  await this.tuitionFeeAction.expectDetailsForm();
 });
 
 When('I enter valid student and institution details', async function () {
-  await this.tuitionFeePage.fillStudentAndInstitutionDetails();
+  await this.tuitionFeeAction.fillStudentAndInstitutionDetails();
 });
 
 Then('the student and institution values should be accepted', async function () {
-  await expect(await this.tuitionFeePage.getField('studentName')).toHaveValue('Rahul Sharma');
-  await expect(await this.tuitionFeePage.getField('rollNumber')).toHaveValue('21BCE1234');
-  await expect(await this.tuitionFeePage.getField('institution')).toHaveValue('Bangalore College');
+  await expect(await this.tuitionFeeObject.getField('studentName')).toHaveValue('Rahul Sharma');
+  await expect(await this.tuitionFeeObject.getField('rollNumber')).toHaveValue('21BCE1234');
+  await expect(await this.tuitionFeeObject.getField('institution')).toHaveValue('Bangalore College');
 });
 
 When('I leave Student Name empty and attempt to save the details', async function () {
   await fillValidDetails(this);
-  await (await this.tuitionFeePage.getField('studentName')).clear();
+  await (await this.tuitionFeeObject.getField('studentName')).clear();
   await attemptSave(this);
 });
 
 When('I enter {string} as the student name', async function (name) {
-  await (await this.tuitionFeePage.getField('studentName')).fill(name);
+  await (await this.tuitionFeeObject.getField('studentName')).fill(name);
 });
 
 Then('the student name should be rejected or sanitized', async function () {
-  const field = await this.tuitionFeePage.getField('studentName');
+  const field = await this.tuitionFeeObject.getField('studentName');
   const value = await field.inputValue();
   const validation = this.page.getByText(/student name|valid name|special characters/i).first();
   expect(value !== '12345@#$' || (await validation.count()) > 0).toBe(true);
@@ -139,21 +164,21 @@ Then('the student name should be rejected or sanitized', async function () {
 
 When('I leave Enrollment \\/ Roll Number empty and attempt to save the details', async function () {
   await fillValidDetails(this);
-  await (await this.tuitionFeePage.getField('rollNumber')).clear();
+  await (await this.tuitionFeeObject.getField('rollNumber')).clear();
   await attemptSave(this);
 });
 
 Then('a required-field validation should be shown', async function () {
-  await this.tuitionFeePage.expectValidation(/required|mandatory|enter|select|upload/i);
+  await this.tuitionFeeAction.expectValidation(/required|mandatory|enter|select|upload/i);
 });
 
 When('I enter a 150-character student name', async function () {
   this.longStudentName = 'A'.repeat(150);
-  await (await this.tuitionFeePage.getField('studentName')).fill(this.longStudentName);
+  await (await this.tuitionFeeObject.getField('studentName')).fill(this.longStudentName);
 });
 
 Then('the name should be limited or a validation message should be shown', async function () {
-  const field = await this.tuitionFeePage.getField('studentName');
+  const field = await this.tuitionFeeObject.getField('studentName');
   const maxLength = await field.getAttribute('maxlength');
   const actualLength = (await field.inputValue()).length;
   const validation = this.page.getByText(/student name|maximum|characters/i).first();
@@ -166,7 +191,7 @@ Then('the name should be limited or a validation message should be shown', async
 
 When('I enter the invalid IFSC code {string}', async function (ifsc) {
   await fillValidDetails(this);
-  await this.tuitionFeePage.fillBeneficiaryDetails({ ifsc });
+  await this.tuitionFeeAction.fillBeneficiaryDetails({ ifsc });
 });
 
 When('I attempt to save the details', async function () {
@@ -174,29 +199,29 @@ When('I attempt to save the details', async function () {
 });
 
 Then('an IFSC validation should be shown', async function () {
-  await this.tuitionFeePage.expectValidation(/ifsc|bank code|valid code/i);
+  await this.tuitionFeeAction.expectValidation(/ifsc|bank code|valid code/i);
 });
 
 When('I enter {string} as the beneficiary account number', async function (accountNumber) {
-  await (await this.tuitionFeePage.getField('accountNumber')).fill(accountNumber);
+  await (await this.tuitionFeeObject.getField('accountNumber')).fill(accountNumber);
 });
 
 Then('the account number should reject non-numeric characters', async function () {
-  const field = await this.tuitionFeePage.getField('accountNumber');
+  const field = await this.tuitionFeeObject.getField('accountNumber');
   const value = await field.inputValue();
   const validation = this.page.getByText(/account number|numeric|digits only|valid account/i).first();
   expect(value !== 'ABCD@1234' || (await validation.count()) > 0).toBe(true);
 });
 
 When('I leave the beneficiary account number empty and attempt to save the details', async function () {
-  await this.tuitionFeePage.fillStudentAndInstitutionDetails();
-  await (await this.tuitionFeePage.getField('accountNumber')).clear();
+  await this.tuitionFeeAction.fillStudentAndInstitutionDetails();
+  await (await this.tuitionFeeObject.getField('accountNumber')).clear();
   await attemptSave(this);
 });
 
 When('I enter a different confirmation account number', async function () {
   await fillValidDetails(this);
-  const confirmationField = await this.tuitionFeePage.getField('confirmAccountNumber');
+  const confirmationField = await this.tuitionFeeObject.getField('confirmAccountNumber');
   if ((await confirmationField.count()) === 0) {
     this.confirmAccountFieldPresent = false;
     return;
@@ -210,25 +235,25 @@ Then('the account-number mismatch should be reported when confirmation is requir
   if (!this.confirmAccountFieldPresent) {
     return;
   }
-  await this.tuitionFeePage.expectValidation(/account.*match|match.*account|confirm account/i);
+  await this.tuitionFeeAction.expectValidation(/account.*match|match.*account|confirm account/i);
 });
 
 When('I enter valid beneficiary account details', async function () {
-  await this.tuitionFeePage.fillBeneficiaryDetails();
+  await this.tuitionFeeAction.fillBeneficiaryDetails();
 });
 
 Then('the beneficiary values should be accepted', async function () {
-  await expect(await this.tuitionFeePage.getField('accountHolder')).toHaveValue('Bangalore College');
-  await expect(await this.tuitionFeePage.getField('accountNumber')).toHaveValue('1234567890');
-  await expect(await this.tuitionFeePage.getField('ifsc')).toHaveValue('HDFC0001234');
+  await expect(await this.tuitionFeeObject.getField('accountHolder')).toHaveValue('Bangalore College');
+  await expect(await this.tuitionFeeObject.getField('accountNumber')).toHaveValue('1234567890');
+  await expect(await this.tuitionFeeObject.getField('ifsc')).toHaveValue('HDFC0001234');
 });
 
 When('I select a valid PDF proof of enrollment', async function () {
-  await this.tuitionFeePage.attachValidProof();
+  await this.tuitionFeeAction.attachValidProof();
 });
 
 Then('the selected proof file should be shown', async function () {
-  await expect(this.tuitionFeePage.proofUpload).toHaveValue(/enrollment-proof\.pdf/);
+  await expect(this.tuitionFeeObject.proofUpload).toHaveValue(/enrollment-proof\.pdf/);
 });
 
 When('I attempt to save the details without uploading proof', async function () {
@@ -237,12 +262,12 @@ When('I attempt to save the details without uploading proof', async function () 
 });
 
 Then('an upload-required validation should be shown', async function () {
-  await this.tuitionFeePage.expectValidation(/proof|upload|file|document|required/i);
+  await this.tuitionFeeAction.expectValidation(/proof|upload|file|document|required/i);
 });
 
 When('I select an unsupported executable proof file', async function () {
-  this.uploadAccept = await this.tuitionFeePage.proofUpload.getAttribute('accept');
-  await this.tuitionFeePage.proofUpload.setInputFiles({
+  this.uploadAccept = await this.tuitionFeeObject.proofUpload.getAttribute('accept');
+  await this.tuitionFeeObject.proofUpload.setInputFiles({
     name: 'unsupported.exe',
     mimeType: 'application/octet-stream',
     buffer: Buffer.from('not a supported enrollment document'),
@@ -258,7 +283,7 @@ Then('the unsupported proof file should be rejected', async function () {
 });
 
 When('I select a 25 MB proof file', async function () {
-  await this.tuitionFeePage.proofUpload.setInputFiles({
+  await this.tuitionFeeObject.proofUpload.setInputFiles({
     name: 'large-proof.pdf',
     mimeType: 'application/pdf',
     buffer: Buffer.alloc(25 * 1024 * 1024),
@@ -267,7 +292,7 @@ When('I select a 25 MB proof file', async function () {
 
 Then('the oversized proof file should be rejected', async function () {
   const error = this.page.getByText(/file size|too large|maximum size|exceeds/i).first();
-  const files = await this.tuitionFeePage.proofUpload.evaluate((input) =>
+  const files = await this.tuitionFeeObject.proofUpload.evaluate((input) =>
     Array.from(input.files || []).map((file) => file.name),
   );
   expect(files.length === 0 || (await error.count()) > 0).toBe(true);
@@ -275,7 +300,7 @@ Then('the oversized proof file should be rejected', async function () {
 
 When('I save valid tuition details in the sandbox', async function () {
   await fillValidDetails(this);
-  await this.tuitionFeePage.attachValidProof();
+  await this.tuitionFeeAction.attachValidProof();
   await attemptSave(this);
 });
 
@@ -289,7 +314,7 @@ Given('I open the sandbox payment mode screen', async function () {
 });
 
 When('I enter a tuition amount of {int}', async function (amount) {
-  const field = await this.tuitionFeePage.getField('tuitionAmount');
+  const field = await this.tuitionFeeObject.getField('tuitionAmount');
   await field.fill(String(amount));
   this.tuitionAmountField = field;
 });
@@ -301,7 +326,7 @@ Then('the payable total should update and show a fee breakdown', async function 
 });
 
 When('I enter zero and a negative tuition amount', async function () {
-  this.tuitionAmountField = await this.tuitionFeePage.getField('tuitionAmount');
+  this.tuitionAmountField = await this.tuitionFeeObject.getField('tuitionAmount');
   await this.tuitionAmountField.fill('0');
   this.zeroAmountRejected = await this.tuitionAmountField.evaluate((input) => !input.validity.valid);
   await this.tuitionAmountField.fill('-1000');
@@ -369,6 +394,6 @@ When('I navigate back to the tuition details', async function () {
 });
 
 Then('the previously entered tuition details should remain', async function () {
-  await expect(await this.tuitionFeePage.getField('studentName')).toHaveValue('Rahul Sharma');
-  await expect(await this.tuitionFeePage.getField('rollNumber')).toHaveValue('21BCE1234');
+  await expect(await this.tuitionFeeObject.getField('studentName')).toHaveValue('Rahul Sharma');
+  await expect(await this.tuitionFeeObject.getField('rollNumber')).toHaveValue('21BCE1234');
 });

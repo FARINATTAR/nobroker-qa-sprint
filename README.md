@@ -4,16 +4,16 @@ A unified **Manual Testing + Playwright + Cucumber (BDD) + Page Object Model (PO
 
 ---
 
-## Team Coverage (133 Scenarios | 445 Steps)
+## Team Coverage (154 Scenarios | 509 Steps)
 
 | Member | Modules Automated | Profile | Scenarios |
 | :--- | :--- | :--- | :---: |
 | **Farin** | Home Loan Navigation, EMI Calculator, Edge Cases, Apply Now, Banking Partners & FAQs | `farin` (`ts01`–`ts05`) | 16 |
-| **Mehak** | Click & Earn, NRI Services, Pay Tuition Fees | `mehak` | 15 |
+| **Mehak** | Click & Earn, Contact Us, NRI Services, Pay Tuition Fees, Post Property | `mehak` | 36 |
 | **Pratiksha** | Commercial Plans, Corporate Enquiry, Free Listing, Home Loan Eligibility, Rent Agreement | `pratiksha` | 41 |
 | **Rushikesh** | Blog, Packers & Movers, Painting & Cleaning, Refer & Earn, Property Search | `rushikesh` | 25 |
 | **Snehlata** | Buyer Plans, Home Services, Property Search, Rent Receipt Generator, Tenant Plans | `snehlata` | 36 |
-| **Total** | **23 Feature Files** | `default` | **133** |
+| **Total** | **25 Feature Files** | `default` | **154** |
 
 ---
 
@@ -33,8 +33,8 @@ A unified **Manual Testing + Playwright + Cucumber (BDD) + Page Object Model (PO
 
 ```text
 sprint/
-├── features/          # All 23 Gherkin .feature files
-├── stepDefinitions/   # All 24 Cucumber step definition files
+├── features/          # All 25 Gherkin .feature files
+├── stepDefinitions/   # All 26 Cucumber step definition files
 ├── pages/             # BasePage & all module Page Objects / Actions
 ├── hooks/             # Shared Before/After hooks (browser, video, fail screenshots)
 ├── utils/             # browserUtils, excelReader, jsonReader, reportGenerator, helpers

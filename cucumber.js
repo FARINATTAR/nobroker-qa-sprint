@@ -37,8 +37,10 @@ module.exports = {
     ...common,
     paths: [
       'features/nri_pay_and_earn/click-and-earn.feature',
+      'features/nri_pay_and_earn/contact-us.feature',
       'features/nri_pay_and_earn/nri-services.feature',
-      'features/nri_pay_and_earn/pay-tuition-fees.feature'
+      'features/nri_pay_and_earn/pay-tuition-fees.feature',
+      'features/nri_pay_and_earn/post-property.feature'
     ]
   },
   pratiksha: {

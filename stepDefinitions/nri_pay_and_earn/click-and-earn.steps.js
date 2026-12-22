@@ -1,7 +1,7 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect, chromium, firefox, webkit } = require('@playwright/test');
 
-const { readExcelReferralData, readJsonTestData } = require('../../data/clickEarnDataReader.js');
+const { readExcelCaseRow, readJsonCaseData } = require('../../utils/mehakDataHelper.js');
 
 const browserMatrix = [
   { name: 'Chrome', type: chromium, options: { channel: 'chrome' } },
@@ -11,39 +11,54 @@ const browserMatrix = [
 ];
 
 async function openPhotoForm(world) {
-  await world.clickEarnPage.open();
-  await world.clickEarnPage.blockSubmissionRequests();
-  await world.clickEarnPage.openPhotoDialog();
+  await world.clickEarnAction.open();
+  await world.clickEarnAction.blockSubmissionRequests();
+  await world.clickEarnAction.openPhotoDialog();
 }
 
 async function attachReferralPhoto(world) {
-  await world.clickEarnPage.selectImage();
-  await world.clickEarnPage.selectCity('Bangalore');
+  await world.clickEarnAction.selectImage();
+  await world.clickEarnAction.selectCity('Bangalore');
 }
 
 async function enterReferralData(world, referralData) {
-  await world.clickEarnPage.selectImage({ name: referralData.imageName });
-  await world.clickEarnPage.selectCity(referralData.city);
+  await world.clickEarnAction.selectImage({ name: referralData.imageName });
+  await world.clickEarnAction.selectCity(referralData.city);
   world.referralInputData = referralData;
 }
 
 Given('I open the NoBroker Click and Earn page', async function () {
-  await this.clickEarnPage.open();
+  await this.clickEarnAction.open();
 });
 
-When('I enter referral data from Excel for {string}', async function (testCaseId) {
-  const referralData = await readExcelReferralData(testCaseId);
-  await enterReferralData(this, referralData);
+When(
+  'I enter referral data from Excel file {string} and sheet {string} for {string}',
+  async function (excelPath, sheetName, testCaseId) {
+    const referralData = readExcelCaseRow(excelPath, sheetName, testCaseId);
+    await enterReferralData(this, referralData);
+  },
+);
+
+When(
+  'I enter referral data from JSON file {string} for {string}',
+  async function (jsonPath, testCaseId) {
+    const referralData = readJsonCaseData(jsonPath, testCaseId);
+    await enterReferralData(this, referralData);
+  },
+);
+
+When('I enter referral city {string} and photo {string}', async function (city, imageName) {
+  await enterReferralData(this, { city, imageName });
 });
 
-When('I enter referral data from JSON for {string}', async function (testCaseId) {
-  const referralData = await readJsonTestData(testCaseId);
+When('I enter referral details from DataTable:', async function (dataTable) {
+  const [referralData] = dataTable.hashes();
   await enterReferralData(this, referralData);
 });
 
 Then('the form should show the city and photo from the data file', async function () {
   const { city, imageName } = this.referralInputData;
-  await this.clickEarnPage.expectReferralData(city, imageName);
+  await this.clickEarnAction.expectReferralData(city, imageName);
 });
 
 Given('I open the Click and Earn photo form', async function () {
@@ -51,7 +66,7 @@ Given('I open the Click and Earn photo form', async function () {
 });
 
 Then('the upload dialog should display the city picker and photo option', async function () {
-  await this.clickEarnPage.expectPhotoDialogReady();
+  await this.clickEarnAction.expectPhotoDialogReady();
 });
 
 Given('I open the authenticated Click and Earn photo form', async function () {
@@ -67,7 +82,7 @@ When('I attach a gallery photo and select the city', async function () {
 });
 
 When('I submit the referral', async function () {
-  await this.clickEarnPage.submitReferral();
+  await this.clickEarnAction.submitReferral();
 });
 
 Then('I should see the referral submission confirmation', async function () {
@@ -77,37 +92,37 @@ Then('I should see the referral submission confirmation', async function () {
 });
 
 When('I select a city without attaching a photo', async function () {
-  await this.clickEarnPage.selectCity('Bangalore');
+  await this.clickEarnAction.selectCity('Bangalore');
 });
 
 When('I attach a photo without selecting a city', async function () {
-  await this.clickEarnPage.selectImage();
+  await this.clickEarnAction.selectImage();
 });
 
 When('I try to submit the incomplete referral', async function () {
-  await this.clickEarnPage.blockSubmissionRequests();
-  await this.clickEarnPage.submitButton.click();
+  await this.clickEarnAction.blockSubmissionRequests();
+  await this.clickEarnObject.submitButton.click();
 });
 
 Then('the photo-required validation should be shown', async function () {
-  await this.clickEarnPage.expectPhotoRequiredValidation();
+  await this.clickEarnAction.expectPhotoRequiredValidation();
 });
 
 Then('the referral should not be submitted', async function () {
-  await this.clickEarnPage.expectReferralNotSubmitted();
+  await this.clickEarnAction.expectReferralNotSubmitted();
 });
 
 Then('the city-required validation should be shown', async function () {
-  await this.clickEarnPage.expectCityRequiredValidation();
+  await this.clickEarnAction.expectCityRequiredValidation();
 });
 
 Then('the public photo form should not show an owner contact-number field', async function () {
-  await expect(this.clickEarnPage.dialog.locator('input[type="tel"]')).toHaveCount(0);
-  await expect(this.clickEarnPage.fileInput).toHaveCount(1);
+  await expect(this.clickEarnObject.dialog.locator('input[type="tel"]')).toHaveCount(0);
+  await expect(this.clickEarnObject.fileInput).toHaveCount(1);
 });
 
 When('I inspect the photo file picker', async function () {
-  this.imageAccept = await this.clickEarnPage.fileInput.getAttribute('accept');
+  this.imageAccept = await this.clickEarnObject.fileInput.getAttribute('accept');
 });
 
 Then('the picker should be restricted to image files', async function () {
@@ -116,20 +131,20 @@ Then('the picker should be restricted to image files', async function () {
 });
 
 When('I attach an image larger than the expected upload limit', async function () {
-  await this.clickEarnPage.selectImage({ name: 'large-to-let-board.png', size: 'large' });
+  await this.clickEarnAction.selectImage({ name: 'large-to-let-board.png', size: 'large' });
 });
 
 Then('the upload dialog should remain responsive and report any size validation', async function () {
-  await expect(this.clickEarnPage.dialog).toBeVisible();
-  const selectedFile = await this.clickEarnPage.dialog.locator('#formValidationName').inputValue();
-  const sizeError = this.clickEarnPage.dialog.getByText(/size|large|limit|compress/i).first();
+  await expect(this.clickEarnObject.dialog).toBeVisible();
+  const selectedFile = await this.clickEarnObject.dialog.locator('#formValidationName').inputValue();
+  const sizeError = this.clickEarnObject.dialog.getByText(/size|large|limit|compress/i).first();
   expect(selectedFile === 'large-to-let-board.png' || (await sizeError.count()) > 0).toBe(true);
-  await expect(this.clickEarnPage.submitButton).toBeVisible();
+  await expect(this.clickEarnObject.submitButton).toBeVisible();
 });
 
 When('I submit an unrelated photo for review', async function () {
   await attachReferralPhoto(this);
-  await this.clickEarnPage.submitButton.click();
+  await this.clickEarnObject.submitButton.click();
 });
 
 Then('the referral should be available for moderation review', async function () {
@@ -140,13 +155,13 @@ Then('the referral should be available for moderation review', async function ()
 
 When('I submit the same referral twice', async function () {
   await attachReferralPhoto(this);
-  await this.clickEarnPage.submitButton.click();
+  await this.clickEarnObject.submitButton.click();
   await expect(this.page.getByText(/submitted|success|pending|under verification/i).first()).toBeVisible({
     timeout: 20000,
   });
-  await this.clickEarnPage.openPhotoDialog();
+  await this.clickEarnAction.openPhotoDialog();
   await attachReferralPhoto(this);
-  await this.clickEarnPage.submitButton.click();
+  await this.clickEarnObject.submitButton.click();
 });
 
 Then('duplicate referrals should be flagged or rewarded only once', async function () {
@@ -156,7 +171,7 @@ Then('duplicate referrals should be flagged or rewarded only once', async functi
 });
 
 Given('I open the authenticated Click and Earn page', async function () {
-  await this.clickEarnPage.open();
+  await this.clickEarnAction.open();
 });
 
 When('I open my referral submissions', async function () {
@@ -193,7 +208,7 @@ Then('I should see the referral eligibility and payout information', async funct
 });
 
 When('I choose to enter owner details as a guest', async function () {
-  await this.clickEarnPage.ownerDetailsButton.click();
+  await this.clickEarnObject.ownerDetailsButton.click();
 });
 
 Then('I should be prompted to sign in before continuing', async function () {
@@ -203,8 +218,8 @@ Then('I should be prompted to sign in before continuing', async function () {
 });
 
 Then('camera capture should be unavailable in the current photo-upload dialog', async function () {
-  await expect(this.clickEarnPage.dialog.getByRole('button', { name: /take photo|capture/i })).toHaveCount(0);
-  await expect(this.clickEarnPage.fileInput).toHaveCount(1);
+  await expect(this.clickEarnObject.dialog.getByRole('button', { name: /take photo|capture/i })).toHaveCount(0);
+  await expect(this.clickEarnObject.fileInput).toHaveCount(1);
 });
 
 When('I simulate a network interruption and restore the connection', async function () {
@@ -217,14 +232,14 @@ When('I simulate a network interruption and restore the connection', async funct
 Then('the referral form should remain available for retry', async function () {
   expect(this.offlineObserved).toBe(true);
   expect(this.onlineRestored).toBe(true);
-  await expect(this.clickEarnPage.dialog).toBeVisible();
-  await expect(this.clickEarnPage.submitButton).toBeVisible();
+  await expect(this.clickEarnObject.dialog).toBeVisible();
+  await expect(this.clickEarnObject.submitButton).toBeVisible();
 });
 
 Then('locality should be selected from the city list and not free-form markup', async function () {
-  const cityInput = this.clickEarnPage.citySelector.locator('input');
+  const cityInput = this.clickEarnObject.citySelector.locator('input');
   await expect(cityInput).toHaveAttribute('readonly', '');
-  await expect(this.clickEarnPage.citySelector).toBeVisible();
+  await expect(this.clickEarnObject.citySelector).toBeVisible();
 });
 
 When('I check the page at mobile, tablet, and desktop widths', async function () {
@@ -237,7 +252,7 @@ When('I check the page at mobile, tablet, and desktop widths', async function ()
     });
     try {
       const browserPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
-      const response = await browserPage.goto(this.clickEarnPage.url, { waitUntil: 'domcontentloaded' });
+      const response = await browserPage.goto(this.clickEarnAction.url, { waitUntil: 'domcontentloaded' });
       expect(response?.ok(), `${browserEntry.name} should load Click and Earn`).toBe(true);
       await expect(browserPage.getByText(/Click a Pic or Refer owner details/i)).toBeVisible();
 
@@ -270,7 +285,7 @@ Then('the page should have no horizontal overflow or broken visible images', asy
     expect(result.overflow, `No horizontal overflow at ${result.width}px in ${result.browser}`).toBe(false);
     expect(result.brokenImages, `No broken visible images at ${result.width}px in ${result.browser}`).toBe(0);
   }
-  await expect(this.clickEarnPage.uploadPhotoButton).toBeVisible();
+  await expect(this.clickEarnObject.uploadPhotoButton).toBeVisible();
 });
 
 When('I measure the Click and Earn page load', async function () {
@@ -287,7 +302,7 @@ When('I measure the Click and Earn page load', async function () {
     }
   });
   const startedAt = Date.now();
-  await this.clickEarnPage.open();
+  await this.clickEarnAction.open();
   await this.page.waitForLoadState('load');
   this.clickEarnMetrics = {
     loadTime: Date.now() - startedAt,

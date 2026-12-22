@@ -1,18 +1,18 @@
 const { Given, Then, When } = require('@cucumber/cucumber');
 const { expect, chromium, firefox, webkit } = require('@playwright/test');
-const { readNriEnquiryData } = require('../../data/nriTestDataReader.js');
+const { readCombinedCaseData } = require('../../utils/mehakDataHelper.js');
 
 const testName = process.env.NRI_TEST_NAME || 'Rahul Sharma';
 const testPhone = process.env.NRI_TEST_PHONE || '2025550123';
 const testEmail = process.env.NRI_TEST_EMAIL || 'qa.nri@example.com';
 
 async function enterAndRememberEnquiry(world, enquiryData) {
-  await world.nriPage.fillEnquiry(enquiryData);
+  await world.nriServicesAction.fillEnquiry(enquiryData);
   world.nriEnquiryData = enquiryData;
 }
 
 Given('I open the NoBroker NRI services page', async function () {
-  await this.nriPage.open();
+  await this.nriServicesAction.open();
   await expect(this.page.getByRole('heading', { name: 'NRI Services in India', exact: true })).toBeVisible();
 });
 
@@ -25,10 +25,13 @@ When('I enter static NRI enquiry details', async function () {
   });
 });
 
-When('I enter NRI enquiry details from Excel and JSON for {string}', async function (testCaseId) {
-  const enquiryData = await readNriEnquiryData(testCaseId);
-  await enterAndRememberEnquiry(this, enquiryData);
-});
+When(
+  'I enter NRI enquiry details from Excel file {string} sheet {string} and JSON file {string} for {string}',
+  async function (excelPath, sheetName, jsonPath, testCaseId) {
+    const enquiryData = readCombinedCaseData(excelPath, sheetName, jsonPath, testCaseId);
+    await enterAndRememberEnquiry(this, enquiryData);
+  },
+);
 
 When(
   'I enter NRI enquiry details {string}, {string}, {string}, {string}',
@@ -36,6 +39,11 @@ When(
     await enterAndRememberEnquiry(this, { name, phone, email, service });
   },
 );
+
+When('I enter NRI enquiry details from DataTable:', async function (dataTable) {
+  const [enquiryData] = dataTable.hashes();
+  await enterAndRememberEnquiry(this, enquiryData);
+});
 
 When('I enter dynamically generated NRI enquiry details', async function () {
   const uniqueId = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
@@ -48,7 +56,7 @@ When('I enter dynamically generated NRI enquiry details', async function () {
 });
 
 Then('the NRI enquiry form should contain those details', async function () {
-  await this.nriPage.expectEnquiryValues(this.nriEnquiryData);
+  await this.nriServicesAction.expectEnquiryValues(this.nriEnquiryData);
 });
 
 Then('I should see the NRI overview, services, testimonials, and FAQs', async function () {
@@ -59,8 +67,8 @@ Then('I should see the NRI overview, services, testimonials, and FAQs', async fu
 });
 
 When('I open the {string} service link', async function (serviceName) {
-  await this.nriPage.openService(serviceName);
-  this.page = this.nriPage.page;
+  await this.nriServicesAction.openService(serviceName);
+  this.page = this.nriServicesAction.page;
 });
 
 Then('the destination should show the matching {string} heading', async function (heading) {
@@ -81,31 +89,31 @@ Then('the Property Inspections card should be visible', async function () {
 });
 
 When('I submit a valid NRI enquiry as a property owner', async function () {
-  await this.nriPage.fillEnquiry({
+  await this.nriServicesAction.fillEnquiry({
     name: testName,
     phone: testPhone,
     email: testEmail,
     service: 'To RENT Out your property',
   });
-  await this.nriPage.submitEnquiry();
+  await this.nriServicesAction.submitEnquiry();
 });
 
 When('I submit a valid NRI enquiry for {string}', async function (service) {
-  await this.nriPage.fillEnquiry({
+  await this.nriServicesAction.fillEnquiry({
     name: testName,
     phone: testPhone,
     email: testEmail,
     service,
   });
-  await this.nriPage.submitEnquiry();
+  await this.nriServicesAction.submitEnquiry();
 });
 
 Then('I should see a submission or verification confirmation', async function () {
-  await this.nriPage.expectSubmissionConfirmation();
+  await this.nriServicesAction.expectSubmissionConfirmation();
 });
 
 When('I submit the enquiry form with all fields empty', async function () {
-  await this.nriPage.submitEnquiry();
+  await this.nriServicesAction.submitEnquiry();
 });
 
 Then('the form should remain on the page and show required-field validation', async function () {
@@ -121,13 +129,13 @@ When('I submit the enquiry form with an invalid phone number', async function ()
     }
     await route.continue();
   });
-  await this.nriPage.fillEnquiry({
+  await this.nriServicesAction.fillEnquiry({
     name: testName,
     phone: '12ab5',
     email: testEmail,
     service: 'To RENT Out your property',
   });
-  await this.nriPage.submitEnquiry();
+  await this.nriServicesAction.submitEnquiry();
 });
 
 Then('the phone number should be rejected without sending a lead request', async function () {
@@ -137,13 +145,13 @@ Then('the phone number should be rejected without sending a lead request', async
 });
 
 When('I inspect the country-code selector', async function () {
-  this.countryOptions = await this.nriPage.getCountryOptions();
+  this.countryOptions = await this.nriServicesAction.getCountryOptions();
 });
 
 Then('I should be able to select the United Kingdom code {string}', async function (dialCode) {
   expect(this.countryOptions.join(' ')).toContain(dialCode);
-  await this.nriPage.chooseCountry('United Kingdom', 'gb');
-  await expect(this.nriPage.countrySelector).toHaveAttribute('title', 'United Kingdom');
+  await this.nriServicesAction.chooseCountry('United Kingdom', 'gb');
+  await expect(this.nriServicesObject.countrySelector).toHaveAttribute('title', 'United Kingdom');
 });
 
 Then('the selector should also include {string} and {string}', async function (firstCode, secondCode) {
@@ -157,8 +165,8 @@ Then('I should see the rental agreement process and document requirements', asyn
   await expect(this.page.getByText(/Power of Attorney/i).first()).toBeVisible();
   await expect(this.page.getByText(/address proof/i).first()).toBeVisible();
   await expect(this.page.getByText(/photographs/i).first()).toBeVisible();
-  await expect(this.nriPage.nameInput).toBeVisible();
-  await expect(this.nriPage.phoneInput).toBeVisible();
+  await expect(this.nriServicesObject.nameInput).toBeVisible();
+  await expect(this.nriServicesObject.phoneInput).toBeVisible();
 });
 
 Then('I should see the NRI tax filing features', async function () {
@@ -167,7 +175,7 @@ Then('I should see the NRI tax filing features', async function () {
   expect(content).toMatch(/DTAA/i);
   expect(content).toMatch(/\bTDS\b/i);
   expect(content).toMatch(/\bITR\b/i);
-  await expect(this.nriPage.nameInput).toBeVisible();
+  await expect(this.nriServicesObject.nameInput).toBeVisible();
 });
 
 When('I view the NRI page at 375px and 768px widths', async function () {
@@ -184,8 +192,8 @@ When('I view the NRI page at 375px and 768px widths', async function () {
 Then('the content should fit without horizontal overflow', async function () {
   expect(this.viewportOverflow[375]).toBe(false);
   expect(this.viewportOverflow[768]).toBe(false);
-  await expect(this.nriPage.nameInput).toBeVisible();
-  await expect(this.nriPage.submitButton).toBeVisible();
+  await expect(this.nriServicesObject.nameInput).toBeVisible();
+  await expect(this.nriServicesObject.submitButton).toBeVisible();
 });
 
 When('I open the NRI page in Chrome, Firefox, Edge, and Safari', async function () {
@@ -205,7 +213,7 @@ When('I open the NRI page in Chrome, Firefox, Edge, and Safari', async function 
     });
     try {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      const response = await page.goto(this.nriPage.url, { waitUntil: 'domcontentloaded' });
+      const response = await page.goto(this.nriServicesAction.url, { waitUntil: 'domcontentloaded' });
       const loaded = response?.ok() && (await page.getByRole('heading', { name: 'NRI Services in India', exact: true }).isVisible());
       this.browserResults.push({ name: entry.name, loaded });
     } finally {
@@ -228,22 +236,22 @@ When('I enter markup text in the name field without submitting', async function 
     await dialog.dismiss();
   });
   this.markupText = '<b>plain text</b>';
-  await this.nriPage.nameInput.fill(this.markupText);
+  await this.nriServicesObject.nameInput.fill(this.markupText);
 });
 
 Then('the markup should remain text and no dialog should appear', async function () {
-  await expect(this.nriPage.nameInput).toHaveValue(this.markupText);
+  await expect(this.nriServicesObject.nameInput).toHaveValue(this.markupText);
   expect(this.dialogSeen).toBe(false);
 });
 
 When('I follow the home breadcrumb and return to the NRI page', async function () {
   await this.page.getByRole('link', { name: 'Home', exact: true }).click();
   await this.page.waitForURL('https://www.nobroker.in/');
-  await this.nriPage.open();
+  await this.nriServicesAction.open();
 });
 
 Then('the NRI quick links should lead to working pages', async function () {
-  const links = await this.nriPage.getQuickLinks();
+  const links = await this.nriServicesAction.getQuickLinks();
   const expectedCategories = [
     /^NRI Property Management In India$/i,
     /^NRI Tax Filing Services$/i,
@@ -262,7 +270,7 @@ Then('the NRI quick links should lead to working pages', async function () {
 
 When('I measure the NRI page load', async function () {
   const startedAt = Date.now();
-  await this.nriPage.open(this.nriPage.url, { measureLayoutShift: true });
+  await this.nriServicesAction.open(this.nriServicesAction.url, { measureLayoutShift: true });
   await this.page.waitForLoadState('load');
   this.pageLoadTime = Date.now() - startedAt;
   this.pageMetrics = await this.page.evaluate(() => ({
